@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Sparkles } from "lucide-react";
-import { FounderQuote, GlobalStandards, ShopByConcern, WhyChooseUs, collections } from "@/components/home/HomeSections";
+import { ExploreConcernBanner, FounderQuote, GlobalStandards, ShopByConcern, WhyChooseUs } from "@/components/home/HomeSections";
 import { Testimonials } from "@/components/home/Testimonials";
 import { ScrollStory } from "@/components/home/ScrollStory";
 import { VideoReviews } from "@/components/home/VideoReviews";
@@ -8,7 +8,7 @@ import { VideoReviews } from "@/components/home/VideoReviews";
 import { FaqList } from "@/components/home/FaqList";
 import { PromoBanner } from "@/components/home/PromoBanner";
 import { useSiteContent } from "@/hooks/use-demo-store";
-import { Hero } from "@/components/home/Hero";
+import { HomeCampaigns } from "@/components/home/HomeCampaigns";
 import { CategoryShop } from "@/components/home/CategoryShop";
 import { ProductCard, ProductGridSkeleton } from "@/components/shop/ProductCard";
 import { useHighDemand } from "@/hooks/use-high-demand";
@@ -54,23 +54,17 @@ function Home() {
   const content = useSiteContent();
   const show = content.sections;
   const phone = content.contact.phones[0];
-  const shownCollections = collections.filter((c) => !content.hiddenCollections.includes(c.name));
+
   return (
     <>
-      <Hero />
-
-      <PromoBanner />
-
-      {show.shopByConcern && <ShopByConcern />}
-
-      {show.categoryShop && <CategoryShop products={products} />}
+      <HomeCampaigns products={products} />
 
       {show.bestSeller && <section className="border-t border-border/60 bg-page pt-20 pb-20 md:pt-28 md:pb-28" aria-labelledby="best-seller-h">
         <div className="container-lux">
-        <SectionHead id="best-seller-h" eyebrow="Favourite picks" title="Best Seller" link={{ to: "/shop", label: "Shop all" }} />
+        <SectionHead id="best-seller-h" eyebrow="Favourite picks" title="Our Best Sellers" link={{ to: "/shop", label: "Shop all" }} />
         {highDemand.list.length > 0 ? (
           <StaggerContainer key={highDemand.list.map((p) => p.id).join()} step={70} max={4} className="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 lg:grid-cols-4">
-            {highDemand.list.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
+            {highDemand.list.slice(0, 4).map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
           </StaggerContainer>
         ) : !highDemand.ready ? (
           <ProductGridSkeleton n={4} />
@@ -85,6 +79,22 @@ function Home() {
         )}
         </div>
       </section>}
+
+      <PromoBanner />
+      {show.scrollStory && <ScrollStory />}
+      {show.categoryShop && <CategoryShop products={products} />}
+
+      {show.collections && <section className="container-lux py-14 text-center"><p className="eyebrow">Complete your ritual</p><h2 className="mt-3 text-4xl text-primary">Combo Offers</h2><Button variant="lux" size="xl" className="mt-6" asChild><Link to="/combos">View All <ArrowRight /></Link></Button></section>}
+      <ExploreConcernBanner />
+      {show.shopByConcern && <ShopByConcern />}
+
+      {show.testimonials && <Testimonials />}
+
+      {show.videos && <VideoReviews />}
+
+      {show.globalStandards && <GlobalStandards />}
+
+      {show.whyChooseUs && <WhyChooseUs />}
 
       {show.ourStory && <section className="border-t border-border/60 bg-page">
         <div className="container-lux grid items-center gap-12 py-20 md:grid-cols-2 md:py-28">
@@ -103,35 +113,6 @@ function Home() {
         </div>
       </section>}
 
-      {show.scrollStory && <ScrollStory />}
-
-      {show.collections && shownCollections.length > 0 && <section className="container-lux py-20 md:py-28">
-        <SectionHead eyebrow="Featured collections" title="Explore the range" link={{ to: "/shop", label: "Shop all" }} />
-        <StaggerContainer step={70} className="grid grid-cols-2 gap-4 md:grid-cols-5">
-          {shownCollections.map((c, i) => (
-            <Link key={c.name} to={c.to} className={`group relative isolate flex min-h-[260px] flex-col justify-end overflow-hidden rounded-2xl p-6 text-primary-foreground shadow-[var(--shadow-soft)] transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lift md:min-h-[340px] ${i === 4 && shownCollections.length === 5 ? "col-span-2 md:col-span-1" : ""}`}>
-              <div className={`absolute inset-0 -z-10 grid overflow-hidden ${c.images.length > 1 ? "grid-rows-2" : ""}`}>
-                {c.images.map((src, j) => (
-                  <img key={j} src={src} alt="" loading="lazy" decoding="async" style={{ objectPosition: c.pos }} className={`${"zoom" in c ? "h-[135%]" : "h-full"} w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]`} />
-                ))}
-              </div>
-              <div aria-hidden className="absolute inset-0 -z-10 transition-opacity duration-500 group-hover:opacity-90" style={{ background: `linear-gradient(to top, color-mix(in oklab, ${c.tone} 92%, transparent) 0%, color-mix(in oklab, ${c.tone} 55%, transparent) 38%, transparent 68%, color-mix(in oklab, ${c.tone} 45%, transparent) 100%)` }} />
-              <span aria-hidden className="absolute right-5 top-4 font-serif text-2xl italic opacity-75">0{i + 1}</span>
-              <h3 className="text-3xl leading-tight">{c.name}</h3>
-              <p className="mt-1 text-xs opacity-85">{c.copy}</p>
-              <span className="mt-4 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em]">Discover <ArrowRight className="arrow-nudge size-3" /></span>
-            </Link>
-          ))}
-        </StaggerContainer>
-      </section>}
-
-      {show.testimonials && <Testimonials />}
-
-      {show.videos && <VideoReviews />}
-
-      {show.globalStandards && <GlobalStandards />}
-
-      {show.whyChooseUs && <WhyChooseUs />}
 
       {show.founder && <FounderQuote />}
 

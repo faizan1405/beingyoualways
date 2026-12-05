@@ -2,14 +2,14 @@ import type { Prisma, PrismaClient } from "@prisma/client";
 
 import type { Config } from "../config.js";
 import {
-  DEFAULT_COD, DEFAULT_SHIPPING, DEFAULT_STORE, codProblems, codSettingsSchema, estimateText, shippingProblems, shippingSettingsSchema, storeSettingsSchema,
+  DEFAULT_ONLINE_DISCOUNT, onlineDiscountSettingsSchema, type OnlineDiscountSettings, DEFAULT_COD, DEFAULT_SHIPPING, DEFAULT_STORE, codProblems, codSettingsSchema, estimateText, shippingProblems, shippingSettingsSchema, storeSettingsSchema,
   type CodSettings, type ShippingSettings, type StoreSettings,
 } from "../lib/settingsSchema.js";
 import { logActivity, type Actor } from "./activity.js";
 import type { PaymentGateway } from "./razorpay.js";
 
 type Db = PrismaClient | Prisma.TransactionClient;
-const KEYS = { shipping: "shipping", cod: "cod", store: "store" } as const;
+const KEYS = { shipping: "shipping", cod: "cod", store: "store", onlineDiscount: "onlineDiscount" } as const;
 
 async function read<T>(db: Db, key: string, schema: { safeParse: (v: unknown) => { success: true; data: T } | { success: false } }, fallback: T): Promise<T> {
   const row = await db.storeSetting.findUnique({ where: { key } });
@@ -24,6 +24,8 @@ export function createSettingsService(prisma: PrismaClient, config: Config, gate
     cod: (db: Db = prisma) => read<CodSettings>(db, KEYS.cod, codSettingsSchema, DEFAULT_COD),
     store: (db: Db = prisma) => read<StoreSettings>(db, KEYS.store, storeSettingsSchema, DEFAULT_STORE),
 
+    onlineDiscount: (db: Db = prisma) => read<OnlineDiscountSettings>(db, KEYS.onlineDiscount, onlineDiscountSettingsSchema, DEFAULT_ONLINE_DISCOUNT),
+
     razorpayStatus() {
       return {
         configured: gateway !== null,
@@ -34,15 +36,15 @@ export function createSettingsService(prisma: PrismaClient, config: Config, gate
     },
 
     async all() {
-      const [shipping, cod, store] = await Promise.all([svc.shipping(), svc.cod(), svc.store()]);
+      const [shipping, cod, store, onlineDiscount] = await Promise.all([svc.shipping(), svc.cod(), svc.store(), svc.onlineDiscount()]);
       return {
-        shipping, cod, store,
+        shipping, cod, store, onlineDiscount,
         readiness: { shipping: shippingProblems(shipping), cod: codProblems(cod), razorpay: svc.razorpayStatus(), storeTestMode: config.storeTestMode },
       };
     },
 
     async save(kind: keyof typeof KEYS, input: unknown, actor: Actor) {
-      const schema = kind === "shipping" ? shippingSettingsSchema : kind === "cod" ? codSettingsSchema : storeSettingsSchema;
+      const schema = kind === "shipping" ? shippingSettingsSchema : kind === "cod" ? codSettingsSchema : kind === "onlineDiscount" ? onlineDiscountSettingsSchema : storeSettingsSchema;
       const value = schema.parse(input) as Prisma.InputJsonValue;
       await prisma.$transaction(async (tx) => {
         await tx.storeSetting.upsert({ where: { key: KEYS[kind] }, create: { key: KEYS[kind], value }, update: { value } });
@@ -53,7 +55,7 @@ export function createSettingsService(prisma: PrismaClient, config: Config, gate
 
     /** What the shop may show shoppers: rules and availability, never region lists or secrets. */
     async publicConfig() {
-      const [shipping, cod, store] = await Promise.all([svc.shipping(), svc.cod(), svc.store()]);
+      const [shipping, cod, store, onlineDiscount] = await Promise.all([svc.shipping(), svc.cod(), svc.store(), svc.onlineDiscount()]);
       const shippingReady = shippingProblems(shipping).length === 0;
       return {
         shipping: {
@@ -70,6 +72,7 @@ export function createSettingsService(prisma: PrismaClient, config: Config, gate
           : { available: false, feePaise: null, minOrderPaise: null, maxOrderPaise: null, limitedRegions: false },
         razorpay: { available: gateway !== null && shippingReady, testMode: gateway?.mode === "test" },
         store: { contactEmail: store.contactEmail, contactPhone: store.contactPhone },
+        onlineDiscount,
         testMode: config.storeTestMode,
       };
     },

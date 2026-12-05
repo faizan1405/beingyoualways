@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { DemoNotice } from "@/components/shop/DemoNotice";
 import { PaymentMethods, paymentLabel } from "@/components/shop/PaymentMethods";
 import { ProductVisual } from "@/components/shop/ProductVisual";
+import { BagRecommendations } from "@/components/shop/BagRecommendations";
 import { OrderTotals } from "@/components/site/OrderTotals";
 import { Button } from "@/components/ui/button";
 import {
@@ -304,7 +305,7 @@ function Checkout() {
           <span className="flex items-center gap-2">Order summary <ChevronDown className="size-4 transition-transform group-open:rotate-180" /></span>
           <span className="tabular-nums">{summary.itemCount} {summary.itemCount === 1 ? "item" : "items"} · {inr(summary.subtotal)}</span>
         </summary>
-        <div className="space-y-5 border-t border-border p-4">{summaryList}{bagNotices}{discountBox}{discountNote}<OrderTotals summary={shownSummary} /></div>
+        <div className="space-y-5 border-t border-border p-4">{summaryList}{bagNotices}{discountBox}{discountNote}<BagRecommendations /><OrderTotals summary={shownSummary} /></div>
       </details>
 
       {/* Stepper */}
@@ -399,6 +400,7 @@ function Checkout() {
 
             {step === "payment" && (
               <>
+                {quote?.onlineDiscount?.enabled && quote.methods.razorpay.available && <p className="text-sm font-semibold text-primary">Save {quote.onlineDiscount.percent}% when you pay online.{!quote.onlineDiscount.stackWithCoupons && appliedCode && <span className="block text-xs font-normal">Your coupon takes priority; these discounts cannot be combined.</span>}</p>}
                 <PaymentMethods value={pay} onChange={(m) => { setPay(m); setErrors((e) => ({ ...e, payment: undefined })); }} error={errors.payment}
                   live={live ? (quote ? { cod: { available: quote.methods.cod.available, feePaise: quote.methods.cod.feePaise, reason: quote.methods.cod.reason }, razorpay: quote.methods.razorpay } : quoteProblem ? { cod: { available: false, feePaise: null, reason: quoteProblem }, razorpay: { available: false, testMode: false, reason: quoteProblem } } : "loading") : undefined} />
                 <p className="flex items-start gap-2 text-xs text-muted-foreground"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" /> {live ? "You'll be charged only after you confirm on the next step. Online payments are verified by our server with Razorpay." : "Development preview: nothing is charged and no order is placed."}</p>
@@ -426,6 +428,7 @@ function Checkout() {
                 </ReviewBlock>
                 {bagNotices}
                 <div className="rounded-xl border border-border p-5">
+                  <BagRecommendations />
                   <OrderTotals summary={shownSummary} />
                   <p className="mt-3 text-xs text-muted-foreground">{live && quote?.discount?.ok ? `Discount: ${quote.discount.code}` : "Discounts: none applied."}</p>
                 </div>

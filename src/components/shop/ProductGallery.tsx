@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useCallback, useRef, useState, type KeyboardEvent } from "react";
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { ProductShape } from "@/lib/types";
@@ -9,25 +9,16 @@ import { cn } from "@/lib/utils";
 import { ProductVisual } from "./ProductVisual";
 
 /**
- * Product photo gallery: clickable thumbnails, swipe on touch, hover-zoom on desktop
+ * Product photo gallery: clickable thumbnails, swipe on touch
  * and a full-screen viewer. Only real photos are shown — no padding slides.
  */
 export function ProductGallery({ images, name, shape, tint }: { images: string[]; name: string; shape: ProductShape; tint: string }) {
   const n = images.length;
   const [idx, setIdx] = useState(0);
   const [loaded, setLoaded] = useState<Record<number, boolean>>({});
-  const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
-  const [canZoom, setCanZoom] = useState(false);
   const [full, setFull] = useState(false);
   const reduce = useReducedMotion();
 
-  useEffect(() => {
-    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const on = () => setCanZoom(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
 
   const dragged = useRef(false);
   const markLoaded = useCallback((i: number) => setLoaded((l) => (l[i] ? l : { ...l, [i]: true })), []);
@@ -36,11 +27,6 @@ export function ProductGallery({ images, name, shape, tint }: { images: string[]
 
   if (n === 0) return <ProductVisual shape={shape} tint={tint} label={name} eager className="rounded-xl" />;
 
-  const onMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!canZoom) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
-  };
   const onKey = (e: KeyboardEvent) => {
     if (n < 2) return;
     if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
@@ -50,9 +36,7 @@ export function ProductGallery({ images, name, shape, tint }: { images: string[]
   return (
     <div onKeyDown={onKey}>
       <div
-        className={cn("group relative aspect-square overflow-hidden rounded-xl bg-secondary hero-in", canZoom && "cursor-zoom-in")}
-        onMouseMove={onMove}
-        onMouseLeave={() => setZoom(null)}
+        className="group relative aspect-square overflow-hidden rounded-lg bg-studio hero-in"
         onClick={() => { if (!dragged.current) setFull(true); }}
         role="group"
         aria-roledescription="carousel"
@@ -66,7 +50,7 @@ export function ProductGallery({ images, name, shape, tint }: { images: string[]
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            drag={n > 1 && !canZoom ? "x" : false}
+            drag={n > 1 ? "x" : false}
             dragConstraints={{ left: 0, right: 0 }}
             dragElastic={0.25}
             onDragStart={() => { dragged.current = true; }}
@@ -84,7 +68,6 @@ export function ProductGallery({ images, name, shape, tint }: { images: string[]
               draggable={false}
               onLoad={() => markLoaded(idx)}
               className={cn("absolute inset-0 h-full w-full select-none object-cover transition-[opacity,transform] duration-300 ease-out", loaded[idx] ? "opacity-100" : "opacity-0")}
-              style={zoom ? { transform: "scale(2)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined}
             />
           </motion.div>
         </AnimatePresence>

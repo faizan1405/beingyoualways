@@ -83,7 +83,7 @@ export function adminCommerceRoutes(deps: {
 
   r.get("/settings", requirePermission("orders.read"), async (_req, res) => { res.json(await settings.all()); });
   r.put("/settings/:kind", requirePermission("settings.write"), async (req, res) => {
-    const kind = z.enum(["shipping", "cod", "store"]).safeParse(req.params["kind"]);
+    const kind = z.enum(["shipping", "cod", "store", "onlineDiscount"]).safeParse(req.params["kind"]);
     if (!kind.success) throw badRequest("Unknown settings section.");
     res.json(await settings.save(kind.data, req.body, actor(req)));
   });

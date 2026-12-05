@@ -88,3 +88,7 @@ export const estimateText = (s: ShippingSettings) =>
     : s.estimateMinDays === s.estimateMaxDays
       ? `Usually delivered in ${s.estimateMaxDays} working day${s.estimateMaxDays === 1 ? "" : "s"}`
       : `Usually delivered in ${s.estimateMinDays}–${s.estimateMaxDays} working days`;
+
+export const onlineDiscountSettingsSchema = z.object({ enabled: z.boolean(), percent: z.number().finite().min(0).max(100), stackWithCoupons: z.boolean() });
+export type OnlineDiscountSettings = z.infer<typeof onlineDiscountSettingsSchema>;
+export const DEFAULT_ONLINE_DISCOUNT: OnlineDiscountSettings = { enabled: true, percent: 5, stackWithCoupons: true };

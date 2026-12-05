@@ -27,7 +27,7 @@ describe("money is integer paise", () => {
 
 describe("totals", () => {
   it("charges the flat fee below the free-shipping threshold (after discount) and adds the COD charge", () => {
-    expect(computeTotals({ lines: [line()], discountPaise: 0, shipping: ship, codFeePaise: 4900 })).toEqual({ subtotalPaise: 68000, discountPaise: 0, shippingPaise: 7900, codFeePaise: 4900, totalPaise: 80800 });
+    expect(computeTotals({ lines: [line()], discountPaise: 0, shipping: ship, codFeePaise: 4900 })).toEqual({ subtotalPaise: 68000, discountPaise: 0, couponDiscountPaise: 0, onlineDiscountPaise: 0, shippingPaise: 7900, codFeePaise: 4900, totalPaise: 80800 });
     expect(computeTotals({ lines: [line({ quantity: 2 })], discountPaise: 0, shipping: ship, codFeePaise: 0 }).shippingPaise).toBe(0);
     expect(computeTotals({ lines: [line({ quantity: 2 })], discountPaise: 40000, shipping: ship, codFeePaise: 0 }).shippingPaise).toBe(7900);
   });
@@ -110,4 +110,17 @@ describe("Razorpay signatures and credentials", () => {
     expect(checkOrderToken("k".repeat(32), "BYA-261123-AAAAA", t)).toBe(true);
     expect(checkOrderToken("k".repeat(32), "BYA-261123-AAAAB", t)).toBe(false);
   });
+});
+
+
+describe("requested online payment discount", () => {
+  const onlineDiscount = { enabled: true, percent: 5, stackWithCoupons: true };
+  const calculate = (extra: Partial<Parameters<typeof computeTotals>[0]> = {}) => computeTotals({ lines: [line({ unitPaise: 100000 })], discountPaise: 10000, shipping: { ...ship, freeAbovePaise: null }, codFeePaise: 0, paymentMethod: "razorpay", onlineDiscount, hasCoupon: true, ...extra });
+  it("takes 5% after coupon discounts and before shipping", () => {
+    expect(calculate()).toEqual({ subtotalPaise: 100000, couponDiscountPaise: 10000, onlineDiscountPaise: 4500, discountPaise: 14500, shippingPaise: 7900, codFeePaise: 0, totalPaise: 93400 });
+  });
+  it("never gives COD the online discount", () => { expect(calculate({ paymentMethod: "cod" }).onlineDiscountPaise).toBe(0); });
+  it("honours non-stacking with coupon priority", () => { expect(calculate({ onlineDiscount: { ...onlineDiscount, stackWithCoupons: false } }).onlineDiscountPaise).toBe(0); });
+  it("uses the owner-entered percentage", () => { expect(calculate({ onlineDiscount: { ...onlineDiscount, percent: 7.5 } }).onlineDiscountPaise).toBe(6750); });
+  it("switching off removes the discount", () => { expect(calculate({ onlineDiscount: { ...onlineDiscount, enabled: false } }).onlineDiscountPaise).toBe(0); });
 });

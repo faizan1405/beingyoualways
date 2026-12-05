@@ -42,27 +42,19 @@ export function ShopByConcern() {
       </div>
       <StaggerContainer step={60} className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
         {concerns.map(({ slug, name: t }) => { const I = icons[slug]; const a = concernArt[slug]; return (
-          <Link key={slug} to="/concern/$slug" params={{ slug }} className="group relative isolate flex aspect-[3/4] flex-col overflow-hidden rounded-2xl border border-border bg-page text-primary-foreground shadow-[var(--shadow-soft)] transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:aspect-[4/5]">
+          <Link key={slug} to="/concern/$slug" params={{ slug }} className="group relative isolate flex aspect-[3/4] flex-col overflow-hidden rounded-lg border border-border bg-page text-foreground shadow-[var(--shadow-soft)] transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:aspect-[4/5]">
             <div className="relative min-h-0 flex-1">
-              {concernPhoto(a.slug) && <img src={concernPhoto(a.slug)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain p-1 scale-110 transition-transform duration-[1200ms] ease-out group-hover:scale-[1.16] md:p-2" />}
+              {concernPhoto(a.slug) && <img src={concernPhoto(a.slug)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain p-1 transition-transform duration-500 ease-out group-hover:scale-[1.03] md:p-2" />}
               <span className="absolute left-3 top-3 grid size-9 place-items-center rounded-full border border-border bg-background text-primary md:left-4 md:top-4 md:size-10"><I className="size-4" strokeWidth={1.5} /></span>
             </div>
-            <div className="px-4 pb-4 pt-3 md:px-6 md:pb-5 md:pt-4" style={{ background: a.tone }}>
+            <div className="border-t border-border bg-page px-4 pb-4 pt-3 text-primary md:px-6 md:pb-5 md:pt-4">
               <span className="block font-serif text-xl leading-tight md:text-2xl">{t}</span>
               <span className="mt-1.5 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.16em] opacity-90">Shop <ArrowRight className="arrow-nudge size-3" /></span>
             </div>
           </Link>
         ); })}
       </StaggerContainer>
-      <RevealOnScroll as="div" kind="fade" className="mt-10 flex flex-col items-center justify-between gap-5 rounded-3xl bg-secondary p-6 text-center md:flex-row md:p-8 md:text-left">
-        <div>
-          <p className="eyebrow">New · Explore by concern</p>
-          <p className="mt-2 font-serif text-2xl md:text-3xl">See pigmentation, acne and haircare stories unfold as you scroll.</p>
-        </div>
-        <Button variant="lux" size="lg" className="shrink-0" asChild>
-          <Link to="/explore-concerns">Explore by Concern <ArrowRight /></Link>
-        </Button>
-      </RevealOnScroll>
+
     </section>
   );
 }
@@ -147,6 +139,14 @@ export const collections = [
   { name: "Skin Care", copy: "Serums, creams & cleansers", to: "/skincare", images: [productImages("face-serum")[0]], pos: "50% 40%", tone: "var(--primary)" },
   { name: "Hair Care", copy: "Oils, shampoos & masks", to: "/haircare", images: [productImages("shampoo")[0]], pos: "60% 50%", tone: "oklch(0.32 0.04 140)" },
   { name: "De-Tan Care", copy: "Brighten & even out", to: "/de-tan-care", images: [productImages("tomato-face-wash")[0]], pos: "30% 50%", tone: "oklch(0.36 0.07 35)" },
-  { name: "Colour Cosmetics", copy: "Lips, cheeks & base", to: "/colour-cosmetics", images: [productImages("liquid-matte-lipstick")[3]], pos: "50% 0%", zoom: true, tone: "oklch(0.25 0.03 20)" },
-  { name: "Combos", copy: "Complete rituals, better value", to: "/combos", images: [productImages("aloe-vera-gel")[0], productImages("herbal-wax-powder")[1]], pos: "50% 50%", tone: "var(--primary)" },
+  { name: "Color Cosmetics", copy: "Lips, cheeks & base", to: "/colour-cosmetics", images: [productImages("liquid-matte-lipstick")[3]], pos: "50% 0%", zoom: true, tone: "oklch(0.25 0.03 20)" },
+  { name: "Combo Offers", copy: "Complete rituals, better value", to: "/combos", images: [productImages("hair-oil")[0], productImages("shampoo")[0]], pos: "50% 50%", tone: "var(--primary)" },
 ] as const;
+
+
+export function ExploreConcernBanner() {
+  return <section className="border-y border-border bg-page" aria-label="Explore by Concern"><div className="container-lux grid items-center gap-8 py-14 md:grid-cols-2 md:py-20">
+    <img src={galleryImages("face-serum")[0]} alt="Being You Face Serum" loading="lazy" className="aspect-[16/10] w-full rounded-lg bg-studio object-contain" />
+    <div><p className="eyebrow">Explore by Concern</p><h2 className="mt-3 text-4xl text-primary md:text-5xl">Every ritual has a story.</h2><p className="mt-5 text-sm leading-relaxed text-muted-foreground">See pigmentation, acne and haircare stories unfold as you scroll.</p><Button variant="lux" size="xl" className="mt-6" asChild><Link to="/explore-concerns">Explore by Concern <ArrowRight /></Link></Button></div>
+  </div></section>;
+}

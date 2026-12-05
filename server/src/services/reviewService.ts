@@ -12,17 +12,17 @@ import { logActivity, type Actor } from "./activity.js";
 const mediaItem = z.object({
   type: z.enum(["photo", "video"]),
   url: z.string().trim().min(1).max(500),
-  mediaId: z.string().trim().max(64).optional(),
+  mediaId: z.string().trim().max(64).nullable().optional(),
   role: z.enum(["before", "after", "poster"]).optional(),
 });
 
 export const reviewCreateSchema = z.object({
   authorName: z.string().trim().min(2, "Enter the name shown with the story.").max(120),
   body: z.string().trim().min(10, "The story text is too short.").max(4000),
-  rating: z.number().int().min(1).max(5).optional(),
-  productId: z.string().trim().max(64).optional(),
+  rating: z.number().int().min(1).max(5).nullable().optional(),
+  productId: z.string().trim().max(64).nullable().optional(),
   category: z.string().trim().max(40).optional(),
-  city: z.string().trim().max(100).optional(),
+  city: z.string().trim().max(100).nullable().optional(),
   verifiedPurchase: z.boolean().default(false),
   consentGiven: z.boolean().default(false),
   status: z.enum(["PENDING", "PUBLISHED", "HIDDEN"]).default("PENDING"),
@@ -65,13 +65,15 @@ export function createReviewService(prisma: PrismaClient) {
   return {
     view,
 
-    async listPublic(placement?: "home" | "explore") {
+    async listPublic(placement?: "home" | "explore", productId?: string) {
       const rows = await prisma.review.findMany({
         where: {
           ...publicWhere,
+          ...(productId ? { productId, product: { status: "ACTIVE" } } : {}),
           ...(placement ? { placements: { path: "$", array_contains: [placement] } } : {}),
         },
         orderBy: { createdAt: "desc" },
+        take: 100,
       });
       return { reviews: rows.map(view) };
     },

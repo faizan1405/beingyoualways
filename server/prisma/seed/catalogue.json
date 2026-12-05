@@ -62,6 +62,9 @@
       "status": "active",
       "isSample": false,
       "sourceUrl": "https://beingyoualways.com/product/tomato-face-wash-100-ml/",
+      "relatedSlugs": [
+        "sunscreen"
+      ],
       "keyIngredients": [
         "Tomato",
         "Fruit AHA"
@@ -437,7 +440,7 @@
         "asset:products/infographics/liquid-matte-lipstick/04-how.webp"
       ],
       "featured": true,
-      "bestSeller": true,
+      "bestSeller": false,
       "status": "active",
       "isSample": false,
       "sourceUrl": "https://beingyoualways.com/product/lipstick-liquid-and-matte/",
@@ -499,7 +502,7 @@
       "shortDescription": "Being You Wax Powder presents an affordable and effective alternative to expensive salon treatments and potentially painful shaving sessions.",
       "description": "Being You Wax Powder presents an affordable and effective alternative to expensive salon treatments and potentially painful shaving sessions. This herbal wax powder offers a wise investment for those seeking a wallet-friendly hair removal solution. By eliminating hair at the root, it delivers smoother and softer skin that remains hair-free for an extended period, without the risk of ingrown hairs. Being You Wax Powder is gentle on the skin, allowing you the convenience of doing it in the comfort of your home during your leisure time. Applying this wax is a straightforward and speedy process. It provides a prolonged period of hair-free, velvety-smooth skin, an experience that brings not only convenience but also the lasting satisfaction of a continually pristine and hair-free appearance. This versatile product is suitable for all skin types and can be used on various body areas, including legs, arms, and even sensitive areas. What sets it apart is its natural composition, free from harsh chemicals, making it an excellent choice for individuals with sensitive skin. A patch test is recommended prior to using this hair removal powder on your skin.",
       "ingredients": [],
-      "directions": "Apply against hair growth, wait 15 minutes, wipe with a wet cloth, then rinse.",
+      "directions": "Directions to be confirmed by the client.",
       "details": [
         {
           "label": "Listed on",
@@ -530,12 +533,9 @@
       ],
       "featured": false,
       "bestSeller": false,
-      "status": "active",
+      "status": "archived",
       "isSample": false,
-      "sourceUrl": "https://beingyoualways.com/product/herbal-wax-powder-natural-hair-removal-for-smooth-and-soft-skin/",
-      "keyIngredients": [
-        "Green Apple Extract"
-      ]
+      "sourceUrl": "https://beingyoualways.com/product/herbal-wax-powder-natural-hair-removal-for-smooth-and-soft-skin/"
     },
     {
       "id": "bya-1055",
@@ -630,7 +630,7 @@
       ],
       "featured": false,
       "bestSeller": false,
-      "status": "active",
+      "status": "archived",
       "isSample": false,
       "sourceUrl": "https://beingyoualways.com/product/aloe-vera-gel-wax-combo/"
     },
@@ -676,6 +676,9 @@
       "status": "active",
       "isSample": false,
       "sourceUrl": "https://beingyoualways.com/product/hair-oil/",
+      "relatedSlugs": [
+        "shampoo"
+      ],
       "keyIngredients": [
         "Organic Moringa Oil",
         "Pumpkin Seed Oil",
@@ -720,10 +723,13 @@
         "asset:products/infographics/hair-mask/04-how.webp"
       ],
       "featured": false,
-      "bestSeller": true,
+      "bestSeller": false,
       "status": "active",
       "isSample": false,
-      "sourceUrl": "https://beingyoualways.com/product/hair-mask/"
+      "sourceUrl": "https://beingyoualways.com/product/hair-mask/",
+      "relatedSlugs": [
+        "shampoo"
+      ]
     },
     {
       "id": "bya-1063",
@@ -812,6 +818,9 @@
       "status": "active",
       "isSample": false,
       "sourceUrl": "https://beingyoualways.com/product/face-wash/",
+      "relatedSlugs": [
+        "sunscreen"
+      ],
       "keyIngredients": [
         "Daisy Flower Extract",
         "ProVitamin B5",
@@ -952,10 +961,14 @@
         "asset:products/infographics/shampoo/04-how.webp"
       ],
       "featured": false,
-      "bestSeller": false,
+      "bestSeller": true,
       "status": "active",
       "isSample": false,
       "sourceUrl": "https://beingyoualways.com/product/shampoo/",
+      "relatedSlugs": [
+        "hair-oil",
+        "hair-mask"
+      ],
       "keyIngredients": [
         "Fruit AHAs",
         "ProVitamin B5",
@@ -1001,7 +1014,7 @@
         "asset:products/infographics/sunscreen/04-how.webp"
       ],
       "featured": true,
-      "bestSeller": false,
+      "bestSeller": true,
       "status": "active",
       "isSample": false,
       "sourceUrl": "https://beingyoualways.com/product/sunscreen/",
@@ -1077,6 +1090,208 @@
       "featured": false,
       "bestSeller": false,
       "concerns": [],
+      "status": "draft",
+      "isSample": false
+    },
+    {
+      "id": "bya-draft-de-tan-combo",
+      "slug": "de-tan-combo",
+      "name": "De-Tan Combo",
+      "category": "skincare",
+      "collection": "Combo Offers",
+      "shortDescription": "Night Serum identity and price need approval.",
+      "description": "Night Serum identity and price need approval.",
+      "ingredients": [],
+      "directions": "Follow the directions on each product pack.",
+      "details": [
+        {
+          "label": "Approval needed",
+          "value": "Night Serum identity and price need approval."
+        }
+      ],
+      "variants": [
+        {
+          "id": "de-tan-combo-1",
+          "label": "Set",
+          "kind": "size",
+          "price": 0,
+          "stock": 0
+        }
+      ],
+      "shape": "bottle",
+      "tint": "var(--primary)",
+      "images": [],
+      "featured": false,
+      "bestSeller": false,
+      "concerns": [],
+      "relatedSlugs": [
+        "tomato-face-wash",
+        "sunscreen",
+        "face-mask"
+      ],
+      "comboComponents": [
+        {
+          "variantId": "tomato-face-wash-1",
+          "quantity": 1
+        },
+        {
+          "variantId": "sunscreen-1",
+          "quantity": 1
+        },
+        {
+          "variantId": "face-mask-1",
+          "quantity": 1
+        }
+      ],
+      "status": "draft",
+      "isSample": false
+    },
+    {
+      "id": "bya-draft-skin-care-combo",
+      "slug": "skin-care-combo",
+      "name": "Skin Care Combo",
+      "category": "skincare",
+      "collection": "Combo Offers",
+      "shortDescription": "Night Serum identity and price need approval.",
+      "description": "Night Serum identity and price need approval.",
+      "ingredients": [],
+      "directions": "Follow the directions on each product pack.",
+      "details": [
+        {
+          "label": "Approval needed",
+          "value": "Night Serum identity and price need approval."
+        }
+      ],
+      "variants": [
+        {
+          "id": "skin-care-combo-1",
+          "label": "Set",
+          "kind": "size",
+          "price": 0,
+          "stock": 0
+        }
+      ],
+      "shape": "bottle",
+      "tint": "var(--primary)",
+      "images": [],
+      "featured": false,
+      "bestSeller": false,
+      "concerns": [],
+      "relatedSlugs": [
+        "face-wash",
+        "sunscreen"
+      ],
+      "comboComponents": [
+        {
+          "variantId": "face-wash-1",
+          "quantity": 1
+        },
+        {
+          "variantId": "sunscreen-1",
+          "quantity": 1
+        }
+      ],
+      "status": "draft",
+      "isSample": false
+    },
+    {
+      "id": "bya-draft-hair-care-combo",
+      "slug": "hair-care-combo",
+      "name": "Hair Care Combo — Hair Fall & Growth",
+      "category": "haircare",
+      "collection": "Combo Offers",
+      "shortDescription": "Combo price needs approval.",
+      "description": "Combo price needs approval.",
+      "ingredients": [],
+      "directions": "Follow the directions on each product pack.",
+      "details": [
+        {
+          "label": "Approval needed",
+          "value": "Combo price needs approval."
+        }
+      ],
+      "variants": [
+        {
+          "id": "hair-care-combo-1",
+          "label": "Set",
+          "kind": "size",
+          "price": 0,
+          "stock": 0
+        }
+      ],
+      "shape": "bottle",
+      "tint": "var(--primary)",
+      "images": [],
+      "featured": false,
+      "bestSeller": false,
+      "concerns": [],
+      "relatedSlugs": [
+        "hair-oil",
+        "shampoo"
+      ],
+      "comboComponents": [
+        {
+          "variantId": "hair-oil-1",
+          "quantity": 1
+        },
+        {
+          "variantId": "shampoo-1",
+          "quantity": 1
+        }
+      ],
+      "status": "draft",
+      "isSample": false
+    },
+    {
+      "id": "bya-draft-complete-hair-care-combo",
+      "slug": "complete-hair-care-combo",
+      "name": "Complete Hair Care Combo",
+      "category": "haircare",
+      "collection": "Combo Offers",
+      "shortDescription": "Combo price needs approval.",
+      "description": "Combo price needs approval.",
+      "ingredients": [],
+      "directions": "Follow the directions on each product pack.",
+      "details": [
+        {
+          "label": "Approval needed",
+          "value": "Combo price needs approval."
+        }
+      ],
+      "variants": [
+        {
+          "id": "complete-hair-care-combo-1",
+          "label": "Set",
+          "kind": "size",
+          "price": 0,
+          "stock": 0
+        }
+      ],
+      "shape": "bottle",
+      "tint": "var(--primary)",
+      "images": [],
+      "featured": false,
+      "bestSeller": false,
+      "concerns": [],
+      "relatedSlugs": [
+        "hair-oil",
+        "shampoo",
+        "hair-mask"
+      ],
+      "comboComponents": [
+        {
+          "variantId": "hair-oil-1",
+          "quantity": 1
+        },
+        {
+          "variantId": "shampoo-1",
+          "quantity": 1
+        },
+        {
+          "variantId": "hair-mask-1",
+          "quantity": 1
+        }
+      ],
       "status": "draft",
       "isSample": false
     }

@@ -104,6 +104,11 @@ export function relatedFor(list: Product[], p: Product, limit = 4): Product[] {
   return list.filter((x) => x.category === p.category && x.id !== p.id && x.status === "active").slice(0, limit);
 }
 
+export function complementsFor(list: Product[], ids: string[]): Product[] {
+  const picks = list.filter((p) => ids.includes(p.id)).flatMap((p) => p.relatedSlugs ?? []);
+  return [...new Set(picks)].flatMap((slug) => list.filter((p) => p.slug === slug && p.status === "active" && !ids.includes(p.id) && totalStock(p) > 0)).slice(0, 4);
+}
+
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 /** A hidden draft copy with new ids — never shown in the shop until published. */
@@ -157,6 +162,7 @@ const demoProductService = {
   related: (p: Product) => delay(relatedFor(store, p)),
   /** Products sharing at least one verified concern tag, most shared first. */
   alsoLike: (p: Product, exclude: string[] = []) => delay(recommendByConcern(store, p, exclude)),
+  complements: (ids: string[]) => delay(complementsFor(store, ids)),
   categories: () => delay(categories),
   byConcern: (c: ConcernSlug) => delay(store.filter((p) => p.status === "active" && concernsOf(p).includes(c))),
   bySlugs: (slugs: string[]) => delay(store.filter((p) => p.status === "active" && slugs.includes(p.slug))),
@@ -236,6 +242,8 @@ const toApi = (p: Product) => ({
   benefits: p.benefits ?? null,
   concerns: p.concerns ?? null,
   relatedSlugs: p.relatedSlugs ?? null,
+  faqs: p.faqs ?? [],
+  comboComponents: p.comboComponents ?? [],
   shape: p.shape,
   tint: p.tint,
   images: (p.images ?? []).map(toImageRef),
@@ -291,6 +299,7 @@ const liveProductService: typeof demoProductService = {
   },
   related: async (p: Product) => relatedFor(await liveAll(), p),
   alsoLike: async (p: Product, exclude: string[] = []) => recommendByConcern(await liveAll(), p, exclude),
+  complements: async (ids: string[]) => complementsFor(await liveAll(), ids),
   categories: () => delay(categories),
   byConcern: async (c: ConcernSlug) => active(await liveAll()).filter((p) => concernsOf(p).includes(c)),
   bySlugs: async (slugs: string[]) => active(await liveAll()).filter((p) => slugs.includes(p.slug)),

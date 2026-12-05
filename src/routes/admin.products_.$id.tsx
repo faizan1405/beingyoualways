@@ -24,7 +24,7 @@ import { PRODUCT_SHEET_SOURCE, claimFlagLabels, pendingPhotos, sheetFor } from "
 const hint = "mt-1 text-[11px] text-muted-foreground";
 const splitList = (s: string) => s.split(/[,\n]/).map((x) => x.trim()).filter(Boolean);
 
-export const Route = createFileRoute("/admin/products_/$id")({ component: EditProduct });
+export const Route = createFileRoute("/admin/products_/$id")({ head: () => ({ meta: [{ title: "Product Editor | Being You – Always" }, { name: "description", content: "Manage Being You product information, FAQs, recommendations and combo components." }, { property: "og:title", content: "Product Editor | Being You – Always" }, { property: "og:description", content: "Secure product administration for Being You – Always." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }), component: EditProduct });
 
 const blank = (): Product => ({
   id: `p${Date.now()}`, slug: "", name: "", category: "skincare", shortDescription: "", description: "",
@@ -124,6 +124,15 @@ function EditProduct() {
                 );
               })}
             </div>
+          </Panel>
+          <Panel title="Combo components">
+            <p className="mb-3 text-xs text-muted-foreground">Fixed sizes only. Stock comes from these products, not the combo's own count. Confirm prices and Night Serum identity before publishing.</p>
+            {(p.comboComponents ?? []).map((c, i) => <div key={i} className="mb-2 flex gap-2"><select aria-label={`Combo component ${i + 1}`} className={adminInput} value={c.variantId} onChange={(e) => up({ comboComponents: p.comboComponents?.map((x, j) => j === i ? { ...x, variantId: e.target.value } : x) ?? [] })}>{all.filter((x) => x.id !== p.id && x.status === "active" && !x.comboComponents?.length).flatMap((x) => x.variants.map((v) => <option key={v.id} value={v.id}>{x.name} — {v.label}</option>))}</select><input aria-label={`Component units ${i + 1}`} type="number" min="1" max="100" className={`${adminInput} w-20`} value={c.quantity} onChange={(e) => up({ comboComponents: p.comboComponents?.map((x, j) => j === i ? { ...x, quantity: Number(e.target.value) } : x) ?? [] })} /><Button type="button" variant="ghost" size="icon" aria-label="Remove component" onClick={() => up({ comboComponents: p.comboComponents?.filter((_, j) => j !== i) ?? [] })}><Trash2 /></Button></div>)}
+            <Button type="button" variant="outline" size="sm" onClick={() => { const v = all.find((x) => x.id !== p.id && x.status === "active" && !x.comboComponents?.length)?.variants[0]; if (v) up({ comboComponents: [...(p.comboComponents ?? []), { variantId: v.id, quantity: 1 }] }); }}><Plus /> Add component</Button>
+          </Panel>
+          <Panel title="Product FAQs" action={<Button type="button" variant="outline" size="sm" onClick={() => up({ faqs: [...(p.faqs ?? []), { q: "", a: "" }] })}><Plus /> Add FAQ</Button>}>
+            {!(p.faqs?.length) && <p className="text-xs text-warning">Product-specific FAQs need client approval. None are published.</p>}
+            {(p.faqs ?? []).map((f, i) => <div key={i} className="mb-3 grid gap-2"><input aria-label={`Product question ${i + 1}`} className={adminInput} value={f.q} onChange={(e) => up({ faqs: p.faqs?.map((x, j) => j === i ? { ...x, q: e.target.value } : x) ?? [] })} /><textarea aria-label={`Product answer ${i + 1}`} className={adminInput} value={f.a} onChange={(e) => up({ faqs: p.faqs?.map((x, j) => j === i ? { ...x, a: e.target.value } : x) ?? [] })} /><Button type="button" size="sm" variant="ghost" onClick={() => up({ faqs: p.faqs?.filter((_, j) => j !== i) ?? [] })}><Trash2 /> Remove FAQ</Button></div>)}
           </Panel>
           <Panel title="Related products">
             <p className="mb-3 text-xs text-muted-foreground">Pick up to 4 products to show under “You may also like” on this product page. Leave empty to show more from the same category.</p>

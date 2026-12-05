@@ -23,6 +23,7 @@
   --radius-btn: 0.625rem;
   --color-background: var(--background);
   --color-page: var(--surface-page);
+  --color-studio: var(--surface-studio);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -69,6 +70,7 @@
   --background: oklch(1 0 0);
   /* Shared page surface: the header and every main page section use this exact colour */
   --surface-page: var(--background);
+  --surface-studio: oklch(0.94 0.002 120);
   /* Rich Charcoal #252722 */
   --foreground: oklch(0.262 0.008 120);
   --card: oklch(1 0 0);
@@ -132,7 +134,7 @@
   h1, h2, h3, h4 {
     font-family: var(--font-serif);
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { BagReminderOptIn } from "@/components/site/BagReminderOptIn";
 import { CartLines } from "@/components/site/CartLines";
+import { BagRecommendations } from "@/components/shop/BagRecommendations";
 import { OrderTotals } from "@/components/site/OrderTotals";
 import { DemoNotice } from "@/components/shop/DemoNotice";
 import { Button } from "@/components/ui/button";
@@ -97,7 +98,7 @@ function CartPage() {
         </div>
       ) : (
         <div className="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-[1fr_380px] lg:gap-12">
-          <div className="min-w-0 border-t border-border"><CartLines /></div>
+          <div className="min-w-0 border-t border-border"><CartLines /><BagRecommendations /></div>
           <aside className="h-fit rounded-xl bg-secondary p-5 sm:p-6 lg:sticky lg:top-24">
             <h2 className="mb-5 text-2xl">Order summary</h2>
             {live && (offline || issues.length > 0) && (

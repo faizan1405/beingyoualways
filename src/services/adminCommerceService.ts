@@ -48,7 +48,7 @@ export interface ShippingSettings { enabled: boolean; flatFeePaise: number | nul
 export interface CodSettings { enabled: boolean; feePaise: number | null; minOrderPaise: number | null; maxOrderPaise: number | null; regions: Regions<"all_shipping" | "states" | "pincodes"> }
 export interface StoreContact { contactEmail: string; contactPhone: string; supportNote: string }
 export interface AllSettings {
-  shipping: ShippingSettings; cod: CodSettings; store: StoreContact;
+  shipping: ShippingSettings; cod: CodSettings; store: StoreContact; onlineDiscount: { enabled: boolean; percent: number; stackWithCoupons: boolean };
   readiness: { shipping: string[]; cod: string[]; razorpay: { configured: boolean; mode: "test" | "live" | null; webhookSecretSet: boolean; keyId: string | null }; storeTestMode: boolean };
 }
 
@@ -75,7 +75,7 @@ export const adminCommerce = {
   updateDiscount: async (id: string, d: DiscountInput) => (await post<{ discount: AdminDiscount }>(withId(API_ENDPOINTS.discount, id), d, "PATCH")).discount,
   deleteDiscount: (id: string) => apiRequest<{ deleted: boolean }>(withId(API_ENDPOINTS.discount, id), { method: "DELETE" }),
   settings: () => apiRequest<AllSettings>(API_ENDPOINTS.settings),
-  saveSettings: (kind: "shipping" | "cod" | "store", value: unknown) => post<AllSettings>(withId(API_ENDPOINTS.settingsSection, kind), value, "PUT"),
+  saveSettings: (kind: "shipping" | "cod" | "store" | "onlineDiscount", value: unknown) => post<AllSettings>(withId(API_ENDPOINTS.settingsSection, kind), value, "PUT"),
 };
 
 /** Rupees typed by staff → integer paise (blank stays null). */

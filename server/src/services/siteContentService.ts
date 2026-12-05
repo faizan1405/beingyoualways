@@ -24,6 +24,19 @@ export const contentBulkSchema = z.object({
 
 export type ContentWriteInput = z.infer<typeof contentWriteSchema>;
 
+const campaignSchema = z.object({
+  homeBanners: z.object({ video: z.string().url().startsWith("https://").nullable(), poster: z.string().url().startsWith("https://").nullable(), serumImage: z.string().url().startsWith("https://").nullable(), oilImage: z.string().url().startsWith("https://").nullable(), expressImage: z.string().url().startsWith("https://").nullable() }).optional(),
+  promo: z.object({ enabled: z.boolean(), heading: z.string().max(200), startsAt: z.string().refine((v) => !v || Number.isFinite(Date.parse(v))).optional(), endsAt: z.string().refine((v) => !v || Number.isFinite(Date.parse(v))).optional() }).passthrough().optional(),
+  productOrder: z.record(z.array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)).max(100)).optional(),
+}).passthrough();
+const validateEntry = (key: string, value: unknown) => {
+  if (key !== "site.content") return;
+  const parsed = campaignSchema.safeParse(value);
+  if (!parsed.success) throw badRequest("Campaign media, promotion dates or product ordering is invalid.");
+  const p = parsed.data.promo;
+  if (p?.startsAt && p.endsAt && Date.parse(p.startsAt) > Date.parse(p.endsAt)) throw badRequest("Promotion expiry must follow its start.");
+};
+
 const json = (v: unknown) => (v as Prisma.InputJsonValue);
 
 export function createSiteContentService(prisma: PrismaClient) {
@@ -41,6 +54,7 @@ export function createSiteContentService(prisma: PrismaClient) {
     },
 
     async write(input: ContentWriteInput, actor: Actor) {
+      validateEntry(input.key, input.value);
       await prisma.siteContent.upsert({
         where: { key: input.key },
         create: { key: input.key, value: json(input.value) },
@@ -51,6 +65,7 @@ export function createSiteContentService(prisma: PrismaClient) {
     },
 
     async writeBulk(items: Record<string, unknown>, actor: Actor) {
+      for (const [key, value] of Object.entries(items)) validateEntry(key, value);
       for (const [key, value] of Object.entries(items)) {
         const parsed = keySchema.safeParse(key);
         if (!parsed.success) throw badRequest("One of the names isn't valid.");

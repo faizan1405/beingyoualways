@@ -1,0 +1,160 @@
+# Being You – Always — Final client revision report
+
+**Implementation date:** 5 December 2026. **Deployment:** none. The published store and Hostinger were not touched.
+
+## A. Executive summary
+
+The existing store was updated, not replaced. The main changes are three homepage campaign positions, direct homepage product shopping, new display orders and concern labels, white concern cards, neutral studio product backgrounds, green purchase buttons, genuine MySQL product-rating aggregates, product FAQ editing, bag/checkout complementary products, four hidden configurable combo drafts, component-level stock lifecycle, scheduled promotions, and an editable server-validated 5% online discount.
+
+**Counting basis:** the brief's 21 numbered requirement groups, each counted equally; this is not an assertion that every sub-bullet is complete. 10 PASS groups, 11 PARTIAL groups, 0 entirely unimplemented groups. Strict complete-group percentage: **10 / 21 × 100 = 47.6%**. Partial groups are not counted as complete. Media approvals, missing catalogue facts and real deployment checks prevent full completion.
+
+The supplied diagnostic references `src/pages/Index.tsx`, which is absent in this TanStack project. The actual website build signal is clean; no unrelated file was fabricated to address that diagnostic.
+
+## B. Requirement status
+
+| ID | Requirement | Implementation | Frontend | Backend | Test | Remaining dependency |
+|---|---|---|---|---|---|---|
+| 1 | Three premium homepage banners | Three campaign positions; video/loop/mute/controls/poster support; genuine packshot fallbacks; admin file uploads and URLs | PARTIAL | PASS | PARTIAL | Authorized video; real woman/serum/oil photography and textures. No AI imagery generated. |
+| 2 | Homepage sequence | Campaigns → best sellers → optional promo → vertical story → three shopping bands → combos → concern promotion → concerns → stories/videos → standards/promise; other approved sections retained afterwards | PASS | PASS | PASS | Promo remains off without approved copy/code. |
+| 3 | Best sellers | Serum, sunscreen, hair oil, shampoo in exact initial order; existing records, first four selected products | PASS | PASS | PASS | Live migration and owner review |
+| 4 | Vertical storytelling | Four stages, transitions/progress retained; Express photo configurable | PARTIAL | PASS | PARTIAL | Genuine woman with Being You product photograph |
+| 5 | Direct homepage shopping | Eight skin-care picks, three hair-care picks, seven available colour products; photos/prices/rating state/add/View All | PASS | PASS | PASS | Magic Drop remains unpriced draft |
+| 6 | Concern names/cards | Gentle Skin Cleanser, Hydration, Open Pores, Hair Fall & Hair Growth; white card bottoms; existing links/filter keys preserved for old URLs | PARTIAL | PARTIAL | PASS | Open Pores remains empty: unsupported product claims were not assigned. Canonical URL keys remain legacy for compatibility. |
+| 7 | Concern promotion | Larger photo/content band and existing Explore button, transformations unchanged | PASS | PASS | PASS | No new concern imagery |
+| 8 | Theme/buttons | White page, studio image surfaces, shared green primary/purchase CTAs, existing focus/tap/motion system | PASS | N/A | PASS | No claim of pixel-perfect review of every old secondary action |
+| 9 | Real ratings/moderation | MySQL aggregate average/count of eligible product reviews; shared five-star display and No Reviews Yet; approve/reject/product/status filters | PASS | PASS | PASS | Genuine review content and consent evidence supplied by owner |
+| 10 | Product pages | Hover zoom removed; four-slide existing galleries retained; ingredient/benefit/how-to sections preserved; FAQ editor and product review list | PARTIAL | PASS | PASS | Product-specific approved FAQs are not invented. New combo galleries await photos. |
+| 11 | Cross-selling | Existing relatedSlugs reused on PDP, bag and checkout; server reprices additions; initial hair/cleanser complements seeded | PASS | PASS | PASS | Sunscreen→Night Serum relationship withheld pending identity |
+| 12 | Four combos | Four zero-price hidden drafts; editable component variants/units; server component stock aggregation and immutable order snapshots | PARTIAL | PASS | PASS | All four prices and photos; Night Serum needed for two skin combos. Draft component lists intentionally incomplete until confirmed. |
+| 13 | Discontinued wax | Wax and wax/aloe combo archived; history/assets kept; standalone aloe active; storefront hides archived records | PASS | PASS | PASS | Run migration on authorized deployment |
+| 14 | Coupon strip | Existing promo extended with code, active switch, optional UTC dates and admin editing; server validates saved shape/dates | PARTIAL | PASS | PASS | Approved promotion. Displayed coupon copy does not itself create a discount; discount API enforces eligibility. |
+| 15 | Online-payment savings | Initially 5%; merchandise after coupon, before shipping; COD exclusion; owner rate/stacking controls; order/CSV split | PASS | PASS | PASS | Real Razorpay credentials and staging test payment |
+| 16 | Branding/navigation | Category names updated; existing search/account/wishlist/bag retained | PARTIAL | PASS | PASS | Updated client logo |
+| 17 | Customer videos | Ten existing videos successfully decoded/played; native controls and single-player logic retained; existing stories preserved | PARTIAL | PARTIAL | PARTIAL | No physical iOS/Android test; imported legacy media visibility is still separate from live review management |
+| 18 | Production admin/backend | Existing Express/Prisma/MySQL extended; secured existing permissions, audited changes; no new backend/cloud/database product | PARTIAL | PASS | PASS | Live migrations, credentials, production persistence verification; concern taxonomy itself remains code-defined while product tags are editable |
+| 19 | Responsive/performance | Nine widths, seven routes each; no overflow/runtime errors in 63 checks; lazy photos/videos retained | PARTIAL | N/A | PASS | No physical device/performance benchmark or full signed-in admin matrix at all widths |
+| 20 | Regression audit | 212 website tests; 72 server unit tests; 150 real-MySQL tests; signed-in local settings and checkout UI; ten video checks | PARTIAL | PASS | PASS | Real providers, full launch regression and production build verification in this turn |
+| 21 | Detailed report | This report with status, timeline, catalogue, backend, tests, dependencies/readiness and change inventory | PASS | N/A | PASS | None |
+
+## C. Implementation timeline
+
+1. Read both revision documents and client screenshot reference; confirmed the request is feature work, not the unrelated generated compiler diagnostic. Asked only for missing approved media and Night Serum identity.
+2. Changed catalogue/navigation/concern presentation and initial picks without duplicating standalone products or altering verified prices.
+3. Added online discount settings and historical order breakdown; MySQL aggregate rating summaries and product-linked public review filtering; nullable moderation fixes and product FAQ storage.
+4. Reworked homepage ordering and category tabs into direct shopping bands; preserved story transitions; added campaign/promo editing and complementary recommendations.
+5. Added hidden combo definitions, component validation, shared inventory demand, immutable stock allocation snapshots and lifecycle release/commit/restock.
+6. Installed existing server dependencies with npm ci. Nix Prisma engine download initially failed; used matching Debian engine binaries outside the repository for local verification. No deployment/runtime package workaround was committed.
+7. Updated obsolete tests for changed catalogue counts and discount totals. Replaced an environment-sensitive unwritable `/proc` fixture with a deterministic file-as-directory failure fixture. Fixed the unreachable-database test to alter URL password even when its test account initially has no password.
+8. Verified automated suites and actual browser UI. Local browser hostname mismatch initially discarded the cookie; corrected only the isolated test server's allowed origins, then signed in normally and verified settings persistence and COD/online switching.
+
+## D. Actual homepage structure
+
+1. Main campaign: requested headline, genuine serum fallback until authorized video exists.
+2. Mulberry Face Serum campaign.
+3. Moringa Hair Oil campaign.
+4. Our Best Sellers.
+5. Promotional strip **only when enabled with approved heading and within dates**.
+6. The Beauty of Being You (Discover, Care, Nourish, Express).
+7. Shop All Products — Skin Care.
+8. Shop All Products — Hair Care.
+9. Shop All Products — Color Cosmetics.
+10. Combo Offers navigation band (draft combos not publicly purchasable).
+11. Explore by Concern promotion.
+12. What does your skin need? / Shop by Concern.
+13. Customer stories/testimonials.
+14. Trusted & Engaging Experience videos.
+15. Global Standards (neutral wording retained; unverified sourcing not asserted).
+16. What We Stand For.
+17. Retained approved Our Story, founder note, general FAQs and contact sections.
+18. Newsletter and footer.
+
+## E. Catalogue changes
+
+- Before: 22 records, 20 active standalone/imported records, two drafts.
+- After: **26 records: 18 active, six drafts, two archived**.
+- Added four *combo* records only; no duplicated standalone products.
+- Archived `herbal-wax-powder`, `wax-powder-aloe-vera-gel-combo`. Historical orders and original image files remain.
+- Draft combos: `de-tan-combo`, `skin-care-combo`, `hair-care-combo`, `complete-hair-care-combo`. Price is zero and status draft, never purchasable until the owner supplies an approved price and publishes.
+- Existing standalone sizes/prices are unchanged. Display retains verified catalogue names rather than inventing a Maple/Moringa rename where catalogue wording differs.
+- Night Serum has not been equated to Mulberry Serum. Skin combos omit this unresolved component and explicitly flag it.
+- Default complementary relationships are oil→shampoo, shampoo→oil/mask, mask→shampoo, cleansers→sunscreen. Existing owner relationships are preserved by migration when already populated.
+- No new generated imagery; no packaging relabeling. Existing real packshots now sit on neutral studio surfaces. Express retains its old photo until approved replacement.
+
+## F. Admin, backend and database
+
+**Migration:** `server/prisma/migrations/20261205090000_final_client_revisions/migration.sql`.
+
+Adds Product.faqs, Product.comboComponents, Order.onlineDiscountTotal, OrderItem.stockAllocations and CONTENT_VIDEO media kind. Archives discontinued records, inserts online-discount policy only when missing, applies requested imported best-seller picks and fills empty initial complementary relationships. Existing orders get zero online savings and keep old totals. Applied and reset repeatedly on isolated local databases; **not applied to Hostinger**. Prisma migrations track application once; run `prisma migrate deploy`, never manually replay ALTER statements.
+
+Run catalogue seed after migrations to create missing combo drafts. Seed is idempotent and preserves existing products/admin edits. Shipping/COD values and stock are not filled by production seed.
+
+**Existing endpoints extended:**
+- Product create/update/public list/detail: FAQ/component fields; public MySQL rating summaries; combo component availability.
+- GET `/api/reviews?productId=...`: eligible product-specific reviews, maximum 100 latest returned. No review pagination UI added.
+- Existing admin review writes: nullable clears, existing moderation permissions.
+- PUT `/api/admin/settings/onlineDiscount`: settings.write permission; rate/enabled/stacking policy.
+- Existing quote/order/payment routes: central server totals, online/coupon split; Razorpay exact amount preserved.
+- Existing admin order detail/export: separate online and coupon savings.
+- Existing media upload: authorized CONTENT_VIDEO using existing signature/size/storage checks.
+- Existing site.content write: banner URLs, promo dates, product ordering validation; no separate CMS/backend.
+
+**Inventory:** shared components plus standalone demands aggregate before atomic updates. COD deducts components, online reserves components; verified payment commits once, cancellation/expiry/return releases/restores snapshots. Editing a combo later never changes an old order's stock allocation. Self-reference and nested combos refused.
+
+**Pricing:** online eligible base = merchandise minus coupon savings. Round using existing integer-paise helper. Shipping uses existing after-all-discounts threshold rule. Non-stacking means coupon priority; changing policy never changes historical orders. Refund verification/cancellation messages continue using stored actual grand total.
+
+**Security:** inherited server-side sessions, permissions, CSRF/CORS, payment checks retained. Unauthorized discount settings write tested (401). Browser settings save/read-back verified through a real local admin session. No credentials added to source.
+
+## G. Test results
+
+| Check | Passed | Failed | Scope |
+|---|---:|---:|---|
+| Website automated tests | 212 | 0 | 24 files |
+| Server unit tests | 72 | 0 | 7 files |
+| Real MySQL/MariaDB integration tests | 150 | 0 | 7 files; isolated local DB |
+| Responsive route checks | 63 | 0 | 9 widths × 7 routes; overflow/runtime check |
+| Existing video decode/play checks | 10 | 0 | Chromium, muted programmatic playback |
+| Signed-in local admin/checkout walkthrough | 1 | 0 | Save 6%, reload reads 6%, restore 5%; populated checkout, online/COD switches |
+| Latest automatic website build signal | PASS | 0 | build OK; not a Hostinger deployment |
+| Server TypeScript verification | PASS | 0 | all current source/tests |
+| Production packaging build in this turn | NOT TESTED | — | Prior Phase 6 build not counted as current verification |
+| Real Razorpay/Google/Meta/SMTP | NOT TESTED | — | Test gateways are explicitly stand-ins |
+
+Widths: 320, 360, 375, 390, 430, 768, 1024, 1440, 1920. Routes: homepage, Shop All, serum product, empty bag, empty checkout, Explore by Concern, admin sign-in. Populated checkout and signed-in settings additionally checked in a separate local site/API copy. No physical devices tested.
+
+New integration cases cover exact 5%/COD amounts, quote/order/Razorpay parity, historical split, unauthenticated write refusal, rate persistence, genuine-rating exclusion/moderation, optional review clears, FAQ persistence, four hidden combos, component deduction and cancellation after definition changes, aggregate shortage rollback, duplicate online payment commitment, and invalid self-components.
+
+Screenshots are kept alongside this report under `docs/final-revision-screenshots/`. No secret inputs are included.
+
+## H. Client dependencies
+
+- Updated logo.
+- Authorized main MP4 and optimized poster; Pinterest reference alone is not permission or a downloadable source.
+- Genuine approved serum/hair-oil banner photographs with woman, texture/dropper/oil droplets; Express-stage photograph.
+- Night Serum product identity and approved prices/photos for all four combos.
+- Approved product-specific FAQ text and any unsupported ingredient/benefit evidence.
+- Approved promotional copy/code/discount, if a strip should be active.
+- Existing outstanding shipping/COD/stock and service credentials; Hostinger staging authorization/settings.
+- Genuine review records and consent/purchase evidence; no fabricated test records are production seed.
+
+## I. Readiness
+
+- **Frontend:** locally usable; PARTIAL visual completion pending media; automatic build OK.
+- **Admin:** new live controls implemented and settings UI verified signed in; full device/admin regression pending.
+- **Backend/database:** all 222 tests pass locally; migration not deployed.
+- **Hostinger:** source/migrations/seed ready for authorized staging, current production packaging/host checks still needed.
+- **Razorpay:** store-side test gateway flow verified; real test credentials/webhook/payment still pending.
+- **Google/WhatsApp/SMTP:** existing integrations preserved and regression-tested with stand-ins; no real connection/send claimed.
+- **Launch:** **not approved and not ready for production launch** until dependencies and staging acceptance are resolved.
+
+## J. Actionable remaining checklist
+
+1. Obtain approved media and logo; upload in Admin → Website content and verify desktop/mobile video framing/fallback.
+2. Confirm Night Serum, complete skin-combo component mappings, enter approved combo prices and four approved gallery slides, then publish.
+3. Supply approved FAQs, genuine reviews and promotional content.
+4. Confirm Open Pores product support before linking products; consider canonical concern URLs only with redirect strategy.
+5. Complete live management of imported customer media and concern taxonomy if required; full physical mobile single-play/fullscreen test.
+6. Authorize staging deployment; run migrations and idempotent catalogue seed, enter real stock/shipping/COD, run deployment preflight.
+7. Run current production packaging build and full authenticated admin/shop regression on staging; real test Razorpay payment, Google sign-in, allowed-recipient WhatsApp/email.
+8. Review sourcing/legal/claims and sign off before any production publish.
+
+**Changed areas:** homepage components, global button/photo tokens, catalogue revision/mappings/seed, product/checkout/bag/editor routes, live content/review/settings/order screens, product/shop/content services, Express product/review/settings/checkout/media/content/order services, pricing/schema/DTO, Prisma schema/migration, regression tests, roadmap and architecture rules. See Git change inventory for exact paths. Commit is recorded in repository history after this report is saved; no deployment is implied by committing.

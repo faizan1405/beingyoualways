@@ -42,6 +42,8 @@ export const productFields = {
   details: z.array(z.object({ label: text(100), value: text(500) })).max(50),
   benefits: list(30, 300).nullable().optional(),
   concerns: z.array(z.string().regex(SLUG)).max(30).nullable().optional(),
+  comboComponents: z.array(z.object({ variantId: z.string().regex(ID), quantity: z.number().int().min(1).max(100) })).max(20).optional(),
+  faqs: z.array(z.object({ q: text(300).min(1), a: text(2000).min(1) })).max(30).optional(),
   relatedSlugs: z.array(z.string().regex(SLUG)).max(20).nullable().optional(),
   shape: z.enum(SHAPES),
   tint: text(60),

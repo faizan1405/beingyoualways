@@ -25,6 +25,8 @@ function base(p: ProductRow) {
     ingredients: strings(p.ingredients) ?? [],
     ...(strings(p.keyIngredients) ? { keyIngredients: strings(p.keyIngredients) } : {}),
     directions: p.directions,
+    comboComponents: Array.isArray(p.comboComponents) ? p.comboComponents as { variantId: string; quantity: number }[] : [],
+    faqs: Array.isArray(p.faqs) ? p.faqs as { q: string; a: string }[] : [],
     details: Array.isArray(p.details) ? (p.details as { label: string; value: string }[]) : [],
     shape: p.shape,
     tint: p.tint,

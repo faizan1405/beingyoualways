@@ -120,3 +120,15 @@ Open (needs the client / Hostinger — cannot be done from here):
 - [x] Docs: staging guide (GitHub → Hostinger steps, env names, provider setup, E2E test plan, backups/rollback), env templates.
 - [x] Verify: clean `npm ci` + build of both apps, start them with staging settings locally, tests.
 - [ ] Blocked (owner): Hostinger staging apps + database, DNS, real provider credentials; real end-to-end tests run on staging afterwards.
+
+# Roadmap — final client revisions (December 2026, not deployed)
+
+- [x] Homepage campaign structure/content management and section sequence; story scenes preserved (approved media pending).
+- [x] Catalogue ordering, navigation, concern labels/white cards, discontinued-product archive.
+- [x] Genuine product ratings, FAQ/recommendation storage and admin controls (client FAQ content pending).
+- [x] Four configurable hidden combo drafts and component inventory lifecycle.
+- [ ] Approved combo pricing/photos and Night Serum identity — client dependency.
+- [x] Promotional dates/coupons and server-validated editable 5% online discount.
+- [x] Responsive/browser/regression tests and detailed completion report (production integrations remain unverified).
+- [ ] Client assets: authorized video, banner photos, Express photo, updated logo.
+- [ ] Client confirmation: Night Serum identity and combo prices; live credentials/deployment remain blocked.

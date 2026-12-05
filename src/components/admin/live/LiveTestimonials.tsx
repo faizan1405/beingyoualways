@@ -84,18 +84,20 @@ function Stories({ reviews, onChanged }: { reviews: AdminReview[]; onChanged: ()
   const products = useAllProducts().filter((p) => p.status === "active");
   const [draft, setDraft] = useState<Draft>(blank);
   const [del, setDel] = useState<AdminReview | null>(null);
+  const [productFilter, setProductFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
   const [filter, setFilter] = useState<TestimonialCategory | "">("");
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState<string | null>(null);
   const up = (patch: Partial<Draft>) => setDraft({ ...draft, ...patch });
   const editing = draft.id !== null;
-  const shown = reviews.filter((r) => !filter || (r.category ?? "").toLowerCase() === filter.toLowerCase());
+  const shown = reviews.filter((r) => (!filter || (r.category ?? "").toLowerCase() === filter.toLowerCase()) && (!productFilter || r.productId === productFilter) && (!statusFilter || r.status === statusFilter));
 
   const save = async () => {
     if (draft.name.trim().length < 2) { toast.error("Add the customer's name."); return; }
     if (draft.quote.trim().length < 10) { toast.error("Add the customer's exact words (at least a sentence)."); return; }
     if (draft.published && !(draft.verified && draft.consent)) { toast.error("A story can only be published once it is verified and the customer has given permission."); return; }
-    if (draft.published && draft.placements.length === 0) { toast.error("Choose at least one place for it to appear."); return; }
+    if (draft.published && draft.placements.length === 0 && !draft.productId) { toast.error("Choose at least one place for it to appear."); return; }
     setBusy(true);
     const body = {
       authorName: draft.name.trim(), body: draft.quote.trim(), category: draft.category, city: draft.city.trim() || null,
@@ -178,6 +180,7 @@ function Stories({ reviews, onChanged }: { reviews: AdminReview[]; onChanged: ()
   return (
     <AdminPage title="Customer stories" subtitle="Stored in the store database. Only verified + consented + published stories appear on the storefront — the server enforces this too.">
       <div className="grid gap-4 xl:grid-cols-[1fr_400px]">
+        <div className="xl:col-span-2 flex flex-wrap gap-3"><select aria-label="Filter reviews by product" className={adminInput} value={productFilter} onChange={(e) => setProductFilter(e.target.value)}><option value="">All products</option>{products.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select><select aria-label="Filter reviews by status" className={adminInput} value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}><option value="">All statuses</option><option value="PENDING">Awaiting approval</option><option value="PUBLISHED">Published</option><option value="HIDDEN">Rejected / hidden</option></select></div>
         <Panel title={`Stories (${reviews.length})`} action={
           <select aria-label="Filter by category" className="h-8 rounded-md border border-input bg-background px-2 text-xs" value={filter} onChange={(e) => setFilter(e.target.value as TestimonialCategory)}>
             <option value="">All categories</option>{testimonialCategories.map((c) => <option key={c}>{c}</option>)}
@@ -202,6 +205,8 @@ function Stories({ reviews, onChanged }: { reviews: AdminReview[]; onChanged: ()
                     </div>
                     <div className="flex flex-col gap-1">
                       <Button size="sm" variant="outline" onClick={() => setDraft(fromReview(r))}>Edit</Button>
+                      <Button size="sm" disabled={busy || !r.verifiedPurchase || !r.consentGiven} onClick={() => { setBusy(true); void adminContent.updateReview(r.id, { status: "PUBLISHED" }).then(onChanged).catch((e: Error) => toast.error(e.message)).finally(() => setBusy(false)); }}>Approve</Button>
+                      <Button size="sm" variant="outline" disabled={busy} onClick={() => { setBusy(true); void adminContent.updateReview(r.id, { status: "HIDDEN" }).then(onChanged).catch((e: Error) => toast.error(e.message)).finally(() => setBusy(false)); }}>Reject / hide</Button>
                       <Button size="sm" variant="ghost" aria-label={`Delete story from ${r.authorName}`} onClick={() => setDel(r)}><Trash2 /></Button>
                     </div>
                   </li>

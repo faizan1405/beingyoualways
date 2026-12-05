@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { applyPatch, magicDropDraft, reviseStored } from "@/lib/catalogue-revision";
+import { addedProducts, applyPatch, magicDropDraft, reviseStored } from "@/lib/catalogue-revision";
 import { products } from "@/lib/mock-data";
 import { checkVariant, productInfoSections } from "@/lib/variants";
 import { filterProducts } from "@/services/productService";
@@ -11,7 +11,7 @@ const bySlug = (s: string) => products.find((p) => p.slug === s)!;
 const price = (s: string) => { const v = bySlug(s).variants[0]!; return [v.price, v.compareAtPrice]; };
 
 describe("catalogue audit — no duplicates", () => {
-  it("has 22 products: the 20 imported + the Magic Drop and body lotion drafts", () => expect(products).toHaveLength(22));
+  it("has 26 products: existing records plus four unpriced combo drafts", () => expect(products).toHaveLength(26));
   it("has unique ids and slugs", () => {
     expect(new Set(products.map((p) => p.id)).size).toBe(products.length);
     expect(new Set(products.map((p) => p.slug)).size).toBe(products.length);
@@ -89,7 +89,7 @@ describe("saved demo data upgrade", () => {
     expect(s!.variants[0]!.label).toBe("50 g");
     expect(s!.variants[0]!.price).toBe(455);
     expect(s!.images).toEqual(bySlug("sunscreen").images);
-    expect(rest.map((p) => p.id)).toEqual([magicDropDraft.id, "bya-draft-body-lotion"]);
+    expect(rest.map((p) => p.id)).toEqual(addedProducts.map((p) => p.id));
   });
   it("keeps an admin's uploaded photos and own edits", () => {
     const edited = { ...old("face-serum"), images: ["data:image/webp;base64,AAA"], directions: "Admin wrote this", name: "My name" };

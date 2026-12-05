@@ -8,6 +8,8 @@ import type { Product } from "@/lib/types";
 import { isUnconfirmed, mrpOf, requiresChoice, variantKindLabel } from "@/lib/variants";
 import { minPrice, totalStock } from "@/services/productService";
 import { cn } from "@/lib/utils";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { ProductRating } from "./ProductRating";
 import { ProductVisual } from "./ProductVisual";
 
 export function ProductCard({ product, index = 0 }: { product: Product; index?: number | undefined }) {
@@ -22,7 +24,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
   const mrp = choose ? null : mrpOf(only);
   const kind = variantKindLabel(product);
   const fromPrice = choose && new Set(product.variants.map((v) => v.price)).size > 1;
-  const actionCls = "btn-motion btn-fill relative flex h-11 w-full items-center justify-center gap-1.5 rounded-btn border border-primary/70 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary transition-colors hover:text-primary-foreground [--btn-fill:var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  const actionCls = buttonVariants({ variant: "lux", size: "lg", className: "w-full px-2" });
 
   const quickAdd = () => {
     if (busy.current || !only) return;
@@ -38,7 +40,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         <Link to="/product/$slug" params={{ slug: product.slug }} aria-label={product.name}>
           <ProductVisual
             src={product.images?.[0]} shape={product.shape} tint={product.tint} label={product.name} variant={index}
-            className="aspect-square transition-transform duration-[1100ms] ease-[var(--ease-lux)] group-hover:scale-[1.06]"
+            className="aspect-square"
           />
         </Link>
         <button
@@ -54,7 +56,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         {!out && mrp && <span className="absolute left-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent-foreground">Offer</span>}
       </div>
       <div className="mt-4 flex flex-1 flex-col">
-        {/* Ratings/review counts render here only once verified review data exists — never placeholder numbers. */}
+        <ProductRating summary={product.ratingSummary} />
         <Link to="/product/$slug" params={{ slug: product.slug }} className="line-clamp-2 font-serif text-lg leading-snug transition-colors hover:text-primary md:text-xl">
           {product.name}
         </Link>
@@ -86,9 +88,9 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
               Choose {kind} <ArrowRight className="size-3.5" />
             </Link>
           ) : (
-            <button type="button" onClick={quickAdd} className={actionCls} aria-label={`Add ${product.name} to bag`}>
+            <Button type="button" onClick={quickAdd} className={actionCls} aria-label={`Add ${product.name} to bag`}>
               {added ? <><Check className="size-3.5" /> Added</> : <><Plus className="size-3.5 transition-transform duration-300 group-hover:rotate-90" /> Add to bag</>}
-            </button>
+            </Button>
           )}
         </div>
       </div>

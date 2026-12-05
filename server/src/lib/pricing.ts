@@ -1,5 +1,5 @@
 import { percentOf, type Paise } from "./money.js";
-import { inRegion, type CodSettings, type ShippingSettings } from "./settingsSchema.js";
+import { inRegion, type OnlineDiscountSettings, type CodSettings, type ShippingSettings } from "./settingsSchema.js";
 
 // Pure price rules (no database) so every total can be unit-tested. Inputs are database values in paise.
 
@@ -50,7 +50,7 @@ export function evaluateDiscount(d: DiscountRule, lines: PricedLine[], now: Date
   return { ok: true, amountPaise: amount };
 }
 
-export interface Totals { subtotalPaise: Paise; discountPaise: Paise; shippingPaise: Paise; codFeePaise: Paise; totalPaise: Paise }
+export interface Totals { subtotalPaise: Paise; discountPaise: Paise; couponDiscountPaise: Paise; onlineDiscountPaise: Paise; shippingPaise: Paise; codFeePaise: Paise; totalPaise: Paise }
 
 /** Shipping is charged on the amount after discount; free above the owner's threshold when one is set. */
 export function shippingFee(s: ShippingSettings, afterDiscount: Paise): Paise {
@@ -59,12 +59,16 @@ export function shippingFee(s: ShippingSettings, afterDiscount: Paise): Paise {
   return s.flatFeePaise;
 }
 
-export function computeTotals(input: { lines: PricedLine[]; discountPaise: Paise; shipping: ShippingSettings; codFeePaise: Paise }): Totals {
+export function computeTotals(input: { lines: PricedLine[]; discountPaise: Paise; shipping: ShippingSettings; codFeePaise: Paise; paymentMethod?: "cod" | "razorpay"; onlineDiscount?: OnlineDiscountSettings; hasCoupon?: boolean }): Totals {
   const subtotalPaise = subtotalOf(input.lines);
-  const discountPaise = Math.min(input.discountPaise, subtotalPaise);
+  const couponDiscountPaise = Math.max(0, Math.min(input.discountPaise, subtotalPaise));
+  const policy = input.onlineDiscount;
+  const onlineDiscountPaise = input.paymentMethod === "razorpay" && policy?.enabled && (policy.stackWithCoupons || !input.hasCoupon)
+    ? percentOf(subtotalPaise - couponDiscountPaise, policy.percent) : 0;
+  const discountPaise = couponDiscountPaise + onlineDiscountPaise;
   const shippingPaise = shippingFee(input.shipping, subtotalPaise - discountPaise);
   const totalPaise = subtotalPaise - discountPaise + shippingPaise + input.codFeePaise;
-  return { subtotalPaise, discountPaise, shippingPaise, codFeePaise: input.codFeePaise, totalPaise };
+  return { subtotalPaise, discountPaise, couponDiscountPaise, onlineDiscountPaise, shippingPaise, codFeePaise: input.codFeePaise, totalPaise };
 }
 
 /** Why COD can't be used for this order (null = allowed). Checked against the amount before the COD fee. */

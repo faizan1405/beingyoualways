@@ -12,7 +12,7 @@ const idParam = (v: unknown) => {
   return p.data;
 };
 
-const KINDS = ["PRODUCT_IMAGE", "GALLERY_SLIDE", "REVIEW_PHOTO", "REVIEW_VIDEO", "POSTER", "CONTENT_IMAGE"] as const;
+const KINDS = ["PRODUCT_IMAGE", "GALLERY_SLIDE", "REVIEW_PHOTO", "REVIEW_VIDEO", "POSTER", "CONTENT_IMAGE", "CONTENT_VIDEO"] as const;
 
 /**
  * Upload settings travel as query parameters so the request body stays a plain file upload. The file

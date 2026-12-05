@@ -83,9 +83,9 @@ describe("1-3. server, MySQL connection and migrations", () => {
 describe("catalogue migration", () => {
   it("imports all configured products with their exact prices, shades and photos", async () => {
     expect(await prisma.product.count()).toBe(catalogue.products.length);
-    expect(await prisma.product.count({ where: { status: "ACTIVE" } })).toBe(20);
+    expect(await prisma.product.count({ where: { status: "ACTIVE" } })).toBe(18);
     const res = await request(app).get("/api/products");
-    expect(res.body.products).toHaveLength(20);
+    expect(res.body.products).toHaveLength(18);
     for (const seeded of catalogue.products.filter((p) => p.status === "active")) {
       const got = res.body.products.find((p: { id: string }) => p.id === seeded.id);
       expect(got.variants.map((v: { label: string; price: number }) => [v.label, v.price])).toEqual(seeded.variants.map((v) => [v.label, v.price]));
@@ -225,7 +225,9 @@ describe("7-12. products persist in MySQL", () => {
 
 describe("14. server errors don't expose credentials", () => {
   it("an unreachable database returns a plain message without the connection details", async () => {
-    const broken = DB.replace(/:\/\/([^:]+):([^@]+)@/, "://$1:WrongPw-Secret-999@");
+    const brokenUrl = new URL(DB);
+    brokenUrl.password = "WrongPw-Secret-999";
+    const broken = brokenUrl.toString();
     const badPrisma = createPrisma(broken);
     const badApp = createApp({ config, prisma: badPrisma, logger: createLogger("debug", (l) => logLines.push(l)) });
     const health = await request(badApp).get("/api/health");

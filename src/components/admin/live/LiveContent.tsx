@@ -74,6 +74,17 @@ function ContentForms({ initial, onChanged }: { initial: Loaded; onChanged: () =
     finally { setUploading(false); }
   };
 
+  const uploadBanner = async (key: keyof NonNullable<SiteContent["homeBanners"]>, file: File | undefined) => {
+    if (!file) return;
+    setUploading(true);
+    try {
+      const media = await adminContent.uploadMedia(file, { kind: key === "video" ? "CONTENT_VIDEO" : "CONTENT_IMAGE", alt: "Client-approved homepage campaign" });
+      set("homeBanners", { video: null, poster: null, serumImage: null, oilImage: null, expressImage: null, ...c.homeBanners, [key]: absoluteMediaUrl(media.url) });
+      toast.success("Uploaded — save content to publish this asset to the storefront.");
+    } catch (e) { toast.error(e instanceof Error ? e.message : "Upload failed."); }
+    finally { setUploading(false); }
+  };
+
   const restore = async () => {
     setBusy(true);
     try {
@@ -96,6 +107,10 @@ function ContentForms({ initial, onChanged }: { initial: Loaded; onChanged: () =
       </div>}>
       {dirty && <p role="status" className="rounded-md bg-accent/15 px-3 py-2 text-xs">You have unsaved changes. <button type="button" className="underline" onClick={() => { setC(initial.content); setReviewed(initial.reviewed); }}>Discard</button></p>}
       <div className="grid gap-4 xl:grid-cols-2 [&>*]:min-w-0">
+        <Panel title="Homepage campaign media" className="xl:col-span-2">
+          <p className="mb-4 text-xs text-warning">Only use client-authorized media. Video and woman/product photographs await approval; genuine pack photos remain until then.</p>
+          <div className="grid gap-4 sm:grid-cols-2">{([['video', 'Authorized MP4 video'], ['poster', 'Video fallback poster'], ['serumImage', 'Woman applying serum banner'], ['oilImage', 'Woman applying hair oil banner'], ['expressImage', 'Express-stage photograph']] as const).map(([key, label]) => <div key={key}><label className={adminLabel} htmlFor={`banner-${key}`}>{label} (HTTPS)</label><input id={`banner-${key}`} type="url" className={adminInput} value={c.homeBanners?.[key] ?? ""} onChange={(e) => set("homeBanners", { video: null, poster: null, serumImage: null, oilImage: null, expressImage: null, ...c.homeBanners, [key]: e.target.value || null })} /><input aria-label={`Upload ${label}`} type="file" accept={key === "video" ? "video/mp4" : "image/*"} disabled={uploading} className="mt-2 w-full text-xs" onChange={(e) => { void uploadBanner(key, e.target.files?.[0]); e.target.value = ""; }} /></div>)}</div>
+        </Panel>
         <Panel title="Homepage announcement">
           <label className="flex items-center justify-between text-sm">Show a slim announcement line above the header <Switch checked={c.announcement.enabled} onCheckedChange={(v) => set("announcement", { ...c.announcement, enabled: v })} aria-label="Show announcement" /></label>
           <label htmlFor="an" className={`${adminLabel} mt-3`}>Text</label>
@@ -104,12 +119,17 @@ function ContentForms({ initial, onChanged }: { initial: Loaded; onChanged: () =
         </Panel>
 
         <Panel title="Promotional banner">
-          <label className="flex items-center justify-between text-sm">Show below the homepage hero <Switch checked={c.promo.enabled} onCheckedChange={(v) => set("promo", { ...c.promo, enabled: v })} aria-label="Show promotional banner" /></label>
+          <label className="flex items-center justify-between text-sm">Show after Our Best Sellers <Switch checked={c.promo.enabled} onCheckedChange={(v) => set("promo", { ...c.promo, enabled: v })} aria-label="Show promotional banner" /></label>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <div className="sm:col-span-2"><label htmlFor="ph" className={adminLabel}>Heading</label><input id="ph" maxLength={70} className={adminInput} value={c.promo.heading} onChange={(e) => set("promo", { ...c.promo, heading: e.target.value })} /></div>
             <div className="sm:col-span-2"><label htmlFor="pt" className={adminLabel}>Text</label><textarea id="pt" rows={2} maxLength={200} className={ta} value={c.promo.text} onChange={(e) => set("promo", { ...c.promo, text: e.target.value })} /></div>
             <div><label htmlFor="pl" className={adminLabel}>Button goes to</label><select id="pl" className={adminInput} value={c.promo.linkTo} onChange={(e) => set("promo", { ...c.promo, linkTo: e.target.value as PromoLink })}>{PROMO_LINKS.map((l) => <option key={l.to} value={l.to}>{l.label}</option>)}</select></div>
             <div><label htmlFor="pb" className={adminLabel}>Button label</label><input id="pb" maxLength={24} className={adminInput} value={c.promo.linkLabel} onChange={(e) => set("promo", { ...c.promo, linkLabel: e.target.value })} /></div>
+          </div>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            <div><label htmlFor="promo-code" className={adminLabel}>Approved coupon code</label><input id="promo-code" className={adminInput} value={c.promo.couponCode ?? ""} onChange={(e) => set("promo", { ...c.promo, couponCode: e.target.value })} /></div>
+            <div><label htmlFor="promo-start" className={adminLabel}>Starts (UTC ISO date)</label><input id="promo-start" className={adminInput} value={c.promo.startsAt ?? ""} onChange={(e) => set("promo", { ...c.promo, startsAt: e.target.value })} /></div>
+            <div><label htmlFor="promo-end" className={adminLabel}>Expires (UTC ISO date)</label><input id="promo-end" className={adminInput} value={c.promo.endsAt ?? ""} onChange={(e) => set("promo", { ...c.promo, endsAt: e.target.value })} /></div>
           </div>
           <div className="mt-3 flex items-center gap-3">
             {c.promo.image ? <img src={c.promo.image} alt="Promotional banner" className="h-16 w-28 rounded object-cover" /> : <div className="grid h-16 w-28 place-items-center rounded border border-dashed border-input text-[10px] text-muted-foreground">No image</div>}
@@ -119,6 +139,9 @@ function ContentForms({ initial, onChanged }: { initial: Loaded; onChanged: () =
           </div>
         </Panel>
 
+        <Panel title="Homepage product display order" className="xl:col-span-2">
+          <div className="grid gap-6 md:grid-cols-3">{homeCategoryGroups.filter((g) => g.key !== "de-tan").map((g) => { const slugs = c.productOrder?.[g.key] ?? g.slugs; return <div key={g.key}><h3 className="mb-3 font-serif text-xl">{g.label}</h3><ol className="space-y-2">{slugs.map((slug, i) => <li key={slug} className="flex items-center justify-between gap-2 text-xs"><span className="min-w-0 truncate">{products.find((p) => p.slug === slug)?.name ?? slug}</span><span className="flex shrink-0"><Button variant="ghost" size="icon" className="size-7" aria-label={`Move ${slug} up`} disabled={i === 0} onClick={() => set("productOrder", { ...c.productOrder, [g.key]: swap(slugs, i, -1) })}><ArrowUp /></Button><Button variant="ghost" size="icon" className="size-7" aria-label={`Move ${slug} down`} disabled={i === slugs.length - 1} onClick={() => set("productOrder", { ...c.productOrder, [g.key]: swap(slugs, i, 1) })}><ArrowDown /></Button></span></li>)}</ol></div>; })}</div>
+        </Panel>
         <Panel title="Homepage sections">
           <p className="mb-3 text-xs text-muted-foreground">Hide a section without deleting it. The hero is always shown.</p>
           <ul className="grid gap-2 sm:grid-cols-2">

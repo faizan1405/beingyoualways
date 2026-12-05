@@ -33,10 +33,11 @@ function SettingsForms({ s, onSaved }: { s: AllSettings; onSaved: (s: AllSetting
   const [busy, setBusy] = useState<string | null>(null);
   const [ship, setShip] = useState(() => ({ enabled: s.shipping.enabled, fee: paiseToRupeesText(s.shipping.flatFeePaise), free: paiseToRupeesText(s.shipping.freeAbovePaise), mode: s.shipping.regions.mode, states: s.shipping.regions.states, pins: s.shipping.regions.pincodePrefixes.join(", "), min: s.shipping.estimateMinDays?.toString() ?? "", max: s.shipping.estimateMaxDays?.toString() ?? "", note: s.shipping.estimateNote, qty: String(s.shipping.maxQtyPerLine) }));
   const [cod, setCod] = useState(() => ({ enabled: s.cod.enabled, fee: paiseToRupeesText(s.cod.feePaise), min: paiseToRupeesText(s.cod.minOrderPaise), max: paiseToRupeesText(s.cod.maxOrderPaise), mode: s.cod.regions.mode, states: s.cod.regions.states, pins: s.cod.regions.pincodePrefixes.join(", ") }));
+  const [online, setOnline] = useState(s.onlineDiscount);
   const [store, setStore] = useState(s.store);
   useEffect(() => setStore(s.store), [s.store]);
 
-  const save = async (kind: "shipping" | "cod" | "store", build: () => unknown) => {
+  const save = async (kind: "shipping" | "cod" | "store" | "onlineDiscount", build: () => unknown) => {
     setBusy(kind);
     try { onSaved(await adminCommerce.saveSettings(kind, build())); toast("Saved to the store database"); }
     catch (e) { toast.error(e instanceof Error ? e.message : "Not saved."); } finally { setBusy(null); }
@@ -90,6 +91,15 @@ function SettingsForms({ s, onSaved }: { s: AllSettings; onSaved: (s: AllSetting
         </form>
       </Panel>
 
+      <Panel title="Online payment discount">
+        <form onSubmit={(e) => { e.preventDefault(); void save("onlineDiscount", () => online); }} className="grid gap-4 sm:grid-cols-2">
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={online.enabled} onChange={(e) => setOnline({ ...online, enabled: e.target.checked })} /> Offer an online-payment discount</label>
+          <F id="online-percent" label="Discount (%)"><input id="online-percent" type="number" min="0" max="100" step="0.1" className={adminInput} value={online.percent} onChange={(e) => setOnline({ ...online, percent: Number(e.target.value) })} /></F>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={online.stackWithCoupons} onChange={(e) => setOnline({ ...online, stackWithCoupons: e.target.checked })} /> Combine with coupon discounts</label>
+          <p className="text-xs text-muted-foreground">Calculated after merchandise discounts, before shipping. COD never qualifies. If combining is off, an applied coupon takes priority.</p>
+          <Button type="submit" variant="lux" disabled={busy === "onlineDiscount"}>Save online discount</Button>
+        </form>
+      </Panel>
       <Panel title="Online payments (Razorpay)">
         {r.razorpay.configured
           ? <p className="flex items-center gap-2 text-sm text-success"><CheckCircle2 className="size-4" /> Connected in <strong>{r.razorpay.mode === "live" ? "LIVE" : "TEST"}</strong> mode (key {r.razorpay.keyId}). Webhook secret {r.razorpay.webhookSecretSet ? "set" : "missing"}.</p>

@@ -10,7 +10,7 @@ const group = (key: string) => homeCategoryGroups.find((g) => g.key === key)!;
 
 describe("client website corrections (Nov 2026)", () => {
   it("header category row is Skin | Hair | De-Tan Care | Cosmetic | Combos | About Us, with no Shop item", () => {
-    expect(navigationConfig.header.map((n) => n.label)).toEqual(["Skin", "Hair", "De-Tan Care", "Cosmetic", "Combos", "About Us"]);
+    expect(navigationConfig.header.map((n) => n.label)).toEqual(["Skin Care", "Hair Care", "De-Tan Care", "Color Cosmetics", "Combo Offers", "About Us"]);
     expect(navigationConfig.header.some((n) => /shop/i.test(n.label) || (n.to as string) === "/shop")).toBe(false);
   });
 
@@ -32,7 +32,7 @@ describe("client website corrections (Nov 2026)", () => {
   });
 
   it("groups follow the client's lists: 6 skin, 3 hair, 3 de-tan", () => {
-    expect(productsForGroup(products, group("skin").slugs).map((p) => p.slug)).toEqual(["face-wash", "tomato-face-wash", "toner", "aloe-vera-gel", "sunscreen", "face-serum"]);
+    expect(productsForGroup(products, group("skin").slugs).map((p) => p.slug)).toEqual(["face-wash", "tomato-face-wash", "toner", "sunscreen", "face-serum", "aloe-vera-gel", "face-mask", "volcanic-scrub"]);
     expect(productsForGroup(products, group("hair").slugs).map((p) => p.slug)).toEqual(["hair-oil", "shampoo", "hair-mask"]);
     expect(productsForGroup(products, group("de-tan").slugs).map((p) => p.slug)).toEqual(["tomato-face-wash", "face-mask", "volcanic-scrub"]);
   });
@@ -47,7 +47,7 @@ describe("client website corrections (Nov 2026)", () => {
   it("Best Seller picks apply to saved data: only the four chosen products are marked", () => {
     const saved = products.map((p) => ({ ...p, bestSeller: p.slug === "kajal" }));
     const marked = applyBestSellerPicks(saved, bestSellerSlugs).filter((p) => p.bestSeller).map((p) => p.slug).sort();
-    expect(marked).toEqual(["face-serum", "hair-mask", "hair-oil", "liquid-matte-lipstick"]);
+    expect(marked).toEqual(["face-serum", "hair-oil", "shampoo", "sunscreen"]);
   });
 
   it("countries are India, Korea, Spain, Brazil, Germany, United States, under a neutral heading", () => {

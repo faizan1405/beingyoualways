@@ -12,7 +12,7 @@ describe("homepage Best Seller", () => {
   });
 
   it("starts with exactly the client's four picks, in their order", () => {
-    expect(selectHighDemand(products).map((p) => p.slug)).toEqual(["face-serum", "hair-oil", "hair-mask", "liquid-matte-lipstick"]);
+    expect(selectHighDemand(products).map((p) => p.slug)).toEqual(["face-serum", "sunscreen", "hair-oil", "shampoo"]);
   });
 
   it("skips products hidden from the shop even when marked", () => {

@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { SampleBadge } from "@/components/shop/DemoNotice";
 import { ProductCard } from "@/components/shop/ProductCard";
+import { ProductRating } from "@/components/shop/ProductRating";
+import { productReviewService } from "@/services/productReviewService";
 import { ProductGallery } from "@/components/shop/ProductGallery";
 import { QtyStepper } from "@/components/site/CartLines";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -27,7 +29,8 @@ export const Route = createFileRoute("/_site/product/$slug")({
     if (!product) throw notFound();
     const related = await productService.related(product);
     const alsoLike = await productService.alsoLike(product, related.map((r) => r.id));
-    return { product, related, alsoLike };
+    const reviews = await productReviewService.list(product.id, product.slug);
+    return { product, related, alsoLike, reviews };
   },
   head: ({ loaderData }) => {
     const p = loaderData?.product;
@@ -53,7 +56,7 @@ export const Route = createFileRoute("/_site/product/$slug")({
 });
 
 function ProductPage() {
-  const { product: loaded, related: loadedRelated, alsoLike: loadedAlsoLike } = Route.useLoaderData();
+  const { product: loaded, related: loadedRelated, alsoLike: loadedAlsoLike, reviews } = Route.useLoaderData();
   const p = useLiveProduct(loaded);
   // Admin "related products" picks are saved in this browser, so re-pick after mount.
   const related = useLiveProducts(loadedRelated, (all) => relatedFor(all, all.find((x) => x.id === loaded.id) ?? loaded));
@@ -164,6 +167,7 @@ function ProductPage() {
             {p.isSample && <SampleBadge />}
           </div>
           <h1 className="mt-3 text-[1.9rem] leading-[1.1] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">{p.name}</h1>
+          <ProductRating summary={p.ratingSummary} />
           {!isUnconfirmed(p.shortDescription) && <p className="mt-4 leading-relaxed text-muted-foreground">{p.shortDescription}</p>}
 
           <div className="mt-6">
@@ -305,6 +309,7 @@ function ProductPage() {
                 </dl>
                 {p.sourceUrl && <a href={p.sourceUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-xs text-primary underline-offset-4 hover:underline">View original listing <ExternalLink className="size-3" /></a>}
               </AccordionContent></AccordionItem>
+            {(p.faqs ?? []).map((f, i) => <AccordionItem key={i} value={`faq-${i}`}><AccordionTrigger className="font-serif text-xl font-normal">{f.q}</AccordionTrigger><AccordionContent className="text-sm text-muted-foreground">{f.a}</AccordionContent></AccordionItem>)}
             <AccordionItem value="ship"><AccordionTrigger className="font-serif text-xl font-normal">Shipping & returns</AccordionTrigger>
               <AccordionContent className="space-y-2 text-sm leading-relaxed text-muted-foreground">
                 <p>Shipping charges and delivery times are pending confirmation by Being You and will be shown before you pay.</p>
@@ -314,9 +319,11 @@ function ProductPage() {
         </div>
       </section>
 
+      <section className="container-lux border-t border-border py-14"><h2 className="text-3xl">Customer Reviews</h2><ProductRating summary={p.ratingSummary} /><div className="mt-6 divide-y divide-border">{reviews.map((r) => <article key={r.id} className="py-5"><p className="text-sm font-semibold">{r.authorName}</p>{r.rating != null && <ProductRating summary={{ average: r.rating, count: 1 }} />}<p className="mt-3 text-sm text-muted-foreground">{r.body}</p></article>)}</div></section>
+
       {related.length > 0 && (
         <section className="container-lux py-16 md:py-20">
-          <TextReveal text={`More from ${cat.name}`} className="mb-8 text-3xl md:text-4xl" />
+          <TextReveal text={"Complete your routine"} className="mb-8 text-3xl md:text-4xl" />
           <StaggerContainer className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">{related.map((r, i) => <ProductCard key={r.id} product={r} index={i} />)}</StaggerContainer>
         </section>
       )}

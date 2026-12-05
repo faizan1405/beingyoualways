@@ -141,6 +141,10 @@ model Product {
   concerns         Json?
   /// string[] | null — hand-picked related product slugs
   relatedSlugs     Json?
+  /// Product-specific approved questions and answers
+  faqs             Json?
+  /// Fixed component variant IDs and units; nested combos are refused
+  comboComponents  Json?
   shape            String           @db.VarChar(20)
   tint             String           @db.VarChar(60)
   featured         Boolean          @default(false)
@@ -354,6 +358,7 @@ model Order {
   paymentStatus        OrderPaymentStatus @default(PENDING)
   subtotal             Decimal            @db.Decimal(10, 2)
   discountTotal        Decimal            @default(0) @db.Decimal(10, 2)
+  onlineDiscountTotal  Decimal            @default(0) @db.Decimal(10, 2)
   /// null only on rows from before shipping was configured
   shippingTotal        Decimal?           @db.Decimal(10, 2)
   codFee               Decimal            @default(0) @db.Decimal(10, 2)
@@ -426,6 +431,8 @@ model OrderItem {
   unitPrice    Decimal         @db.Decimal(10, 2)
   quantity     Int
   lineTotal    Decimal         @db.Decimal(10, 2)
+  /// Immutable component stock snapshot, null for legacy standalone items
+  stockAllocations Json?
 
   @@index([orderId])
   @@index([productId])
@@ -597,6 +604,7 @@ enum MediaKind {
   POSTER
   /// image used by the website content screens (promo banner, about)
   CONTENT_IMAGE
+  CONTENT_VIDEO
 }
 
 enum MediaStatus {

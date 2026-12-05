@@ -19,7 +19,7 @@ const PRODUCT_KINDS = new Set<MediaKind>(["PRODUCT_IMAGE", "GALLERY_SLIDE"]);
 const REVIEW_KINDS = new Set<MediaKind>(["REVIEW_PHOTO", "REVIEW_VIDEO", "POSTER"]);
 
 /** Shop imagery a visitor may fetch without any story being published. */
-const PUBLIC_KINDS = new Set<MediaKind>(["PRODUCT_IMAGE", "GALLERY_SLIDE", "CONTENT_IMAGE"]);
+const PUBLIC_KINDS = new Set<MediaKind>(["PRODUCT_IMAGE", "GALLERY_SLIDE", "CONTENT_IMAGE", "CONTENT_VIDEO"]);
 
 /** What a file really is, decided by its first bytes — never by the name or the browser's label. */
 const SIGNATURES = [
@@ -164,7 +164,7 @@ export function createMediaService(prisma: PrismaClient, config: Config) {
 
   /** Uploads one file: streams it to disk, checks what it really is, then records it. */
   async function upload(req: Request, input: { kind: MediaKind; productId?: string; reviewId?: string; alt?: string; position?: number }, actor: MediaActor) {
-    const isVideo = input.kind === "REVIEW_VIDEO";
+    const isVideo = input.kind === "REVIEW_VIDEO" || input.kind === "CONTENT_VIDEO";
     const maxBytes = isVideo ? config.media.maxVideoBytes : config.media.maxImageBytes;
     await mkdir(join(root, "tmp"), { recursive: true });
     const tempPath = join(root, "tmp", `${randomBytes(12).toString("hex")}.part`);
@@ -489,7 +489,7 @@ export function createMediaService(prisma: PrismaClient, config: Config) {
     inspect,
     serve,
     readStored,
-    isVideoKind: (k: MediaKind) => k === "REVIEW_VIDEO",
+    isVideoKind: (k: MediaKind) => k === "REVIEW_VIDEO" || k === "CONTENT_VIDEO",
     imageKinds: IMAGE_KINDS,
     view,
   };

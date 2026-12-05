@@ -18,6 +18,13 @@ export function createProductService(prisma: PrismaClient) {
     return c.id;
   };
 
+  const checkComponents = async (tx: Prisma.TransactionClient, productId: string, components: { variantId: string; quantity: number }[]) => {
+    if (new Set(components.map((c) => c.variantId)).size !== components.length) throw badRequest("Each combo component can appear only once.");
+    if (!components.length) return;
+    const variants = await tx.productVariant.findMany({ where: { id: { in: components.map((c) => c.variantId) } }, include: { product: true } });
+    if (variants.length !== components.length || variants.some((v) => v.productId === productId || v.product.status !== "ACTIVE" || (Array.isArray(v.product.comboComponents) && v.product.comboComponents.length > 0))) throw badRequest("Combos require existing active standalone products; nested combos are not allowed.");
+  };
+
   const ensureSlugFree = async (tx: Prisma.TransactionClient, slug: string, exceptId?: string) => {
     const other = await tx.product.findUnique({ where: { slug }, select: { id: true } });
     if (other && other.id !== exceptId) throw conflict("Another product already uses this web address — change the name or address.");
@@ -70,15 +77,35 @@ export function createProductService(prisma: PrismaClient) {
     return parts.length ? parts.join("; ") : "details";
   }
 
+  const ratingsFor = async (ids: string[]) => {
+    const rows = await prisma.review.groupBy({ by: ["productId"], where: { productId: { in: ids }, status: "PUBLISHED", consentGiven: true, verifiedPurchase: true, rating: { not: null } }, _avg: { rating: true }, _count: { rating: true } });
+    return new Map(rows.map((r) => [r.productId, { average: r._avg.rating, count: r._count.rating }]));
+  };
+
+  const publicProducts = async (rows: ProductRow[]) => {
+    const ratings = await ratingsFor(rows.map((r) => r.id));
+    const ids = rows.flatMap((r) => Array.isArray(r.comboComponents) ? (r.comboComponents as { variantId: string; quantity: number }[]).map((c) => c.variantId) : []);
+    const components = await prisma.productVariant.findMany({ where: { id: { in: ids } }, include: { inventory: true, product: true } });
+    const byId = new Map(components.map((v) => [v.id, v]));
+    return rows.map((r) => {
+      const p = toPublicProduct(r);
+      const cs = Array.isArray(r.comboComponents) ? r.comboComponents as { variantId: string; quantity: number }[] : [];
+      const available = cs.length > 0 && cs.every((c) => { const v = byId.get(c.variantId); return v?.product.status === "ACTIVE" && v.inventory?.quantity != null && v.inventory.quantity - v.inventory.reserved >= c.quantity; });
+      return { ...p, ...(cs.length ? { variants: p.variants.map((v) => ({ ...v, stock: available ? 1 : 0 })) } : {}), ratingSummary: ratings.get(r.id) ?? { average: null, count: 0 } };
+    });
+  };
   return {
     async listPublic() {
       const rows = await prisma.product.findMany({ where: { status: "ACTIVE" }, include: productInclude, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] });
-      return rows.map(toPublicProduct);
+      return publicProducts(rows);
     },
     async getPublic(idOrSlug: string) {
       const row = await prisma.product.findFirst({ where: { status: "ACTIVE", OR: [{ id: idOrSlug }, { slug: idOrSlug }] }, include: productInclude });
       if (!row) throw notFound("This product isn't available.");
-      return toPublicProduct(row);
+      const result = await publicProducts([row]);
+      const product = result[0];
+      if (!product) throw notFound("This product is unavailable.");
+      return product;
     },
     async listAdmin() {
       const rows = await prisma.product.findMany({ include: productInclude, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] });
@@ -113,6 +140,8 @@ export function createProductService(prisma: PrismaClient) {
             benefits: json(input.benefits),
             concerns: json(input.concerns),
             relatedSlugs: json(input.relatedSlugs),
+            faqs: json(input.faqs),
+            comboComponents: json(input.comboComponents),
             shape: input.shape,
             tint: input.tint,
             featured: input.featured,
@@ -123,6 +152,7 @@ export function createProductService(prisma: PrismaClient) {
             sortOrder: (last._max.sortOrder ?? 0) + 1,
           },
         });
+        await checkComponents(tx, id, input.comboComponents ?? []);
         await writeVariants(tx, id, input.variants, []);
         await writeImages(tx, id, input.images);
         await logActivity(tx, actor, { action: "product.create", entityType: "product", entityId: id, summary: `Created ${input.name} (${input.status})` });
@@ -138,6 +168,7 @@ export function createProductService(prisma: PrismaClient) {
         const nextStatus = input.status ?? (before.status.toLowerCase() as "active" | "draft" | "archived");
         const nextVariants: VariantInput[] = input.variants ?? before.variants.map((v) => ({ id: v.id, label: v.label, kind: v.kind === "SHADE" ? "shade" : "size", price: Number(v.price), compareAtPrice: v.compareAtPrice == null ? null : Number(v.compareAtPrice) }));
         checkRules(nextStatus, nextVariants);
+        if (input.comboComponents) await checkComponents(tx, id, input.comboComponents);
         if (input.slug && input.slug !== before.slug) await ensureSlugFree(tx, input.slug, id);
         const data: Prisma.ProductUpdateInput = {};
         if (input.slug !== undefined) data.slug = input.slug;
@@ -152,6 +183,8 @@ export function createProductService(prisma: PrismaClient) {
         if (input.details !== undefined) data.details = input.details;
         if (input.benefits !== undefined) data.benefits = json(input.benefits);
         if (input.concerns !== undefined) data.concerns = json(input.concerns);
+        if (input.comboComponents !== undefined) data.comboComponents = input.comboComponents;
+        if (input.faqs !== undefined) data.faqs = input.faqs;
         if (input.relatedSlugs !== undefined) data.relatedSlugs = json(input.relatedSlugs);
         if (input.shape !== undefined) data.shape = input.shape;
         if (input.tint !== undefined) data.tint = input.tint;

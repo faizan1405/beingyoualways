@@ -11,7 +11,7 @@ import { inRegion, shippingProblems } from "../lib/settingsSchema.js";
 import type { Logger } from "../logger.js";
 import { checkOrderToken, orderToken } from "./orderLinks.js";
 import {
-  isUniqueViolation, lockOrder, orderInclude, publicOrder, releaseDiscountUse, releaseStock, snapshotOf, withRetry, type OrderRow, type Tx,
+  isUniqueViolation, lockOrder, stockLinesOf, orderInclude, publicOrder, releaseDiscountUse, releaseStock, snapshotOf, withRetry, type OrderRow, type Tx,
 } from "./orderShared.js";
 import { toGatewayPayment, type GatewayPayment, type PaymentGateway } from "./razorpay.js";
 import type { SettingsService } from "./settingsService.js";
@@ -62,6 +62,15 @@ export async function priceLines(db: Db, input: CartLineInput[], maxQtyPerLine: 
     include: { product: { include: { category: true } }, inventory: true },
   });
   const byId = new Map(variants.map((v) => [v.id, v]));
+  const componentIds = variants.flatMap((v) => Array.isArray(v.product.comboComponents) ? (v.product.comboComponents as { variantId: string; quantity: number }[]).map((c) => c.variantId) : []);
+  const components = await db.productVariant.findMany({ where: { id: { in: componentIds } }, include: { inventory: true, product: true } });
+  const componentById = new Map(components.map((v) => [v.id, v]));
+  const demand = new Map<string, number>();
+  for (const l of lines) {
+    const v = byId.get(l.variantId);
+    const cs = v && Array.isArray(v.product.comboComponents) ? v.product.comboComponents as { variantId: string; quantity: number }[] : [];
+    for (const c of cs.length ? cs : [{ variantId: l.variantId, quantity: 1 }]) demand.set(c.variantId, (demand.get(c.variantId) ?? 0) + c.quantity * l.quantity);
+  }
   const views: LineView[] = [];
   const priced: PricedLine[] = [];
   for (const l of lines) {
@@ -73,10 +82,15 @@ export async function priceLines(db: Db, input: CartLineInput[], maxQtyPerLine: 
     let status: LineStatus = "ok";
     let message: string | null = null;
     if (!usable || unitPaise <= 0) { status = "unavailable"; message = `${name} is no longer available. Please remove it from your bag.`; }
+    else if (Array.isArray(v.product.comboComponents) && v.product.comboComponents.length > 0) {
+      const cs = v.product.comboComponents as { variantId: string; quantity: number }[];
+      if (cs.some((c) => { const component = componentById.get(c.variantId); return !component || component.product.status !== "ACTIVE" || component.inventory?.quantity == null || component.inventory.quantity - component.inventory.reserved < (demand.get(c.variantId) ?? 0); })) { status = "insufficient_stock"; message = `${name} has an unavailable component. Please review your bag.`; }
+    }
     else if (v.inventory?.quantity == null) { status = "unavailable"; message = `${name}${variantLabel ? ` (${variantLabel})` : ""} can't be ordered right now. Please remove it from your bag.`; }
     else if (v.inventory.quantity - v.inventory.reserved <= 0) { status = "sold_out"; message = `${name}${variantLabel ? ` (${variantLabel})` : ""} is sold out. Please remove it from your bag.`; }
     else if (v.inventory.quantity - v.inventory.reserved < l.quantity) { status = "insufficient_stock"; message = `Only a limited quantity of ${name}${variantLabel ? ` (${variantLabel})` : ""} is available — please lower the quantity.`; }
     else if (l.quantity > maxQtyPerLine) { status = "limit"; message = `You can order up to ${maxQtyPerLine} of each item.`; }
+    if (status === "ok" && l.quantity > maxQtyPerLine) { status = "limit"; message = `You can order up to ${maxQtyPerLine} of each item.`; }
     const seen = l.seenUnitPrice == null ? null : Math.round(l.seenUnitPrice * 100);
     views.push({
       productId: l.productId, variantId: l.variantId, name, variantLabel, quantity: l.quantity, unitPaise,
@@ -141,7 +155,7 @@ export function createCheckoutService(deps: { prisma: PrismaClient; config: Conf
   }
 
   async function createOrderTx(tx: Tx, input: PlaceOrderInput, cartHash: string) {
-    const [shipping, cod] = [await settings.shipping(tx), await settings.cod(tx)];
+    const [shipping, cod, onlineDiscount] = [await settings.shipping(tx), await settings.cod(tx), await settings.onlineDiscount(tx)];
     const { views, priced, ok } = await priceLines(tx, input.lines, shipping.maxQtyPerLine);
     if (!ok) throw new HttpError(409, "cart_changed", "Some items in your bag changed. Please review your bag before placing the order.", { lines: views });
     const now = new Date();
@@ -166,11 +180,18 @@ export function createCheckoutService(deps: { prisma: PrismaClient; config: Conf
       if (why) throw new HttpError(409, "cod_unavailable", why);
       codFeePaise = cod.feePaise ?? 0;
     }
-    const totals = computeTotals({ lines: priced, discountPaise, shipping, codFeePaise });
+    const totals = computeTotals({ lines: priced, discountPaise, shipping, codFeePaise, paymentMethod: input.paymentMethod, onlineDiscount, hasCoupon: !!discountId });
     if (totals.totalPaise <= 0) throw new HttpError(409, "invalid_total", "This order total can't be paid. Please contact the store.");
 
+    const commercialVariants = await tx.productVariant.findMany({ where: { id: { in: priced.map((l) => l.variantId) } }, include: { product: true } });
+    const allocations = new Map(commercialVariants.map((v) => [v.id, Array.isArray(v.product.comboComponents) && v.product.comboComponents.length ? v.product.comboComponents as { variantId: string; quantity: number }[] : [{ variantId: v.id, quantity: 1 }]]));
+    const stockDemand = new Map<string, { variantId: string; quantity: number; productName: string; variantLabel: string }>();
+    for (const l of priced) for (const c of allocations.get(l.variantId) ?? []) {
+      const prev = stockDemand.get(c.variantId);
+      stockDemand.set(c.variantId, { variantId: c.variantId, quantity: (prev?.quantity ?? 0) + c.quantity * l.quantity, productName: l.productName, variantLabel: l.variantLabel });
+    }
     // Stock: COD deducts now; online payment holds (reserves) until the payment is verified.
-    for (const l of [...priced].sort((a, b) => a.variantId.localeCompare(b.variantId))) {
+    for (const l of [...stockDemand.values()].sort((a, b) => a.variantId.localeCompare(b.variantId))) {
       const changed = isCod
         ? await tx.$executeRaw`UPDATE Inventory SET quantity = quantity - ${l.quantity} WHERE variantId = ${l.variantId} AND quantity IS NOT NULL AND quantity - reserved >= ${l.quantity}`
         : await tx.$executeRaw`UPDATE Inventory SET reserved = reserved + ${l.quantity} WHERE variantId = ${l.variantId} AND quantity IS NOT NULL AND quantity - reserved >= ${l.quantity}`;
@@ -196,13 +217,13 @@ export function createCheckoutService(deps: { prisma: PrismaClient; config: Conf
       data: {
         orderNumber: newOrderNumber(now), customerId: customer.id, customerName: contact.name, email: contact.email, phone: contact.phone,
         status: isCod ? "NEW" : "PENDING_PAYMENT", paymentMethod: isCod ? "COD" : "RAZORPAY", paymentStatus: isCod ? "COD_PENDING" : "PENDING",
-        subtotal: fromPaise(totals.subtotalPaise), discountTotal: fromPaise(totals.discountPaise), shippingTotal: fromPaise(totals.shippingPaise),
+        subtotal: fromPaise(totals.subtotalPaise), discountTotal: fromPaise(totals.discountPaise), onlineDiscountTotal: fromPaise(totals.onlineDiscountPaise), shippingTotal: fromPaise(totals.shippingPaise),
         codFee: fromPaise(totals.codFeePaise), grandTotal: fromPaise(totals.totalPaise),
         discountId, discountCode: discountId ? input.discountCode ?? null : null,
         shippingAddressId: addr.id, shippingSnapshot: snapshot,
         stockState: isCod ? "COMMITTED" : "RESERVED", reservationExpiresAt: isCod ? null : new Date(now.getTime() + config.paymentHoldMs),
         checkoutKey: input.checkoutKey, cartHash, isTest,
-        items: { create: priced.map((l) => ({ productId: l.productId, variantId: l.variantId, productName: l.productName, variantLabel: l.variantLabel, unitPrice: fromPaise(l.unitPaise), quantity: l.quantity, lineTotal: fromPaise(lineTotal(l)) })) },
+        items: { create: priced.map((l) => ({ productId: l.productId, variantId: l.variantId, productName: l.productName, variantLabel: l.variantLabel, unitPrice: fromPaise(l.unitPaise), quantity: l.quantity, lineTotal: fromPaise(lineTotal(l)), stockAllocations: (allocations.get(l.variantId) ?? []).map((c) => ({ variantId: c.variantId, quantity: c.quantity * l.quantity })) })) },
         payments: { create: { method: isCod ? "COD" : "RAZORPAY", status: "PENDING", amount: fromPaise(totals.totalPaise), isTest } },
         events: {
           create: [{
@@ -240,7 +261,7 @@ export function createCheckoutService(deps: { prisma: PrismaClient; config: Conf
       }
       const shortfall: string[] = [];
       const taken: { variantId: string; quantity: number }[] = [];
-      const sorted = [...o.items].sort((a, b) => (a.variantId ?? "").localeCompare(b.variantId ?? ""));
+      const sorted = stockLinesOf(o.items);
       const label = (i: (typeof sorted)[number]) => `${i.productName} (${i.variantLabel}) × ${i.quantity}`;
       if (o.stockState === "RESERVED") {
         for (const i of sorted) {
@@ -345,7 +366,7 @@ export function createCheckoutService(deps: { prisma: PrismaClient; config: Conf
 
     /** Bag / checkout totals from database prices and the owner's rules. Nothing is reserved. */
     async quote(input: QuoteInput) {
-      const [shipping, cod] = await Promise.all([settings.shipping(), settings.cod()]);
+      const [shipping, cod, onlineDiscount] = await Promise.all([settings.shipping(), settings.cod(), settings.onlineDiscount()]);
       const { views, priced, ok } = await priceLines(prisma, input.lines, shipping.maxQtyPerLine);
       const blockers: { code: string; message: string }[] = [];
       if (!ok) blockers.push({ code: "cart_changed", message: "Some items in your bag need your attention." });
@@ -364,10 +385,11 @@ export function createCheckoutService(deps: { prisma: PrismaClient; config: Conf
       if (input.paymentMethod === "cod" && codWhy) blockers.push({ code: "cod_unavailable", message: codWhy });
       if (input.paymentMethod === "razorpay" && razorpayWhy) blockers.push({ code: "payment_unavailable", message: razorpayWhy });
       if (input.discountCode && d && !d.result.ok) blockers.push({ code: "discount_invalid", message: d.result.reason });
-      const totals = base ? computeTotals({ lines: priced, discountPaise, shipping, codFeePaise: input.paymentMethod === "cod" && !codWhy ? codFee : 0 }) : null;
+      const totals = base ? computeTotals({ lines: priced, discountPaise, shipping, codFeePaise: input.paymentMethod === "cod" && !codWhy ? codFee : 0, ...(input.paymentMethod ? { paymentMethod: input.paymentMethod } : {}), onlineDiscount, hasCoupon: !!input.discountCode }) : null;
       return {
         lines: views,
         totals,
+        onlineDiscount,
         discount: input.discountCode ? (d?.result.ok ? { code: input.discountCode, ok: true, amountPaise: d.result.amountPaise, message: null } : { code: input.discountCode, ok: false, amountPaise: 0, message: d?.result.ok === false ? d.result.reason : null }) : null,
         shipping: { configured: shipReady, deliverable },
         methods: { cod: { available: !codWhy, feePaise: codWhy ? null : codFee, reason: codWhy }, razorpay: { available: !razorpayWhy, testMode: gateway?.mode === "test", reason: razorpayWhy } },

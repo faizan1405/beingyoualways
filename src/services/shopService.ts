@@ -3,13 +3,15 @@
 import type { OrderSummary } from "@/lib/types";
 import { API_ENDPOINTS, apiRequest, isBackendConfigured } from "./api";
 
-export interface ServerTotals { subtotalPaise: number; discountPaise: number; shippingPaise: number; codFeePaise: number; totalPaise: number }
+export interface ServerTotals { subtotalPaise: number; discountPaise: number; onlineDiscountPaise?: number; couponDiscountPaise?: number; shippingPaise: number; codFeePaise: number; totalPaise: number }
 export type LineStatus = "ok" | "unavailable" | "sold_out" | "insufficient_stock" | "limit";
 export interface QuoteLine {
   productId: string; variantId: string; name: string; variantLabel: string; quantity: number; unitPaise: number; lineTotalPaise: number;
   status: LineStatus; message: string | null; priceChanged: { fromPaise: number; toPaise: number } | null;
 }
+export interface OnlineDiscountPolicy { enabled: boolean; percent: number; stackWithCoupons: boolean }
 export interface Quote {
+  onlineDiscount?: OnlineDiscountPolicy;
   lines: QuoteLine[];
   totals: ServerTotals | null;
   discount: { code: string; ok: boolean; amountPaise: number; message: string | null } | null;
@@ -19,6 +21,7 @@ export interface Quote {
   canPlaceOrder: boolean;
 }
 export interface CheckoutConfig {
+  onlineDiscount?: OnlineDiscountPolicy;
   shipping: { configured: boolean; flatFeePaise: number | null; freeAbovePaise: number | null; estimate: string | null; estimateNote: string; limitedRegions: boolean; maxQtyPerLine: number };
   cod: { available: boolean; feePaise: number | null; minOrderPaise: number | null; maxOrderPaise: number | null; limitedRegions: boolean };
   razorpay: { available: boolean; testMode: boolean };
@@ -68,6 +71,7 @@ export const shopService = {
 export function summaryFromServer(t: ServerTotals, itemCount: number): OrderSummary {
   return {
     subtotal: t.subtotalPaise / 100, discount: t.discountPaise / 100,
+    ...(t.onlineDiscountPaise != null ? { onlineDiscount: t.onlineDiscountPaise / 100, couponDiscount: (t.couponDiscountPaise ?? t.discountPaise - t.onlineDiscountPaise) / 100 } : {}),
     shipping: t.shippingPaise === 0 ? { state: "free" } : { state: "charged", amount: t.shippingPaise / 100 },
     total: t.totalPaise / 100, itemCount, ...(t.codFeePaise > 0 ? { codFee: t.codFeePaise / 100 } : {}),
   };

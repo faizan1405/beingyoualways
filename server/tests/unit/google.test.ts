@@ -1,7 +1,7 @@
 // Google sign-in, production settings and media-folder rules (no database, no network: Google's
 // signing keys are replaced with a key generated here, so every check runs on real RS256 signatures).
 import { generateKeyPairSync, sign } from "node:crypto";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -70,7 +70,8 @@ describe("production settings", () => {
   it("checks at start that the media folder can be written to", async () => {
     const dir = mkdtempSync(join(tmpdir(), "bya-media-"));
     expect(await checkMediaFolder(join(dir, "nested"))).toEqual({ ok: true });
-    const blocked = await checkMediaFolder("/proc/bya-not-writable");
+    writeFileSync(join(dir, "not-a-folder"), "file");
+    const blocked = await checkMediaFolder(join(dir, "not-a-folder", "nested"));
     expect(blocked.ok).toBe(false);
     rmSync(dir, { recursive: true, force: true });
   });

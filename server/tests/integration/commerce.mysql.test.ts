@@ -117,13 +117,13 @@ describe("1-3. bag: database prices, variants, quantities", () => {
   it("prices come from MySQL; a browser-sent price is never used, only reported as changed", async () => {
     const q = await json(request(app).post("/api/checkout/quote")).send({ lines: [{ productId: LIP.productId, variantId: LIP.a, quantity: 2, seenUnitPrice: 1 }], paymentMethod: "cod" });
     expect(q.body.lines[0]).toMatchObject({ unitPaise: 29900, lineTotalPaise: 59800, status: "ok", priceChanged: { fromPaise: 100, toPaise: 29900 } });
-    expect(q.body.totals).toEqual({ subtotalPaise: 59800, discountPaise: 0, shippingPaise: 7900, codFeePaise: 4900, totalPaise: 72600 });
+    expect(q.body.totals).toEqual({ subtotalPaise: 59800, discountPaise: 0, couponDiscountPaise: 0, onlineDiscountPaise: 0, shippingPaise: 7900, codFeePaise: 4900, totalPaise: 72600 });
   });
   it("changing quantity and shade is re-priced; free shipping applies from ₹999", async () => {
     const q = await json(request(app).post("/api/checkout/quote")).send({ lines: [{ productId: LIP.productId, variantId: LIP.b, quantity: 1 }, { ...SERUM, quantity: 1 }], paymentMethod: "razorpay" });
-    expect(q.body.totals).toEqual({ subtotalPaise: 97900, discountPaise: 0, shippingPaise: 7900, codFeePaise: 0, totalPaise: 105800 });
+    expect(q.body.totals).toEqual({ subtotalPaise: 97900, discountPaise: 4895, couponDiscountPaise: 0, onlineDiscountPaise: 4895, shippingPaise: 7900, codFeePaise: 0, totalPaise: 100905 });
     const q2 = await json(request(app).post("/api/checkout/quote")).send({ lines: [{ productId: LIP.productId, variantId: LIP.b, quantity: 2 }, { ...SERUM, quantity: 1 }], paymentMethod: "razorpay" });
-    expect(q2.body.totals).toMatchObject({ subtotalPaise: 127800, shippingPaise: 0, totalPaise: 127800 });
+    expect(q2.body.totals).toMatchObject({ subtotalPaise: 127800, shippingPaise: 0, totalPaise: 121410 });
   });
   it("rejects a variant sent with the wrong product, over-limit quantities and too much quantity", async () => {
     const wrong = await json(request(app).post("/api/checkout/quote")).send({ lines: [{ productId: SERUM.productId, variantId: LIP.a, quantity: 1 }] });
@@ -399,7 +399,7 @@ describe("17. discount codes", () => {
     await setStock(SERUM.variantId, 20); await setStock(OIL.variantId, 20);
     const q = await json(request(app).post("/api/checkout/quote")).send({ lines: [{ ...SERUM, quantity: 1 }], discountCode: "glow10", paymentMethod: "razorpay" });
     expect(q.body.discount).toMatchObject({ ok: true, amountPaise: 6800 });
-    expect(q.body.totals).toEqual({ subtotalPaise: 68000, discountPaise: 6800, shippingPaise: 7900, codFeePaise: 0, totalPaise: 69100 });
+    expect(q.body.totals).toEqual({ subtotalPaise: 68000, discountPaise: 9860, couponDiscountPaise: 6800, onlineDiscountPaise: 3060, shippingPaise: 7900, codFeePaise: 0, totalPaise: 66040 });
     const small = await json(request(app).post("/api/checkout/quote")).send({ lines: [{ ...LIP, variantId: LIP.a, quantity: 1 }], discountCode: "GLOW10" });
     expect(small.body.discount.ok).toBe(false);
     const hair = await json(request(app).post("/api/checkout/quote")).send({ lines: [{ ...SERUM, quantity: 1 }, { ...OIL, quantity: 1 }], discountCode: "HAIR50" });
@@ -415,7 +415,7 @@ describe("17. discount codes", () => {
     ]);
     expect([a.status, b.status].sort()).toEqual([201, 409]);
     const win = a.status === 201 ? a : b;
-    expect(win.body.order.totals.discountPaise).toBe(6800);
+    expect(win.body.order.totals.discountPaise).toBe(9860);
     expect((await prisma.discount.findUniqueOrThrow({ where: { id: tenId } })).usedCount).toBe(1);
     // the unpaid order expires → the code becomes usable again
     await prisma.order.update({ where: { orderNumber: win.body.order.orderNumber }, data: { reservationExpiresAt: new Date(Date.now() - 1000) } });

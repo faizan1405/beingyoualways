@@ -13,6 +13,8 @@ export const snapshotOf = (o: Pick<Order, "shippingSnapshot">) => o.shippingSnap
 export const totalsOf = (o: Order) => ({
   subtotalPaise: toPaise(o.subtotal),
   discountPaise: toPaise(o.discountTotal),
+  onlineDiscountPaise: toPaise(o.onlineDiscountTotal),
+  couponDiscountPaise: toPaise(o.discountTotal) - toPaise(o.onlineDiscountTotal),
   shippingPaise: toPaise(o.shippingTotal),
   codFeePaise: toPaise(o.codFee),
   totalPaise: toPaise(o.grandTotal),
@@ -64,9 +66,18 @@ export async function withRetry<T>(fn: () => Promise<T>, attempts = 4): Promise<
 export const isUniqueViolation = (e: unknown, field?: string) =>
   e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002" && (!field || JSON.stringify(e.meta?.["target"] ?? "").includes(field));
 
+export function stockLinesOf(items: OrderItem[]) {
+  const demand = new Map<string, { variantId: string; quantity: number; productName: string; variantLabel: string }>();
+  for (const i of items) {
+    const allocations = Array.isArray(i.stockAllocations) ? i.stockAllocations as { variantId: string; quantity: number }[] : i.variantId ? [{ variantId: i.variantId, quantity: i.quantity }] : [];
+    for (const a of allocations) { const prev = demand.get(a.variantId); demand.set(a.variantId, { variantId: a.variantId, quantity: (prev?.quantity ?? 0) + a.quantity, productName: i.productName, variantLabel: i.variantLabel }); }
+  }
+  return [...demand.values()].sort((a, b) => a.variantId.localeCompare(b.variantId));
+}
+
 /** Put back stock / reservations for an order's items. Sorted to avoid deadlocks. */
 export async function releaseStock(tx: Tx, items: OrderItem[], kind: "reserved" | "committed") {
-  for (const i of [...items].sort((a, b) => (a.variantId ?? "").localeCompare(b.variantId ?? ""))) {
+  for (const i of stockLinesOf(items)) {
     if (!i.variantId) continue;
     if (kind === "reserved") await tx.$executeRaw`UPDATE Inventory SET reserved = GREATEST(reserved - ${i.quantity}, 0) WHERE variantId = ${i.variantId}`;
     else await tx.$executeRaw`UPDATE Inventory SET quantity = quantity + ${i.quantity} WHERE variantId = ${i.variantId} AND quantity IS NOT NULL`;

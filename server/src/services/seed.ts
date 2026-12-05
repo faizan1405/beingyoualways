@@ -8,7 +8,7 @@ export interface SeedProduct {
   id: string; slug: string; name: string; category: string; collection?: string; shortDescription: string; description: string;
   ingredients: string[]; keyIngredients?: string[]; directions: string; details: { label: string; value: string }[];
   variants: SeedVariant[]; shape: string; tint: string; images?: string[]; featured: boolean; bestSeller?: boolean;
-  concerns?: string[]; status: "active" | "draft" | "archived"; sourceUrl?: string; benefits?: string[]; relatedSlugs?: string[];
+  concerns?: string[]; status: "active" | "draft" | "archived"; sourceUrl?: string; benefits?: string[]; relatedSlugs?: string[]; comboComponents?: { variantId: string; quantity: number }[];
 }
 export interface SeedCatalogue { categories: { slug: string; name: string; tagline: string; description: string }[]; products: SeedProduct[] }
 
@@ -52,7 +52,7 @@ export async function seedDatabase(prisma: PrismaClient, catalogue: SeedCatalogu
           id: p.id, slug: p.slug, name: p.name, categoryId: category.id, collection: p.collection ?? null,
           shortDescription: p.shortDescription, description: p.description, directions: p.directions,
           ingredients: p.ingredients, keyIngredients: json(p.keyIngredients), details: p.details,
-          benefits: json(p.benefits), concerns: json(p.concerns), relatedSlugs: json(p.relatedSlugs),
+          benefits: json(p.benefits), concerns: json(p.concerns), relatedSlugs: json(p.relatedSlugs), comboComponents: json(p.comboComponents),
           shape: p.shape, tint: p.tint, featured: p.featured, bestSeller: p.bestSeller ?? false,
           status: STATUS[p.status], isSample: false, sourceUrl: p.sourceUrl ?? null, sortOrder,
         },

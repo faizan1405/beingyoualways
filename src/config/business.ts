@@ -60,19 +60,19 @@ export const aboutContent = {
 export const navigationConfig = {
   /** Header category row, in the client's order (Nov 2026 corrections). No standalone "Shop" item. */
   header: [
-    { to: "/skincare", label: "Skin" },
-    { to: "/haircare", label: "Hair" },
+    { to: "/skincare", label: "Skin Care" },
+    { to: "/haircare", label: "Hair Care" },
     { to: "/de-tan-care", label: "De-Tan Care" },
-    { to: "/colour-cosmetics", label: "Cosmetic" },
-    { to: "/combos", label: "Combos" },
+    { to: "/colour-cosmetics", label: "Color Cosmetics" },
+    { to: "/combos", label: "Combo Offers" },
     { to: "/about", label: "About Us" },
   ],
   shop: [
     { to: "/skincare", label: "Skin Care" },
     { to: "/haircare", label: "Hair Care" },
     { to: "/de-tan-care", label: "De-Tan Care" },
-    { to: "/colour-cosmetics", label: "Colour Cosmetics" },
-    { to: "/combos", label: "Combos" },
+    { to: "/colour-cosmetics", label: "Color Cosmetics" },
+    { to: "/combos", label: "Combo Offers" },
   ],
   information: [
     { to: "/explore-concerns", label: "Explore by Concern" },

@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+import { useSiteContent } from "@/hooks/use-demo-store";
 import { productImages } from "@/lib/product-images";
 
 type Stage = { k: string; title: string; copy: string; src: string | undefined; alt: string; bg: string; fg: string; muted: string; cta?: boolean };
@@ -29,6 +30,7 @@ export function stageAt(p: number, n = stages.length) {
 
 /** "The Beauty of Being You" — one sticky, scroll-linked four-stage story on every screen size (layout adapts for phones). */
 export function ScrollStory() {
+  const { homeBanners } = useSiteContent();
   const ref = useRef<HTMLElement>(null);
   const [p, setP] = useState(0);
 
@@ -103,7 +105,7 @@ export function ScrollStory() {
             {stages.map((s, n) => {
               const d = p * (stages.length - 1) - n;
               return (
-                <img key={s.k} src={s.src} alt={n === active ? s.alt : ""} loading="lazy" decoding="async" data-on={n === active || undefined}
+                <img key={s.k} src={s.k === "Express" ? homeBanners?.expressImage ?? s.src : s.src} alt={n === active ? s.k === "Express" && homeBanners?.expressImage ? "Woman using a Being You product" : s.alt : ""} loading="lazy" decoding="async" data-on={n === active || undefined}
                   className="story-img absolute inset-0 h-full w-full object-cover"
                   style={{ transform: `scale(${(1.06 - d * 0.04).toFixed(3)}) translate3d(0, ${(d * -14).toFixed(1)}px, 0)` }} />
               );

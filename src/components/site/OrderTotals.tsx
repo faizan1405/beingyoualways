@@ -14,7 +14,9 @@ export function OrderTotals({ summary: given }: { summary?: OrderSummary | undef
   return (
     <dl className="space-y-3 text-sm">
       <div className="flex justify-between gap-4"><dt>Subtotal <span className="text-muted-foreground">({s.itemCount} {s.itemCount === 1 ? "item" : "items"})</span></dt><dd className="tabular-nums">{inrExact(s.subtotal)}</dd></div>
-      {s.discount > 0 && <div className="flex justify-between gap-4"><dt>Discount</dt><dd className="tabular-nums">−{inrExact(s.discount)}</dd></div>}
+      {s.discount > 0 && s.onlineDiscount == null && <div className="flex justify-between gap-4"><dt>Discount</dt><dd className="tabular-nums">−{inrExact(s.discount)}</dd></div>}
+      {!!s.couponDiscount && <div className="flex justify-between gap-4"><dt>Coupon discount</dt><dd>−{inrExact(s.couponDiscount)}</dd></div>}
+      {!!s.onlineDiscount && <div className="flex justify-between gap-4 text-primary"><dt>Online payment discount</dt><dd>−{inrExact(s.onlineDiscount)}</dd></div>}
       <div className="flex justify-between gap-4">
         <dt>Shipping</dt>
         <dd className="text-right">{s.shipping.state === "pending" ? <span className="text-muted-foreground">Pending confirmation</span> : s.shipping.state === "free" ? "Free" : inrExact(s.shipping.amount)}</dd>

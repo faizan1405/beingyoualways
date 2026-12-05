@@ -14,11 +14,11 @@ const idParam = (v: unknown) => {
 /** Public stories: published, consented and from a verified purchase — nothing else. */
 export function publicReviewRoutes(reviews: ReviewService) {
   const r = Router();
-  const q = z.object({ placement: z.enum(["home", "explore"]).optional() });
+  const q = z.object({ placement: z.enum(["home", "explore"]).optional(), productId: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/).optional() });
   r.get("/", async (req, res) => {
     const parsed = q.safeParse(req.query);
     if (!parsed.success) throw badRequest("That filter isn't valid.");
-    res.json(await reviews.listPublic(parsed.data.placement));
+    res.json(await reviews.listPublic(parsed.data.placement, parsed.data.productId));
   });
   return r;
 }

@@ -3,7 +3,7 @@
 // stored on the server's own disk with their metadata in MySQL.
 import { API_ENDPOINTS, apiRequest, apiUpload, toQuery, withId } from "./api";
 
-export type MediaKind = "PRODUCT_IMAGE" | "GALLERY_SLIDE" | "REVIEW_PHOTO" | "REVIEW_VIDEO" | "POSTER" | "CONTENT_IMAGE";
+export type MediaKind = "PRODUCT_IMAGE" | "GALLERY_SLIDE" | "REVIEW_PHOTO" | "REVIEW_VIDEO" | "POSTER" | "CONTENT_IMAGE" | "CONTENT_VIDEO";
 
 export interface AdminMedia {
   id: string; kind: MediaKind; url: string; originalName: string; mime: string; bytes: number;

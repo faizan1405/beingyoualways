@@ -6,7 +6,7 @@ import { isUnconfirmed } from "@/lib/variants";
 import { catalogueImages, galleryImages } from "@/lib/product-images";
 
 /** Bump when the patches below change, so saved demo data picks them up once. */
-export const CATALOGUE_REVISION = "2026-11-real-packs-3";
+export const CATALOGUE_REVISION = "2026-12-final-client-1";
 
 export interface ProductPatch {
   /** New name, applied only while the product still has the imported name `replacesName`. */
@@ -66,7 +66,10 @@ const refreshesGallery = (slug: string) => rephotographed.includes(slug) || gall
 
 const sameList = (a: string[] | undefined, b: string[] | undefined) => !!a && !!b && a.length === b.length && a.every((v, i) => v === b[i]);
 
+export const complementarySlugs: Record<string, string[]> = { "hair-oil": ["shampoo"], shampoo: ["hair-oil", "hair-mask"], "hair-mask": ["shampoo"], "face-wash": ["sunscreen"], "tomato-face-wash": ["sunscreen"] };
 export function applyPatch(p: Product): Product {
+  p = { ...p, relatedSlugs: p.relatedSlugs ?? complementarySlugs[p.slug] };
+  if (["herbal-wax-powder", "wax-powder-aloe-vera-gel-combo"].includes(p.slug)) return { ...p, status: "archived", featured: false, bestSeller: false };
   const x = productPatches[p.slug];
   if (!x) return p;
   return {
@@ -132,7 +135,13 @@ export const bodyLotionDraft: Product = {
 };
 
 /** Products created by these revisions (added to saved demo data once). */
-export const addedProducts = [magicDropDraft, bodyLotionDraft];
+export const comboDrafts: Product[] = [
+  { slug: "de-tan-combo", name: "De-Tan Combo", category: "skincare" as const, slugs: ["tomato-face-wash", "sunscreen", "face-mask"], pending: "Night Serum identity and price need approval." },
+  { slug: "skin-care-combo", name: "Skin Care Combo", category: "skincare" as const, slugs: ["face-wash", "sunscreen"], pending: "Night Serum identity and price need approval." },
+  { slug: "hair-care-combo", name: "Hair Care Combo — Hair Fall & Growth", category: "haircare" as const, slugs: ["hair-oil", "shampoo"], pending: "Combo price needs approval." },
+  { slug: "complete-hair-care-combo", name: "Complete Hair Care Combo", category: "haircare" as const, slugs: ["hair-oil", "shampoo", "hair-mask"], pending: "Combo price needs approval." },
+].map((c) => ({ id: `bya-draft-${c.slug}`, slug: c.slug, name: c.name, category: c.category, collection: "Combo Offers", shortDescription: c.pending, description: c.pending, ingredients: [], directions: "Follow the directions on each product pack.", details: [{ label: "Approval needed", value: c.pending }], variants: [{ id: `${c.slug}-1`, label: "Set", kind: "size" as const, price: 0, stock: 0 }], shape: "bottle" as const, tint: "var(--primary)", images: [], featured: false, bestSeller: false, concerns: [], relatedSlugs: c.slugs, comboComponents: c.slugs.map((slug) => ({ variantId: `${slug}-1`, quantity: 1 })), status: "draft" as const, isSample: false }));
+export const addedProducts = [magicDropDraft, bodyLotionDraft, ...comboDrafts];
 
 const hasUpload = (p: Product) => (p.images ?? []).some((src) => src.startsWith("data:"));
 
@@ -144,7 +153,7 @@ const hasUpload = (p: Product) => (p.images ?? []).some((src) => src.startsWith(
 export function reviseStored(stored: Product[], seed: Product[]): Product[] {
   const out = stored.map((p) => {
     const s = seed.find((x) => x.id === p.id);
-    if (!s || !(p.slug in productPatches || refreshesGallery(p.slug))) return p;
+    if (!s || !(p.slug in productPatches || refreshesGallery(p.slug) || p.slug === "wax-powder-aloe-vera-gel-combo")) return p;
     const next = applyPatch(p);
     return refreshesGallery(p.slug) && !hasUpload(p) ? { ...next, images: s.images } : next;
   });
@@ -153,7 +162,7 @@ export function reviseStored(stored: Product[], seed: Product[]): Product[] {
 }
 
 /** Version of the client's Best Seller picks; bump to re-apply them once to saved demo data. */
-export const BEST_SELLER_PICKS = "2026-11-21";
+export const BEST_SELLER_PICKS = "2026-12-05";
 /** Saved demo data gets the client's chosen Best Seller picks once (later admin toggles are kept). */
 export const applyBestSellerPicks = (list: Product[], picks: string[]): Product[] =>
   list.map((p) => ({ ...p, bestSeller: picks.includes(p.slug) }));

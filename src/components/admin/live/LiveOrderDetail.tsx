@@ -59,7 +59,9 @@ export function LiveOrderDetail({ id }: { id: string }) {
             </ul>
             <dl className="mt-3 space-y-1.5 border-t border-border pt-3 text-sm">
               <div className="flex justify-between"><dt>Subtotal</dt><dd>{inrPaise(t.subtotalPaise)}</dd></div>
-              {t.discountPaise > 0 && <div className="flex justify-between"><dt>Discount {o.discountCode && `(${o.discountCode})`}</dt><dd>−{inrPaise(t.discountPaise)}</dd></div>}
+              {t.discountPaise > 0 && t.onlineDiscountPaise == null && <div className="flex justify-between"><dt>Discount {o.discountCode && `(${o.discountCode})`}</dt><dd>−{inrPaise(t.discountPaise)}</dd></div>}
+              {!!t.couponDiscountPaise && <div className="flex justify-between"><dt>Coupon discount {o.discountCode}</dt><dd>−{inrPaise(t.couponDiscountPaise)}</dd></div>}
+              {!!t.onlineDiscountPaise && <div className="flex justify-between"><dt>Online payment discount</dt><dd>−{inrPaise(t.onlineDiscountPaise)}</dd></div>}
               <div className="flex justify-between"><dt>Shipping</dt><dd>{t.shippingPaise ? inrPaise(t.shippingPaise) : "Free"}</dd></div>
               {t.codFeePaise > 0 && <div className="flex justify-between"><dt>COD charge</dt><dd>{inrPaise(t.codFeePaise)}</dd></div>}
               <div className="flex justify-between border-t border-border pt-2 font-semibold"><dt>Total</dt><dd>{inrPaise(t.totalPaise)}</dd></div>

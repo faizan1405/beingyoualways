@@ -10,8 +10,8 @@ export function ProductVisual({
 }: { src?: string | undefined; eager?: boolean | undefined; shape: ProductShape; tint: string; label: string; className?: string | undefined; variant?: number | undefined; tag?: boolean | undefined }) {
   if (src) {
     return (
-      <div className={cn("relative aspect-[4/5] overflow-hidden bg-secondary", className)}>
-        <img src={src} alt={label || ""} width={1024} height={1280} loading={eager ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+      <div className={cn("relative aspect-[4/5] overflow-hidden bg-studio", className)}>
+        <img src={src} alt={label || ""} width={1024} height={1280} loading={eager ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-contain mix-blend-multiply" />
       </div>
     );
   }

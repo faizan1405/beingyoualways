@@ -228,12 +228,12 @@ export function createAdminOrderService(prisma: PrismaClient, checkout: Checkout
       const rows = await prisma.order.findMany({ where: whereFor(f), include: { items: true }, orderBy: { createdAt: "desc" }, take: 20_000 });
       const rupees = (p: number) => (p / 100).toFixed(2);
       const esc = (v: string | number | null) => { const s = v == null ? "" : String(v); const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s; return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe; };
-      const head = ["Order number", "Date (IST)", "Customer", "Email", "Phone", "Items", "Subtotal", "Discount", "Discount code", "Shipping", "COD charge", "Total", "Payment method", "Payment status", "Order status", "City", "State", "PIN code", "Carrier", "Tracking number", "Test order"];
+      const head = ["Order number", "Date (IST)", "Customer", "Email", "Phone", "Items", "Subtotal", "Discount", "Coupon discount", "Online payment discount", "Discount code", "Shipping", "COD charge", "Total", "Payment method", "Payment status", "Order status", "City", "State", "PIN code", "Carrier", "Tracking number", "Test order"];
       const lines = rows.map((o) => {
         const t = totalsOf(o); const s = snapshotOf(o);
         return [o.orderNumber, new Date(o.createdAt.getTime() + 330 * 60_000).toISOString().slice(0, 16).replace("T", " "), o.customerName, o.email, o.phone,
           o.items.map((i) => `${i.productName} (${i.variantLabel}) x${i.quantity}`).join("; "),
-          rupees(t.subtotalPaise), rupees(t.discountPaise), o.discountCode, rupees(t.shippingPaise), rupees(t.codFeePaise), rupees(t.totalPaise),
+          rupees(t.subtotalPaise), rupees(t.discountPaise), rupees(t.couponDiscountPaise), rupees(t.onlineDiscountPaise), o.discountCode, rupees(t.shippingPaise), rupees(t.codFeePaise), rupees(t.totalPaise),
           o.paymentMethod, o.paymentStatus, o.status, s.city, s.state, s.pincode, o.carrier, o.trackingNumber, o.isTest ? "yes" : "no"].map(esc).join(",");
       });
       return [head.join(","), ...lines].join("\n");

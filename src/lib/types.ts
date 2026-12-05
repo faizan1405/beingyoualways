@@ -54,6 +54,9 @@ export interface Product {
   benefits?: string[] | undefined;
   /** Hand-picked "related products" (slugs); falls back to same category when empty. */
   relatedSlugs?: string[] | undefined;
+  comboComponents?: { variantId: string; quantity: number }[];
+  faqs?: { q: string; a: string }[];
+  ratingSummary?: { average: number | null; count: number };
 }
 
 export interface CartItem {
@@ -75,6 +78,8 @@ export interface OrderSummary {
   itemCount: number;
   /** Cash on Delivery charge set by the store (server totals only). */
   codFee?: number;
+  onlineDiscount?: number;
+  couponDiscount?: number;
 }
 
 export type AddressType = "home" | "work" | "other";
