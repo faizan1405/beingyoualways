@@ -157,7 +157,13 @@ export function createCheckoutService(deps: { prisma: PrismaClient; config: Conf
   async function createOrderTx(tx: Tx, input: PlaceOrderInput, cartHash: string) {
     const [shipping, cod, onlineDiscount] = [await settings.shipping(tx), await settings.cod(tx), await settings.onlineDiscount(tx)];
     const { views, priced, ok } = await priceLines(tx, input.lines, shipping.maxQtyPerLine);
-    if (!ok) throw new HttpError(409, "cart_changed", "Some items in your bag changed. Please review your bag before placing the order.", { lines: views });
+    if (!ok) {
+      const stockIssue = views.find((v) => v.status === "insufficient_stock" || v.status === "sold_out");
+      if (stockIssue && views.every((v) => v.status === "ok" || v.status === "insufficient_stock" || v.status === "sold_out")) {
+        throw new HttpError(409, "insufficient_stock", stockIssue.message ?? "Some items in your bag are out of stock.", { lines: views });
+      }
+      throw new HttpError(409, "cart_changed", "Some items in your bag changed. Please review your bag before placing the order.", { lines: views });
+    }
     const now = new Date();
     const subtotal = subtotalOf(priced);
 
