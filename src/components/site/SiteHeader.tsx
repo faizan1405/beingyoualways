@@ -47,6 +47,19 @@ export function SiteHeader() {
   useEffect(() => { if (count > prev.current) setBump((b) => b + 1); prev.current = count; }, [count]);
   const { announcement, promo } = useSiteContent();
   const [offer, setOffer] = useState<string | null>(null);
+  const [promoIdx, setPromoIdx] = useState(0);
+  const promoMessages = [
+    ...(offer ? [offer] : []),
+    ...(announcement.enabled && announcement.text.trim() ? [announcement.text.trim()] : []),
+    ...(promoActive(promo, new Date()) && promo.couponCode ? [`${promo.heading} · Use code: ${promo.couponCode}`] : []),
+    "Explore Combo Offers — ₹1,000 Each",
+    "Discover Our Skin & Hair Care Collection",
+  ];
+  useEffect(() => {
+    if (promoMessages.length <= 1) return;
+    const id = setInterval(() => setPromoIdx((i) => (i + 1) % promoMessages.length), 3000);
+    return () => clearInterval(id);
+  }, [promoMessages.length]);
   useEffect(() => {
     let active = true;
     const refresh = () => { void onlineOfferService.read().then((policy) => { if (active) setOffer(onlineOfferText(policy)); }).catch(() => { if (active) setOffer(null); }); };
@@ -110,7 +123,13 @@ export function SiteHeader() {
         )}
       </header>
 
-      {(offer || announcement.enabled && announcement.text.trim() || promoActive(promo, new Date()) && promo.couponCode) && <p role="note" aria-label="Payment offer" className="border-b border-border bg-primary px-4 py-2 text-center text-xs font-medium text-primary-foreground">{offer ?? (announcement.enabled && announcement.text.trim() ? announcement.text : `${promo.heading} · Use code: ${promo.couponCode}`)}</p>}
+      {promoMessages.length > 0 && (
+        <div role="note" aria-label="Promotional offers" className="overflow-hidden border-b border-border bg-primary px-4 py-2 text-center text-xs font-medium text-primary-foreground">
+          <p key={promoIdx % promoMessages.length} className="animate-in fade-in slide-in-from-bottom-1 duration-500">
+            {promoMessages[promoIdx % promoMessages.length]}
+          </p>
+        </div>
+      )}
 
       <Sheet open={menu} onOpenChange={setMenu}>
         <SheetContent side="left" className="w-[86vw] max-w-sm overflow-y-auto bg-background">

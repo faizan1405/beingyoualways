@@ -30,7 +30,7 @@ describe("database seed catalogue", () => {
   it("keeps all 20 configured products with unique ids and web addresses", () => {
     const saved = JSON.parse(readFileSync(FILE, "utf8")) as { products: { id: string; slug: string }[] };
     expect(saved.products.length).toBe(products.length);
-    expect(products.filter((p) => p.status === "active").length).toBe(18);
+    expect(products.filter((p) => p.status === "active").length).toBe(22);
     expect(new Set(saved.products.map((p) => p.id)).size).toBe(saved.products.length);
     expect(new Set(saved.products.map((p) => p.slug)).size).toBe(saved.products.length);
   });

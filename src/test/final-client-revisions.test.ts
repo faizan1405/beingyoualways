@@ -12,10 +12,10 @@ describe("final client rules", () => {
     expect(products.find((p) => p.slug === "wax-powder-aloe-vera-gel-combo")?.status).toBe("archived");
     expect(products.find((p) => p.slug === "aloe-vera-gel")?.status).toBe("active");
   });
-  it("keeps all four unpriced combos hidden", () => {
+  it("publishes all four combos at ₹1,000 temporary price with stock 0", () => {
     const list = products.filter((p) => p.collection === "Combo Offers");
     expect(list).toHaveLength(4);
-    expect(list.every((p) => p.status === "draft" && p.variants.every((v) => v.price === 0))).toBe(true);
+    expect(list.every((p) => p.status === "active" && p.variants.every((v) => v.price === 1000 && v.stock === 0))).toBe(true);
   });
   it("does not guess Night Serum identity", () => {
     for (const slug of ["skin-care-combo", "de-tan-combo"]) expect(products.find((p) => p.slug === slug)?.comboComponents?.some((c) => c.variantId === "face-serum-1")).toBe(false);
