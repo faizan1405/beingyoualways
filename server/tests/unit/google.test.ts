@@ -3,7 +3,7 @@
 import { generateKeyPairSync, sign } from "node:crypto";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
@@ -61,11 +61,11 @@ describe("production settings", () => {
     expect(() => loadConfig({ ...PROD, MEDIA_ROOT: "./media" }, APP_DIR)).toThrow(/MEDIA_ROOT must be an absolute folder outside/);
     expect(() => loadConfig({ ...PROD, MEDIA_ROOT: `${APP_DIR}/media` }, APP_DIR)).toThrow(/MEDIA_ROOT/);
     expect(() => loadConfig({ ...PROD, MEDIA_ROOT: APP_DIR }, APP_DIR)).toThrow(/MEDIA_ROOT/);
-    expect(loadConfig(PROD, APP_DIR).media.root).toBe("/home/u1/bya-media");
+    expect(loadConfig(PROD, APP_DIR).media.root).toBe(resolve("/home/u1/bya-media"));
   });
   it("uses an absolute media path as given (not nested inside the app folder)", () => {
-    expect(loadConfig({ ...base, MEDIA_ROOT: "/tmp/bya-media" }, "/srv/app").media.root).toBe("/tmp/bya-media");
-    expect(loadConfig({ ...base, MEDIA_ROOT: "./media" }, "/srv/app").media.root).toBe("/srv/app/media");
+    expect(loadConfig({ ...base, MEDIA_ROOT: "/tmp/bya-media" }, "/srv/app").media.root).toBe(resolve("/tmp/bya-media"));
+    expect(loadConfig({ ...base, MEDIA_ROOT: "./media" }, "/srv/app").media.root).toBe(resolve("/srv/app/media"));
   });
   it("checks at start that the media folder can be written to", async () => {
     const dir = mkdtempSync(join(tmpdir(), "bya-media-"));

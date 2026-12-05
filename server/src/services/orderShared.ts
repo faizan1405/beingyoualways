@@ -51,14 +51,14 @@ export const lockOrder = (tx: Tx, id: string) => tx.$queryRaw`SELECT id FROM \`O
 const retryable = (e: unknown) => {
   const code = (e as { code?: string }).code;
   const msg = e instanceof Error ? e.message : "";
-  return code === "P2034" || /deadlock|lock wait timeout|write conflict/i.test(msg);
+  return code === "P2034" || code === "P2028" || /deadlock|lock wait timeout|write conflict|transaction already closed|record has changed since last read|try restarting transaction/i.test(msg);
 };
 /** Retries a transaction a few times when MySQL reports a deadlock between concurrent orders. */
-export async function withRetry<T>(fn: () => Promise<T>, attempts = 4): Promise<T> {
+export async function withRetry<T>(fn: () => Promise<T>, attempts = 8): Promise<T> {
   for (let i = 1; ; i++) {
     try { return await fn(); } catch (e) {
       if (i >= attempts || !retryable(e)) throw e;
-      await new Promise((r) => setTimeout(r, 20 * i + Math.floor(Math.random() * 30)));
+      await new Promise((r) => setTimeout(r, 30 * i + Math.floor(Math.random() * 60)));
     }
   }
 }

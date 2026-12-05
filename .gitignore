@@ -40,3 +40,5 @@ dist-ssr
 server/tmp/
 server/media/
 server/.env
+
+.local-db/

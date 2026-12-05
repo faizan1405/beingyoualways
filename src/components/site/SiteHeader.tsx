@@ -2,6 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import approvedLogo from "@/assets/being-you-approved-logo.png";
 import { brandConfig, navigationConfig } from "@/config/business";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useShop } from "@/lib/shop-store";
@@ -18,17 +19,17 @@ const moreNav = [
 
 export function Wordmark({ className = "", compact = false, tagline = false }: { className?: string | undefined; compact?: boolean; tagline?: boolean }) {
   return (
-    <Link to="/" className={`flex shrink-0 items-center gap-2.5 text-center leading-none ${className}`} aria-label="Being You – Always, home">
-      <img src="/apple-touch-icon.png" alt="Being You logo" className={`rounded-full object-cover shrink-0 transition-all duration-500 ${compact ? "h-7 w-7" : "h-9 w-9"}`} />
-      <span className="flex flex-col items-center">
-      <span className={`font-serif tracking-wide transition-[font-size] duration-500 ${compact ? "text-xl md:text-2xl" : "text-2xl md:text-[2rem]"}`}>Being You</span>
-      <span className="mt-1 pl-[0.42em] text-[9px] font-semibold uppercase tracking-[0.42em] text-muted-foreground">— Always —</span>
+    <Link to="/" className={`flex shrink-0 flex-col items-center justify-center leading-none ${className}`} aria-label="Being You – Always, home">
+      <img
+        src={approvedLogo}
+        alt="Being You – Always"
+        className={`w-auto object-contain transition-all duration-500 ${compact ? "h-9 sm:h-10 md:h-11" : "h-11 sm:h-12 md:h-14"}`}
+      />
       {tagline && (
-        <span className={`hidden overflow-hidden whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.22em] text-accent transition-[max-height,opacity,margin] duration-500 sm:block ${compact ? "mt-0 max-h-0 opacity-0" : "mt-2 max-h-4 opacity-100"}`}>
+        <span className={`hidden overflow-hidden whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.22em] text-accent transition-[max-height,opacity,margin] duration-500 sm:block ${compact ? "mt-0 max-h-0 opacity-0" : "mt-1.5 max-h-4 opacity-100"}`}>
           {brandConfig.headerTagline}
         </span>
       )}
-      </span>
     </Link>
   );
 }

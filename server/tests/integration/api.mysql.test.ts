@@ -75,8 +75,8 @@ describe("1-3. server, MySQL connection and migrations", () => {
   });
   it("migrations created every Phase 1 table", async () => {
     const rows = await prisma.$queryRaw<{ t: string }[]>`SELECT TABLE_NAME AS t FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE()`;
-    const tables = rows.map((r) => r.t);
-    for (const t of ["User", "Role", "Permission", "RolePermission", "UserRole", "Session", "PasswordResetToken", "Category", "Product", "ProductVariant", "Inventory", "ProductImage", "Customer", "ShippingAddress", "Order", "OrderItem", "Payment", "Discount", "Review", "WhatsAppConsent", "SiteContent", "StoreSetting", "AdminActivityLog", "_prisma_migrations"]) expect(tables).toContain(t);
+    const tables = rows.map((r) => r.t.toLowerCase());
+    for (const t of ["User", "Role", "Permission", "RolePermission", "UserRole", "Session", "PasswordResetToken", "Category", "Product", "ProductVariant", "Inventory", "ProductImage", "Customer", "ShippingAddress", "Order", "OrderItem", "Payment", "Discount", "Review", "WhatsAppConsent", "SiteContent", "StoreSetting", "AdminActivityLog", "_prisma_migrations"]) expect(tables).toContain(t.toLowerCase());
   });
 });
 
