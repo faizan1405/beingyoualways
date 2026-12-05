@@ -1,0 +1,38 @@
+[
+  {
+    "viewport": "desktop",
+    "fallback": true,
+    "actualMP4Ended": true,
+    "fourSecondImagesAndRestart": true,
+    "videoPausedInactive": true,
+    "noPageScroll": true,
+    "pause": true,
+    "couponBelowHeader": true,
+    "productLink": true,
+    "runtimeErrors": []
+  },
+  {
+    "viewport": "current",
+    "fallback": true,
+    "actualMP4Ended": true,
+    "fourSecondImagesAndRestart": true,
+    "videoPausedInactive": true,
+    "noPageScroll": true,
+    "pause": true,
+    "couponBelowHeader": true,
+    "productLink": true,
+    "runtimeErrors": []
+  },
+  {
+    "viewport": "mobile",
+    "fallback": true,
+    "actualMP4Ended": true,
+    "fourSecondImagesAndRestart": true,
+    "videoPausedInactive": true,
+    "noPageScroll": true,
+    "pause": true,
+    "couponBelowHeader": true,
+    "productLink": true,
+    "runtimeErrors": []
+  }
+]

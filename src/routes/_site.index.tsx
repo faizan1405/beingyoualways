@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { ImageReveal, Parallax, RevealOnScroll, StaggerContainer, TextReveal } from "@/components/motion/Reveal";
 import { productImages } from "@/lib/product-images";
 import { productService } from "@/services/productService";
+import { campaignImages } from "@/services/contentService";
 
 export const Route = createFileRoute("/_site/")({
   head: () => ({
@@ -28,6 +29,8 @@ export const Route = createFileRoute("/_site/")({
       { property: "og:description", content: "Plant-based skincare, haircare and colour cosmetics for everyday rituals." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: campaignImages.serum },
+      { name: "twitter:image", content: campaignImages.serum },
     ],
   }),
   loader: async () => ({ highDemand: await productService.highDemand(), products: await productService.list() }),

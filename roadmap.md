@@ -143,3 +143,11 @@ Open (needs the client / Hostinger — cannot be done from here):
 - [x] 212 website regression tests, desktop/mobile browser checks and detailed report updated; automatic build OK.
 - [ ] Real provider/live rating data and Hostinger production packaging checks — existing credentials/deployment dependency, not exercised in this presentation task.
 - [x] Checked utils overload diagnostic: existing typed clsx/twMerge helper and automatic build are clean; no speculative code change.
+
+# Roadmap — automatic homepage banners
+
+- [x] Replace old hero and stacked campaigns with one three-banner slider.
+- [x] Add video-ended progression, four-second image timers, controls and interaction pauses.
+- [x] Verified actual MP4-ended flow, four-second transitions/restart, pause, swipe, reduced motion, fallback and links; 219 tests passed; report updated.
+- [ ] Approved main video, latest logo and rating screenshot — client assets not supplied.
+- [ ] Approved coupon offer and benefit wording — no invented promotions or treatment claims.

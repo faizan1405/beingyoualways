@@ -278,3 +278,40 @@ Generation jobs: `image_6r264s6rhf93prvm89743z0c7h` (serum), `image_4rnacz09mp9v
 Actual post-integration screenshots and browser results: `docs/generated-campaign-screenshots/` with desktop/current/mobile serum, oil, Express, portrait detail and `results.json`. Compare with the prior `docs/strict-correction-screenshots/` packshots/old Express captures. Previous correction commit: `353b726`; this follow-up is saved separately in repository history.
 
 Remaining: owner visual acceptance, actual main video, updated logo, missing rating-layout screenshot, Night Serum identity, combo prices/media, approved FAQs/reviews/promotions, stock/shipping/COD decisions, Hostinger and real provider credentials/testing. Nothing published or deployed; no production launch readiness claim.
+
+## M. Automatic homepage banner correction — 5 December 2026
+
+### Previous condition and completed changes
+
+The homepage used the old pigmentation hero when no video was configured, followed by separate serum and oil campaigns. A configured video looped individually. Replaced this with one full-width, three-position carousel: video, Face Serum, Hair Oil. Removed the old hero from homepage rendering (its source remains unused for reversibility). No ritual sections or page auto-scrolling introduced.
+
+Video is muted, inline, non-looping and starts when active. Only its actual `ended` event advances it; there is no timer for slide 1. Serum and oil each dwell four seconds, then oil returns to video from time zero. Video pauses and resets when inactive. Controls include previous/next, indicators, explicit pause/resume and horizontal phone swipes. Hover on capable pointers, focus, touch interaction, hidden tabs, offscreen visibility and reduced-motion preference pause automatic progression. Image timers restart after interaction rather than skipping slides.
+
+The already-approved generated photographs were reused, not regenerated: the companion note forbids new generation and these images already meet the requested scene subjects. Original catalogue/gallery photographs remain untouched. Confirmed key ingredients are read from service-backed products, not duplicated as new claims. Empty benefit lists remain hidden; no additional treatment claims were fabricated. Short literal product headings replace long claim-bearing product names inside the slider only.
+
+The existing configured announcement now appears **below** the header. An active, scheduled CMS promotion with a coupon can supply the strip when no announcement is enabled. No coupon offer is enabled or invented. Existing Express product portrait and genuine-rating logic are retained unchanged. Latest logo and Minimalist reference are still not available.
+
+### Verification and issues resolved
+
+- **219 website tests passed** across 25 files, including seven concrete carousel timing/event rules; automatic preview build OK.
+- Browser checks at **1440×1000, 1008×688 and 390×844** verified all three banners, decoded campaign photographs, missing-video fallback, actual MP4 completion, four-second image progression, return/restart, inactive-video pause/reset, explicit pause, no page scrolling, below-header offer placement and Face Serum link/read-back. Zero page errors captured.
+- Video testing used a real **1.5-second locally generated gray MP4 fixture**, served only by the browser test's request interception. It was not installed into site content or assets. This verifies player behavior, not the missing client video or production media delivery.
+- Additional browser checks verified actual Chromium touch input for swipe, previous navigation, reduced-motion pausing, explicit resume and no horizontal overflow at **320×640**.
+- First screenshot review exposed overly long claim-bearing product titles and obscured packaging. Short headings and contained image framing now keep the complete campaign composition visible; desktop white margins preserve the full image at the requested bounded height. No label fidelity beyond the prior generation report is claimed.
+- The supplied `src/pages/Index.tsx`/`HTMLElement.errorDetail` diagnostic is **not reproducible**: that path and property do not occur in this project. No unrelated type cast or fabricated file was added.
+
+### Evidence, modified files and timeline
+
+Before: `docs/generated-campaign-screenshots/` (separate campaigns) and `docs/strict-correction-screenshots/` (old pigmentation hero). After: `docs/automatic-banner-screenshots/` — desktop/current/mobile banner 1 fallback, banner 2, banner 3, actual test-video ended state, video-error fallback, narrow phone capture and `results.json`. Gray-video captures are test-fixture evidence only.
+
+Code: `HomeCampaigns.tsx`, new `campaign-playback.ts` and adjacent tests, `SiteHeader.tsx`, `styles.css`, `_site.index.tsx` (matching displayed image in social metadata). Documentation: `AGENTS.md`, `roadmap.md`, this report and screenshot evidence. No server, database, payment, catalogue, deployment or provider files changed.
+
+Timeline (UTC): **09:26** requirements reviewed; **09:28** slider/controls and seven timing tests implemented, full 219-test suite passed; **09:29–09:31** actual MP4 flow and three-viewport checks; **09:31–09:33** image/title framing corrected, full flow rerun, actual touch/reduced-motion checks; **09:33** evidence/report finalized.
+
+### Status and remaining dependencies
+
+**Completed:** one three-banner section, removal of old homepage hero, video-ended logic, four-second image cycle/restart, manual controls, interaction pauses, mobile gestures, failure fallback, shared image dimensions, existing Express portrait, regression checks, below-header offer placement, report/evidence.
+
+**Partial / owner-blocked:** first banner currently shows a static campaign-photo fallback and “Campaign film coming soon”; it deliberately does not auto-advance on a fake video timer. Approved main video upload is requested. Its real codec, duration and iOS/Safari playback remain unverified. Coupon strip is ready but an approved coupon/offer or enabled announcement is needed. New benefit wording requires approved content because current structured benefit lists are empty. Latest logo and rating screenshot are missing; no unapproved replacements made.
+
+**Production readiness:** presentation behavior verified locally with fixture media; real video, owner acceptance, existing Hostinger/provider/staging dependencies still required. Nothing published or deployed. Detailed cumulative reporting is retained as a standing instruction for future implementation tasks.

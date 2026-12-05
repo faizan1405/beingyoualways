@@ -392,3 +392,9 @@ body { overflow-x: clip; }
   [data-admin] { background: #fff !important; display: block !important; }
   [data-admin] main { padding: 0 !important; }
 }
+
+/* Only the banner track moves; document scrolling remains native. */
+.campaign-track { transition: transform 650ms ease; }
+.campaign-track[data-active="1"] { transform: translateX(-100%); }
+.campaign-track[data-active="2"] { transform: translateX(-200%); }
+@media (prefers-reduced-motion: reduce) { .campaign-track { transition: none; } }
