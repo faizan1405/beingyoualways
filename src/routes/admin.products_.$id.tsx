@@ -15,7 +15,7 @@ import { categories } from "@/lib/mock-data";
 import { concerns as concernList, productConcerns } from "@/lib/concerns";
 import type { Product, ProductVariant } from "@/lib/types";
 import { productService, validateProduct } from "@/services/productService";
-import { adminContentService } from "@/services/adminContentService";
+import { adminContent as adminContentService } from "@/services/adminContentService";
 import { isBackendConfigured } from "@/services/api";
 import { galleryImages, infographicImages, originalImages, withExtraImage } from "@/lib/product-images";
 import { infographicFor } from "@/content/infographics";
