@@ -8,8 +8,8 @@ import { createDemoStore, isObject } from "@/lib/demo-store";
 import serumCampaign from "@/assets/campaigns/serum.webp.asset.json";
 import oilCampaign from "@/assets/campaigns/hair-oil.webp.asset.json";
 import expressPortrait from "@/assets/campaigns/express.webp";
-import forestFilm from "@/assets/campaigns/forest-film.mp4.asset.json";
-import forestPoster from "@/assets/campaigns/forest-poster.webp.asset.json";
+import forestFilmUrl from "@/assets/campaigns/forest-campaign-film.mp4";
+import forestPosterUrl from "@/assets/campaigns/forest-campaign-poster.webp";
 import serumDesktop from "@/assets/campaigns/serum-desktop-v2.webp";
 import serumMobile from "@/assets/campaigns/serum-mobile-v2.webp";
 import oilDesktop from "@/assets/campaigns/oil-desktop-v2.webp";
@@ -25,7 +25,7 @@ export function campaignCreative(kind: 'serum' | 'oil', configured?: string | nu
     ? { desktop: configured, mobile: configuredMobile || configured }
     : { desktop, mobile };
 }
-export const campaignFilm = { video: forestFilm.url, poster: forestPoster.url };
+export const campaignFilm = { video: forestFilmUrl, poster: forestPosterUrl };
 
 export const HOME_SECTIONS = [
   { key: "shopByConcern", label: "Shop by concern" },
