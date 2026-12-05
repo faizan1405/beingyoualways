@@ -138,7 +138,8 @@ Open (needs the client / Hostinger — cannot be done from here):
 - [x] Compare previous approved presentation and capture desktop/mobile before views.
 - [x] Remove ritual descriptions, retain three campaign positions and restore approved main-scene fallback.
 - [x] Restore unaltered product-photo rendering; shared five-star row below descriptions and above prices, including recommendations.
-- [ ] Generate campaign/Express photos — blocked by conflicting uploaded image instructions; clarification requested.
+- [x] Generated and integrated serum, hair-oil and Express photographs after explicit approval; verified at 1440×1000, 1008×688 and 390×844.
 - [ ] Exact rating screenshot comparison — reference screenshot not supplied; written arrangement implemented.
 - [x] 212 website regression tests, desktop/mobile browser checks and detailed report updated; automatic build OK.
 - [ ] Real provider/live rating data and Hostinger production packaging checks — existing credentials/deployment dependency, not exercised in this presentation task.
+- [x] Checked utils overload diagnostic: existing typed clsx/twMerge helper and automatic build are clean; no speculative code change.

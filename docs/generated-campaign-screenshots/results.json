@@ -1,0 +1,77 @@
+[
+  {
+    "viewport": "desktop",
+    "section": "serum",
+    "src": "/__l5e/assets-v1/6755fe53-e789-45d7-ab2c-6116de59a2b6/being-you-serum-campaign.webp",
+    "loaded": true
+  },
+  {
+    "viewport": "desktop",
+    "section": "oil",
+    "src": "/__l5e/assets-v1/db6cf2fc-a372-4979-8bf3-e65dcfa4a6ce/being-you-hair-oil-campaign.webp",
+    "loaded": true
+  },
+  {
+    "viewport": "desktop",
+    "stage": "Express",
+    "changedPhoto": true,
+    "loaded": true
+  },
+  {
+    "viewport": "desktop",
+    "storyStages": "PASS",
+    "shopLink": "PASS",
+    "runtimeErrors": [],
+    "overflow": false
+  },
+  {
+    "viewport": "current",
+    "section": "serum",
+    "src": "/__l5e/assets-v1/6755fe53-e789-45d7-ab2c-6116de59a2b6/being-you-serum-campaign.webp",
+    "loaded": true
+  },
+  {
+    "viewport": "current",
+    "section": "oil",
+    "src": "/__l5e/assets-v1/db6cf2fc-a372-4979-8bf3-e65dcfa4a6ce/being-you-hair-oil-campaign.webp",
+    "loaded": true
+  },
+  {
+    "viewport": "current",
+    "stage": "Express",
+    "changedPhoto": true,
+    "loaded": true
+  },
+  {
+    "viewport": "current",
+    "storyStages": "PASS",
+    "shopLink": "PASS",
+    "runtimeErrors": [],
+    "overflow": false
+  },
+  {
+    "viewport": "mobile",
+    "section": "serum",
+    "src": "/__l5e/assets-v1/6755fe53-e789-45d7-ab2c-6116de59a2b6/being-you-serum-campaign.webp",
+    "loaded": true
+  },
+  {
+    "viewport": "mobile",
+    "section": "oil",
+    "src": "/__l5e/assets-v1/db6cf2fc-a372-4979-8bf3-e65dcfa4a6ce/being-you-hair-oil-campaign.webp",
+    "loaded": true
+  },
+  {
+    "viewport": "mobile",
+    "stage": "Express",
+    "changedPhoto": true,
+    "loaded": true
+  },
+  {
+    "viewport": "mobile",
+    "storyStages": "PASS",
+    "shopLink": "PASS",
+    "runtimeErrors": [],
+    "overflow": false
+  }
+]

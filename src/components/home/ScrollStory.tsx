@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 
 import { useSiteContent } from "@/hooks/use-demo-store";
 import { productImages } from "@/lib/product-images";
+import { campaignImages } from "@/services/contentService";
 
 type Stage = { k: string; title: string; copy: string; src: string | undefined; alt: string; bg: string; fg: string; muted: string; cta?: boolean };
 
@@ -14,7 +15,7 @@ export const stages: Stage[] = [
   { k: "Discover", title: "Discover the beauty of nature.", copy: "Thoughtful beauty begins with inspiration from the natural world.", src: productImages("toner")[0], alt: "Being You toner among fresh fennel flowers", bg: "var(--background)", fg: "var(--foreground)", muted: "var(--muted-foreground)" },
   { k: "Care", title: "Make every moment a ritual.", copy: "Discover skincare designed to make everyday care feel personal.", src: productImages("face-serum")[0], alt: "Being You face serum", bg: "color-mix(in oklab, var(--sage) 70%, var(--background))", fg: "var(--sage-foreground)", muted: "color-mix(in oklab, var(--sage-foreground) 75%, transparent)" },
   { k: "Nourish", title: "Care that goes beyond the surface.", copy: "Make room for thoughtful haircare in your everyday routine.", src: productImages("hair-oil")[0], alt: "Being You hair oil", bg: "var(--primary)", fg: "var(--primary-foreground)", muted: "color-mix(in oklab, var(--primary-foreground) 75%, transparent)" },
-  { k: "Express", title: "Express the beauty of being you.", copy: "Explore colour, creativity and the confidence to embrace your individuality.", src: productImages("liquid-matte-lipstick")[1], alt: "Being You liquid matte lipstick", bg: "color-mix(in oklab, var(--accent) 55%, var(--background))", fg: "var(--foreground)", muted: "color-mix(in oklab, var(--foreground) 75%, transparent)", cta: true },
+  { k: "Express", title: "Express the beauty of being you.", copy: "Explore colour, creativity and the confidence to embrace your individuality.", src: campaignImages.express, alt: "Woman holding Being You Face Serum beside her face", bg: "color-mix(in oklab, var(--accent) 55%, var(--background))", fg: "var(--foreground)", muted: "color-mix(in oklab, var(--foreground) 75%, transparent)", cta: true },
 ];
 
 const mix = (a: string, b: string, t: number) => `color-mix(in oklab, ${a} ${((1 - t) * 100).toFixed(1)}%, ${b})`;
@@ -53,7 +54,8 @@ export function ScrollStory() {
   }, []);
 
   const { i, blend, active } = stageAt(p);
-  const a = stages[i]!, b = stages[Math.min(stages.length - 1, i + 1)]!;
+  const a = stages[i], b = stages[Math.min(stages.length - 1, i + 1)];
+  if (!a || !b) return null;
   const bg = mix(a.bg, b.bg, blend), fg = mix(a.fg, b.fg, blend), muted = mix(a.muted, b.muted, blend);
 
   const progress = (
@@ -74,7 +76,7 @@ export function ScrollStory() {
 
   return (
     <section ref={ref} aria-label="The beauty of being you" className="story relative h-[280svh] md:h-[300vh]">
-      <div className="sticky top-0 h-[100svh] overflow-hidden md:h-screen" style={{ backgroundColor: bg, color: fg }} data-stage={stages[active]!.k}>
+      <div className="sticky top-0 h-[100svh] overflow-hidden md:h-screen" style={{ backgroundColor: bg, color: fg }} data-stage={stages[active]?.k}>
         <span aria-hidden className="story-orb absolute -left-24 top-1/4 h-72 w-72 rounded-full" style={{ transform: `translate3d(0, ${(-p * 120).toFixed(1)}px, 0)` }} />
         <span aria-hidden className="story-orb absolute -right-16 bottom-10 h-56 w-56 rounded-full" style={{ transform: `translate3d(0, ${(p * 90).toFixed(1)}px, 0)` }} />
         <div className="container-lux relative flex h-full flex-col justify-center gap-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-16 md:grid md:grid-cols-[1fr_1.05fr] md:items-center md:gap-14 md:py-0">

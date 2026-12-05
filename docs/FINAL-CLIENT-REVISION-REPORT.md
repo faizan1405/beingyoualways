@@ -237,3 +237,44 @@ Fixed presentation issues: unrequested editorial campaigns, washed-out main fall
 Remaining visual dependencies: conflicting image instructions (question open), actual main video, serum/oil creative photographs, Express photograph, rating reference screenshot, updated logo and owner visual approval. Existing content/commerce dependencies: Night Serum identity, combo prices/media, approved FAQs/reviews/promotions, real stock, shipping/COD decisions and legal/claim approvals. Existing integration dependencies: Hostinger apps/database/DNS, Google/SMTP/Meta/Razorpay credentials and real staging acceptance. **No production launch readiness is claimed.**
 
 Git comparison baseline: `75b264d` (latest client revisions), parent `d7a5aa2` (prior presentation). This correction is saved in the next separate Git commit, inspect repository history for its generated hash; no backend rollback and no publish are implied.
+
+## L. Authorized photograph generation and integration — 5 December 2026
+
+User explicitly selected **Generate requested photographs**, resolving the earlier image-instruction conflict for these three creatives only. This section supersedes the image-pending statements in section K. The main video remains pending; no video was generated or substituted.
+
+### Created and integrated
+
+1. **Serum campaign:** woman applying transparent serum with a dropper, visible serum texture, product bottle and box based on the genuine Face Serum reference.
+2. **Hair-oil campaign:** woman applying oil at her scalp, visible golden oil texture, bottle and box based on the genuine Hair Oil reference.
+3. **Express portrait:** woman holding the reference-based Face Serum beside her face; replaces the old lipstick texture photograph. Original Express wording, background colours, progress indicators and transitions retained; Discover/Care/Nourish image sources untouched.
+
+These are **AI-generated lifestyle photographs, not real customer photographs or testimonials**. Genuine product photographs were provided as model references; generated labels were visually compared, but pixel-identical packaging fidelity is not asserted. Catalogue photos and four-image galleries were not replaced or edited. No new headings, editorial sections, claims or review records were introduced.
+
+Images were optimized to WebP and stored using project asset pointers under `src/assets/campaigns/`. Built-in image defaults are centralized in `contentService`; existing CMS image overrides still take priority. Null/missing legacy campaign settings use the approved generated defaults, so existing demo stores do not retain the old empty/packshot state. The main video setting and existing Hero fallback are unchanged.
+
+Desktop campaigns preserve the complete 16:9 composition rather than cropping faces/product bases to a fixed height. Phone campaigns preserve the whole landscape image above the existing Shop Now button. Express retains the existing portrait scene dimensions.
+
+### Verification
+
+| Requirement | Status | Evidence / remaining work |
+|---|---|---|
+| Generate serum photograph | PASS | Generated and visually inspected; integrated image decoded successfully at all three viewports |
+| Generate hair-oil photograph | PASS | Generated and visually inspected; face, application, packaging and oil visible |
+| Replace Express photograph | PASS | Browser active Express image loads new portrait; face and product clearly visible |
+| Preserve other three story stages and scrolling transitions | PASS | Browser scrolled through Discover, Care, Nourish, Express in order at each viewport |
+| Desktop/current/phone framing | PASS | 1440×1000, 1008×688, 390×844; no horizontal overflow or captured runtime errors |
+| Existing Express collection link | PASS | Clicked and read populated Shop All page at each viewport |
+| Website tests | PASS | 24 files, 212 tests passed, 0 failed after integration |
+| Automatic website build | PASS | build OK after final framing adjustment, 09:18 UTC |
+| Supplied Index null diagnostic | NOT REPRODUCED | `src/pages/Index.tsx` absent; no unrelated file fabricated |
+| Supplied utils overload diagnostic | NOT REPRODUCED | Existing `cn(...inputs: ClassValue[])` remains unchanged; current automatic build is clean |
+| Main campaign video | PENDING | Authorized main video still required |
+| Live CMS override/provider/Hostinger tests | NOT TESTED | No backend or credentials changed; no deployment performed |
+
+Modified code: `src/services/contentService.ts`, `src/components/home/HomeCampaigns.tsx`, `src/components/home/ScrollStory.tsx`, plus three campaign asset pointer JSON files. Removed existing non-null assertions from the edited story's stage lookups using guards, without changing stage behavior. Documentation: `AGENTS.md`, `roadmap.md`, this report.
+
+Generation jobs: `image_6r264s6rhf93prvm89743z0c7h` (serum), `image_4rnacz09mp9vatz520hmgjmff1` (hair oil), `image_41n8ftatv984n8wqx70qpnehfw` (Express). Originals: 1792×1008, 1792×1008 and 1152×1440 respectively. Generated assets are served by the app, not copied into catalogue storage.
+
+Actual post-integration screenshots and browser results: `docs/generated-campaign-screenshots/` with desktop/current/mobile serum, oil, Express, portrait detail and `results.json`. Compare with the prior `docs/strict-correction-screenshots/` packshots/old Express captures. Previous correction commit: `353b726`; this follow-up is saved separately in repository history.
+
+Remaining: owner visual acceptance, actual main video, updated logo, missing rating-layout screenshot, Night Serum identity, combo prices/media, approved FAQs/reviews/promotions, stock/shipping/COD decisions, Hostinger and real provider credentials/testing. Nothing published or deployed; no production launch readiness claim.

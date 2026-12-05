@@ -5,6 +5,11 @@ import { aboutContent, contactConfig } from "@/config/business";
 import { faqs as defaultFaqs } from "@/content/faqs";
 import { homeCategoryGroups } from "@/lib/concerns";
 import { createDemoStore, isObject } from "@/lib/demo-store";
+import serumCampaign from "@/assets/campaigns/serum.webp.asset.json";
+import oilCampaign from "@/assets/campaigns/hair-oil.webp.asset.json";
+import expressPortrait from "@/assets/campaigns/express.webp.asset.json";
+
+export const campaignImages = { serum: serumCampaign.url, oil: oilCampaign.url, express: expressPortrait.url };
 
 export const HOME_SECTIONS = [
   { key: "shopByConcern", label: "Shop by concern" },
@@ -51,7 +56,7 @@ export interface SiteContent {
 
 export const defaultContent = (): SiteContent => ({
   // Off by default — the client asked for the thin top bar to be removed.
-  homeBanners: { video: null, poster: null, serumImage: null, oilImage: null, expressImage: null },
+  homeBanners: { video: null, poster: null, serumImage: campaignImages.serum, oilImage: campaignImages.oil, expressImage: campaignImages.express },
   announcement: { enabled: false, text: "" },
   promo: { enabled: false, heading: "", text: "", image: null, linkTo: "/shop", linkLabel: "Shop now" },
   productOrder: Object.fromEntries(homeCategoryGroups.map((g) => [g.key, [...g.slugs]])),
