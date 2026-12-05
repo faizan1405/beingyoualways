@@ -29,6 +29,8 @@ export const Route = createFileRoute("/_site/login")({
   }),
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Login or Register | Being You – Always" },
       { name: "description", content: "Sign in to your Being You – Always account with your email and password, Google or your WhatsApp mobile number." },
       { property: "og:title", content: "Login | Being You – Always" },

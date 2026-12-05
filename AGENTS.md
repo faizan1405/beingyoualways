@@ -60,3 +60,5 @@ use the editor.
 - Google callback outcomes redirect only to `PUBLIC_SITE_URL/login?google=…&reason=…`, worded in `src/lib/google-signin.ts` — no open redirects or raw API errors.
 - Route load failures render `PageLoadError` (classified by error name in `src/lib/load-error.ts`) so an unreachable server is named as such.
 - Staging builds (`VITE_SITE_ENV=staging`) are password-locked fail-closed by `staging-gate.ts` in `src/server.ts`, noindex, with `StagingBanner`; `robots.txt` is a route so it varies per build.
+
+- Private page metadata uses pageHead in each leaf route; layouts never substitute for a leaf title.

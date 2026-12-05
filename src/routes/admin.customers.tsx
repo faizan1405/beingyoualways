@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
@@ -11,7 +12,7 @@ import { orderStore } from "@/services/orderService";
 import { LiveCustomers } from "@/components/admin/live/LiveCustomers";
 import { isBackendConfigured } from "@/services/api";
 
-export const Route = createFileRoute("/admin/customers")({ component: () => (isBackendConfigured() ? <LiveCustomers /> : <Customers />) });
+export const Route = createFileRoute("/admin/customers")({ head: pageHead("Customer Administration", "Manage Being You – Always customer records.", true), component: () => (isBackendConfigured() ? <LiveCustomers /> : <Customers />) });
 
 function Customers() {
   const orders = useDemoStore(orderStore);

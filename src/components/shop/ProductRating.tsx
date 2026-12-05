@@ -13,6 +13,6 @@ export function ProductRating({ summary }: { summary?: { average: number | null;
         </span>;
       })}
     </span>
-    <span className="text-muted-foreground">{rated ? `(${summary?.count})` : "Unrated"}</span>
+    <span className="text-muted-foreground">{rated ? `${average.toFixed(1)}/5 (${summary?.count} ratings)` : "Unrated"}</span>
   </div>;
 }

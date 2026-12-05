@@ -5,7 +5,7 @@
 //   httpOnly session cookie, lockout). The browser never stores a token or password;
 //   every admin API call is re-checked on the server, so editing browser storage or
 //   opening an /admin URL directly gives no access to data.
-import { API_ENDPOINTS, ApiError, BackendOfflineError, apiRequest, isBackendConfigured } from "./api";
+import { API_ENDPOINTS, ApiError, BackendOfflineError, DEMO_MODE, apiRequest, isBackendConfigured } from "./api";
 
 export type AdminRole = "owner" | "admin" | "staff";
 export type AdminArea = "dashboard" | "products" | "orders" | "customers" | "stories" | "marketing" | "content" | "discounts" | "settings" | "approvals" | "data";
@@ -53,7 +53,7 @@ export const adminAuthService = {
   /** Synchronous view of the current session (demo flag, or the last server check). */
   current: (): AdminSession | null => {
     if (isBackendConfigured()) return serverSession;
-    if (typeof window === "undefined") return null;
+    if (!DEMO_MODE || typeof window === "undefined") return null;
     try { const v = JSON.parse(sessionStorage.getItem(KEY) ?? "null") as AdminSession | null; return v?.mode === "demo" ? v : null; } catch { return null; }
   },
   /** Asks the server who is signed in (live), or reads the demo flag. Throws BackendOfflineError when unreachable. */
@@ -85,10 +85,15 @@ export const adminAuthService = {
   },
   /** Opens the prototype admin for this tab only. Not a login — unavailable when the real server is connected. */
   enterDemo: (): AdminSession => {
-    if (isBackendConfigured()) throw new Error("Demo mode is turned off: this admin is connected to the store server.");
+    if (!DEMO_MODE) throw new Error("Demo access is unavailable outside the development preview.");
     const s: AdminSession = { mode: "demo", role: "owner", since: new Date().toISOString() };
     sessionStorage.setItem(KEY, JSON.stringify(s));
     return s;
+  },
+  changePassword: async (currentPassword: string, password: string) => {
+    const result = await apiRequest<{ changed: boolean }>("/api/auth/change-password", { method: "POST", body: { currentPassword, password } });
+    serverSession = null;
+    return result;
   },
   /** Ends the session (on the server in live mode). */
   signOut: async (): Promise<void> => {

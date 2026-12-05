@@ -11,10 +11,12 @@ import { productService } from "@/services/productService";
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Admin Dashboard (Demo) | Being You – Always" },
-      { name: "description", content: "Demo store administration for Being You – Always." },
-      { property: "og:title", content: "Admin (Demo) | Being You – Always" },
-      { property: "og:description", content: "Demo admin dashboard." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { title: "Administration | Being You – Always" },
+      { name: "description", content: "Store administration for Being You – Always." },
+      { property: "og:title", content: "Administration | Being You – Always" },
+      { property: "og:description", content: "Store administration dashboard." },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

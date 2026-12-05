@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { History, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -16,7 +17,7 @@ import { CAMPAIGN_TEMPLATES, SEGMENTS, campaignStore, segmentRecipients, validat
 import { LiveCampaigns } from "@/components/admin/live/LiveCampaigns";
 import { isBackendConfigured } from "@/services/api";
 
-export const Route = createFileRoute("/admin/whatsapp")({ component: () => (isBackendConfigured() ? <LiveCampaigns /> : <WhatsApp />) });
+export const Route = createFileRoute("/admin/whatsapp")({ head: pageHead("WhatsApp Marketing", "Manage consent-based Being You – Always marketing campaigns.", true), component: () => (isBackendConfigured() ? <LiveCampaigns /> : <WhatsApp />) });
 
 interface Form { id?: string | undefined; name: string; template: string; segment: CampaignSegment; scheduledFor: string }
 const empty = (): Form => ({ name: "", template: CAMPAIGN_TEMPLATES[0] ?? "", segment: "all", scheduledFor: "" });

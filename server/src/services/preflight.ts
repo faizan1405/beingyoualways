@@ -9,6 +9,7 @@ import type { PrismaClient } from "@prisma/client";
 
 import { ConfigError, GOOGLE_CALLBACK_PATH, loadConfig, type Config } from "../config.js";
 import { checkMediaFolder } from "../startupChecks.js";
+import { OWNER_EMAIL } from "./ownerSetup.js";
 import { readDatabaseMarker, readMediaMarker } from "./environmentMarker.js";
 
 export type CheckStatus = "pass" | "warn" | "fail" | "skip";
@@ -119,7 +120,12 @@ export async function runPreflight(opts: PreflightOptions): Promise<Check[]> {
         prisma.product.count({ where: { status: "ACTIVE" } }),
         prisma.order.count({ where: { isTest: false } }),
       ]);
-      add("database", "admin accounts", admins ? "pass" : "warn", admins ? `${admins} active` : "none yet — run npm run admin:create");
+      const owner = await prisma.user.findUnique({ where: { email: OWNER_EMAIL }, include: { roles: { include: { role: true } } } });
+      const ownerReady = owner?.isActive && owner.roles.some((r) => r.role.key === "owner");
+      add("database", "permanent owner", ownerReady ? "pass" : "fail", ownerReady ? "active owner present" : "owner missing or inactive — run npm run owner:setup privately; existing non-owner accounts are never elevated");
+      const [testOrders, testPayments, sampleProducts] = await Promise.all([prisma.order.count({ where: { isTest: true } }), prisma.payment.count({ where: { isTest: true } }), prisma.product.count({ where: { isSample: true } })]);
+      add("database", "production test records", prod && (testOrders + testPayments + sampleProducts > 0) ? "fail" : "pass", `${testOrders} marked test orders, ${testPayments} marked test payments, ${sampleProducts} sample products; unknown records require manual review`);
+      add("database", "admin accounts", admins ? "pass" : "warn", admins ? `${admins} active` : "none yet — run npm run owner:setup");
       add("database", "catalogue", active ? "pass" : "warn", active ? `${active} visible products` : "no visible products — run npm run db:seed:prod");
       if (staging) add("database", "real orders", realOrders ? "fail" : "pass", realOrders ? `${realOrders} non-test order(s) — this looks like a copy of the live database; staging must start from its own empty database` : "none — test data only");
     }

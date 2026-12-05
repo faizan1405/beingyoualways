@@ -72,6 +72,24 @@ export function createAuthService(prisma: PrismaClient, config: Config) {
       return { token, expiresAt: session.expiresAt, user: toIdentity(user) };
     },
 
+    async changePassword(ctx: AdminContext, currentPassword: string, password: string) {
+      const user = await prisma.user.findUnique({ where: { id: ctx.user.id } });
+      if (!user || !(await verifyPassword(user.passwordHash, currentPassword))) throw INVALID;
+      const problem = passwordProblem(password, user.email);
+      if (problem) throw badRequest(`Password not accepted: ${problem}`);
+      if (password === currentPassword) throw badRequest("Choose a different password.");
+      const passwordHash = await hashPassword(password);
+      await prisma.$transaction(async (tx) => {
+        const now = new Date();
+        const changed = await tx.user.updateMany({ where: { id: user.id, passwordHash: user.passwordHash, isActive: true }, data: { passwordHash, passwordChangedAt: now, failedLoginCount: 0, lockedUntil: null } });
+        if (changed.count !== 1) throw conflict("Credentials changed during this request. Sign in again.");
+        await tx.session.updateMany({ where: { userId: user.id, revokedAt: null }, data: { revokedAt: now } });
+        await tx.passwordResetToken.updateMany({ where: { userId: user.id, usedAt: null }, data: { usedAt: now } });
+        await logActivity(tx, { userId: user.id }, { action: "auth.password_change", entityType: "user", entityId: user.id, summary: "Changed own password; all sessions revoked" });
+      });
+      return { changed: true };
+    },
+
     /** Resolves a cookie token to an active session (expired, idle, revoked or disabled → null). */
     async authenticate(token: string | undefined): Promise<AdminContext | null> {
       if (!token || token.length > 200) return null;
@@ -140,6 +158,16 @@ export async function issuePasswordResetToken(prisma: PrismaClient, userId: stri
 export async function consumePasswordResetToken(prisma: PrismaClient, token: string, newPassword: string) {
   const row = await prisma.passwordResetToken.findUnique({ where: { tokenHash: hashToken(token) }, include: { user: true } });
   if (!row || row.usedAt || row.expiresAt <= new Date()) throw badRequest("This reset link is invalid or has expired.");
-  await prisma.passwordResetToken.update({ where: { id: row.id }, data: { usedAt: new Date() } });
-  await resetAdminPassword(prisma, row.user.email, newPassword);
+  const problem = passwordProblem(newPassword, row.user.email);
+  if (problem) throw badRequest(`Password not accepted: ${problem}`);
+  const passwordHash = await hashPassword(newPassword);
+  await prisma.$transaction(async (tx) => {
+    const now = new Date();
+    const claimed = await tx.passwordResetToken.updateMany({ where: { id: row.id, usedAt: null, expiresAt: { gt: now } }, data: { usedAt: now } });
+    if (claimed.count !== 1) throw badRequest("This reset link is invalid or has expired.");
+    await tx.user.update({ where: { id: row.userId }, data: { passwordHash, passwordChangedAt: now, failedLoginCount: 0, lockedUntil: null } });
+    await tx.session.updateMany({ where: { userId: row.userId, revokedAt: null }, data: { revokedAt: now } });
+    await tx.passwordResetToken.updateMany({ where: { userId: row.userId, usedAt: null }, data: { usedAt: now } });
+    await logActivity(tx, null, { action: "user.password_reset", entityType: "user", entityId: row.userId, summary: "Reset password with a single-use recovery token; all sessions revoked" });
+  });
 }

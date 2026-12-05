@@ -7,6 +7,8 @@ export const Route = createFileRoute("/_site/shop")({
   validateSearch: (s: Record<string, unknown>): { q?: string | undefined} => ({ q: typeof s["q"] === "string" ? s["q"] : undefined }),
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Shop All | Being You – Always" },
       { name: "description", content: "Shop the full Being You – Always range of plant-based skincare, haircare and colour cosmetics." },
       { property: "og:title", content: "Shop All | Being You – Always" },

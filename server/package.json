@@ -24,7 +24,12 @@
     "deploy:check": "node dist/scripts/preflight.js",
     "deploy:check:dev": "tsx scripts/preflight.ts",
     "test": "vitest run tests/unit",
-    "test:db": "vitest run tests/integration --no-file-parallelism"
+    "test:db": "vitest run tests/integration --no-file-parallelism",
+    "owner:setup": "node dist/scripts/setup-owner.js",
+    "owner:setup:dev": "tsx scripts/setup-owner.ts",
+    "production:audit": "node dist/scripts/production-audit.js",
+    "db:backup": "node dist/scripts/backup-database.js",
+    "media:import-campaigns": "node dist/scripts/import-campaign-media.js"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

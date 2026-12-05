@@ -9,3 +9,12 @@
 - Online discounts are calculated centrally in `computeTotals`; orders retain their online/coupon split, so historical totals never change with settings.
 - Combo component quantities are snapshotted in `OrderItem.stockAllocations`; reserve, commit, expiry, cancellation and return use those immutable allocations, never the current combo definition.
 - Product rating summaries aggregate only published, consented, verified product-linked MySQL reviews; product FAQ and component mappings are validated through the existing product API.
+
+- Owner bootstrap is a console-only idempotent command that writes generated credentials to a private non-served file; redeployments never reset or elevate an existing account.
+- Historical ratings use one verified per-product MySQL snapshot with a cutoff; only newer eligible reviews contribute, preventing duplicate imports from inflating counts.
+- The payment offer strip reads the same public server discount policy as checkout; failed reads hide it, never substitute production demo offers.
+
+- Production provider activation requires explicit ENABLED flags as well as validated credentials; defaults stay off so entering keys cannot silently start sending or taking payments.
+- Production cleanup audit is read-only, and database backups write owner-only files outside served/deploy paths; genuine records are never inferred to be demo from their names.
+
+- Campaign portability uses an authenticated, resumable import through the normal media API; successful files are recorded in MySQL and client CMS overrides are never replaced.

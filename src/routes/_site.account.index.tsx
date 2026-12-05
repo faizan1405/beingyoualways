@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
@@ -12,7 +13,7 @@ import { orderService } from "@/services/orderService";
 import { whatsappShop } from "@/services/whatsappLiveService";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/_site/account/")({
+export const Route = createFileRoute("/_site/account/")({ head: pageHead("Account Overview", "View your Being You – Always account and recent orders.", true),
   loader: async () => {
     // Signed-in state comes from a shopper cookie, so it is read in the browser, never during
     // server rendering (the server never sees the visitor's cookie).

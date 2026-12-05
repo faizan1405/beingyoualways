@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { Pause, Play, Plus, Trash2, Upload, Video } from "lucide-react";
 import { useRef, useState, useSyncExternalStore } from "react";
@@ -22,7 +23,7 @@ import {
   type Testimonial, type TestimonialCategory, type TestimonialPlacement,
 } from "@/services/testimonialService";
 
-export const Route = createFileRoute("/admin/testimonials")({ component: () => (isBackendConfigured() ? <LiveTestimonials /> : <Testimonials />) });
+export const Route = createFileRoute("/admin/testimonials")({ head: pageHead("Ratings & Customer Stories", "Manage verified Being You – Always product ratings and customer media.", true), component: () => (isBackendConfigured() ? <LiveTestimonials /> : <Testimonials />) });
 
 /** Client-supplied photos — selectable here; never public until permission is confirmed. */
 const suppliedPhotos = [

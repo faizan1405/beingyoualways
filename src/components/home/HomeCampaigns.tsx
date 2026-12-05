@@ -61,7 +61,7 @@ export function HomeCampaigns({ products }: { products: Product[] }) {
     return () => window.clearTimeout(timer);
   }, [slide, stop]);
 
-  const creatives = [null, campaignCreative('serum', banners?.serumImage), campaignCreative('oil', banners?.oilImage)];
+  const creatives = [null, campaignCreative('serum', banners?.serumImage, banners?.serumMobileImage), campaignCreative('oil', banners?.oilImage, banners?.oilMobileImage)];
   return <section ref={region} aria-label="Homepage campaigns" aria-roledescription="carousel" data-slide={slide} className="relative isolate overflow-hidden bg-page"
     onMouseEnter={e => { if (window.matchMedia('(hover: hover)').matches && e.buttons === 0) setHovered(true); }} onMouseLeave={() => setHovered(false)}
     onFocusCapture={() => setFocused(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}

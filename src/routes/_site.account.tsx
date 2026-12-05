@@ -7,6 +7,8 @@ import { customerAuthService } from "@/services/customerAuthService";
 export const Route = createFileRoute("/_site/account")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "My Account | Being You – Always" },
       { name: "description", content: "Manage your profile, addresses, orders and wishlist." },
       { property: "og:title", content: "My Account | Being You – Always" },

@@ -17,12 +17,12 @@ import oilMobile from "@/assets/campaigns/oil-mobile-v2.webp.asset.json";
 
 export const campaignImages = { serum: serumDesktop.url, oil: oilDesktop.url, express: expressPortrait.url };
 // Upgrade built-in creatives without overwriting a client's CMS image choice.
-export function campaignCreative(kind: 'serum' | 'oil', configured?: string | null) {
+export function campaignCreative(kind: 'serum' | 'oil', configured?: string | null, configuredMobile?: string | null) {
   const desktop = campaignImages[kind];
   const previous = kind === 'serum' ? serumCampaign.url : oilCampaign.url;
   const mobile = kind === 'serum' ? serumMobile.url : oilMobile.url;
   return configured && configured !== previous && configured !== desktop
-    ? { desktop: configured, mobile: configured }
+    ? { desktop: configured, mobile: configuredMobile || configured }
     : { desktop, mobile };
 }
 export const campaignFilm = { video: forestFilm.url, poster: forestPoster.url };
@@ -58,7 +58,7 @@ export type PromoLink = (typeof PROMO_LINKS)[number]["to"];
 
 export interface ContactPhone { label: string; display: string; tel: string }
 export interface SiteContent {
-  homeBanners?: { video: string | null; poster: string | null; serumImage: string | null; oilImage: string | null; expressImage: string | null } | undefined;
+  homeBanners?: { video: string | null; poster: string | null; serumImage: string | null; oilImage: string | null; expressImage: string | null; serumMobileImage?: string | null; oilMobileImage?: string | null } | undefined;
   announcement: { enabled: boolean; text: string };
   promo: { enabled: boolean; heading: string; text: string; image: string | null; linkTo: PromoLink; linkLabel: string; couponCode?: string; startsAt?: string; endsAt?: string };
   productOrder?: Record<string, string[]> | undefined;
@@ -151,7 +151,7 @@ export function validateContent(c: SiteContent): string[] {
   if (c.contact.phones.length === 0 || c.contact.phones.some((p) => p.display.replace(/\D/g, "").length < 10)) e.push("Each contact number needs at least 10 digits.");
   if (c.contact.addressLines.filter((l) => l.trim()).length === 0) e.push("Business address can't be empty.");
   if (c.about.story.filter((p) => p.trim()).length === 0) e.push("About Us needs at least one paragraph.");
-  for (const url of Object.values(c.homeBanners ?? {})) if (url && !/^https:\/\/[^\s]+$/.test(url)) e.push("Campaign media needs an HTTPS address.");
+  for (const url of Object.values(c.homeBanners ?? {})) if (url && !/^https:\/\/[^\s]+$/.test(url) && !(import.meta.env.DEV && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/api\/media\//.test(url)) && !/^\/__l5e\/assets-v1\/[a-f0-9-]+\/[A-Za-z0-9._-]+$/.test(url)) e.push("Campaign media needs an HTTPS address.");
   for (const value of [c.promo.startsAt, c.promo.endsAt]) if (value && !Number.isFinite(Date.parse(value))) e.push("Promotional dates must be valid ISO dates.");
   if (c.promo.startsAt && c.promo.endsAt && Date.parse(c.promo.startsAt) > Date.parse(c.promo.endsAt)) e.push("Promotion expiry must follow its start.");
   if (c.faqs.some((f) => !f.q.trim() || !f.a.trim())) e.push("Every FAQ needs a question and an answer.");

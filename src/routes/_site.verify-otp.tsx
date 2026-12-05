@@ -11,6 +11,8 @@ export const Route = createFileRoute("/_site/verify-otp")({
   validateSearch: (s: Record<string, unknown>): { phone?: string | undefined} => ({ phone: typeof s["phone"] === "string" ? s["phone"] : undefined }),
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Verify OTP | Being You – Always" },
       { name: "description", content: "Verify the WhatsApp OTP sent to your mobile number." },
       { property: "og:title", content: "Verify OTP | Being You – Always" },

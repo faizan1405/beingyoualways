@@ -24,12 +24,18 @@ export const contentBulkSchema = z.object({
 
 export type ContentWriteInput = z.infer<typeof contentWriteSchema>;
 
+const campaignUrl = z.string().refine((v) => /^https:\/\/[^\s]+$/.test(v) || (process.env["NODE_ENV"] !== "production" && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/api\/media\//.test(v)) || /^\/__l5e\/assets-v1\/[a-f0-9-]+\/[A-Za-z0-9._-]+$/.test(v)).nullable();
 const campaignSchema = z.object({
-  homeBanners: z.object({ video: z.string().url().startsWith("https://").nullable(), poster: z.string().url().startsWith("https://").nullable(), serumImage: z.string().url().startsWith("https://").nullable(), oilImage: z.string().url().startsWith("https://").nullable(), expressImage: z.string().url().startsWith("https://").nullable() }).optional(),
+  homeBanners: z.object({ video: campaignUrl, poster: campaignUrl, serumImage: campaignUrl, oilImage: campaignUrl, expressImage: campaignUrl, serumMobileImage: campaignUrl.optional(), oilMobileImage: campaignUrl.optional() }).optional(),
   promo: z.object({ enabled: z.boolean(), heading: z.string().max(200), startsAt: z.string().refine((v) => !v || Number.isFinite(Date.parse(v))).optional(), endsAt: z.string().refine((v) => !v || Number.isFinite(Date.parse(v))).optional() }).passthrough().optional(),
   productOrder: z.record(z.array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)).max(100)).optional(),
 }).passthrough();
 const validateEntry = (key: string, value: unknown) => {
+  if (key === "customer.media.flags") {
+    const parsed = z.object({ photos: z.record(z.boolean()), videos: z.record(z.boolean()) }).strict().safeParse(value);
+    if (!parsed.success) throw badRequest("Customer-media visibility must contain boolean publication flags.");
+    return;
+  }
   if (key !== "site.content") return;
   const parsed = campaignSchema.safeParse(value);
   if (!parsed.success) throw badRequest("Campaign media, promotion dates or product ordering is invalid.");

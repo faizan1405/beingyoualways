@@ -11,10 +11,10 @@ import { isUnconnectedProduction } from "@/services/api";
 export const Route = createFileRoute("/admin_/login")({
   head: () => ({
     meta: [
-      { title: "Admin Sign-in (Demo) | Being You – Always" },
-      { name: "description", content: "Sign-in screen for the Being You – Always store admin (demo)." },
+      { title: "Admin Sign-in | Being You – Always" },
+      { name: "description", content: "Sign-in screen for the Being You – Always store administration." },
       { property: "og:title", content: "Admin Sign-in | Being You – Always" },
-      { property: "og:description", content: "Store admin sign-in (demo)." },
+      { property: "og:description", content: "Secure store admin sign-in." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },

@@ -22,6 +22,11 @@ const schema = z.object({
   LOGIN_LOCK_MINUTES: z.coerce.number().int().min(1).max(24 * 60).default(15),
   TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(1),
   LOG_LEVEL: z.enum(["debug", "info", "warn", "error", "silent"]).default("info"),
+  // Explicit activation: production/staging never activates a service just because keys were entered.
+  RAZORPAY_ENABLED: bool.optional(),
+  GOOGLE_ENABLED: bool.optional(),
+  WHATSAPP_ENABLED: bool.optional(),
+  SMTP_ENABLED: bool.optional(),
   // Razorpay — test keys (rzp_test_…) outside production; live keys (rzp_live_…) only with NODE_ENV=production.
   RAZORPAY_KEY_ID: z.string().trim().regex(/^rzp_(test|live)_[A-Za-z0-9]+$/, "must look like rzp_test_… or rzp_live_…").optional().or(z.literal("")),
   RAZORPAY_KEY_SECRET: z.string().trim().optional(),
@@ -281,6 +286,10 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, cwd: string = p
       appSecret: waParts.WHATSAPP_APP_SECRET, verifyToken: waVerify, graphVersion: waVersion, testRecipients,
     };
   }
+  const enabled = (flag: boolean | undefined) => flag ?? e.NODE_ENV !== "production";
+  for (const [flag, ready, variable] of [[e.RAZORPAY_ENABLED, razorpay, "RAZORPAY_ENABLED"], [e.GOOGLE_ENABLED, google, "GOOGLE_ENABLED"], [e.WHATSAPP_ENABLED, whatsapp, "WHATSAPP_ENABLED"], [e.SMTP_ENABLED, mail, "SMTP_ENABLED"]] as const) {
+    if (flag === true && !ready) throw new ConfigError(`Invalid server configuration — ${variable}=true requires complete service configuration`);
+  }
   return {
     env: e.NODE_ENV,
     deployment,
@@ -292,7 +301,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, cwd: string = p
     login: { maxAttempts: e.LOGIN_MAX_ATTEMPTS, lockMs: e.LOGIN_LOCK_MINUTES * 60_000 },
     trustProxy: e.TRUST_PROXY,
     logLevel: e.LOG_LEVEL,
-    razorpay,
+    razorpay: enabled(e.RAZORPAY_ENABLED) ? razorpay : null,
     paymentHoldMs: e.PAYMENT_HOLD_MINUTES * 60_000,
     orderLinkSecret,
     storeTestMode: staging ? true : e.STORE_TEST_MODE ?? false,
@@ -302,13 +311,13 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, cwd: string = p
       idleMs: e.CUSTOMER_SESSION_IDLE_DAYS * 86_400_000,
     },
     publicSiteUrl,
-    google,
+    google: enabled(e.GOOGLE_ENABLED) ? google : null,
     authSecret,
     media: { root: mediaRoot, maxImageBytes: e.MEDIA_MAX_IMAGE_BYTES, maxVideoBytes: e.MEDIA_MAX_VIDEO_BYTES },
-    mail,
+    mail: enabled(e.SMTP_ENABLED) ? mail : null,
     mailFrom: e.MAIL_FROM,
     mailAllowList,
-    whatsapp,
-    whatsappWorker: e.WHATSAPP_WORKER ?? e.NODE_ENV !== "test",
+    whatsapp: enabled(e.WHATSAPP_ENABLED) ? whatsapp : null,
+    whatsappWorker: enabled(e.WHATSAPP_ENABLED) && whatsapp !== null && (e.WHATSAPP_WORKER ?? e.NODE_ENV !== "test"),
   };
 }

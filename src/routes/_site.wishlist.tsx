@@ -5,6 +5,8 @@ import { WishlistGrid } from "@/components/shop/WishlistGrid";
 export const Route = createFileRoute("/_site/wishlist")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Wishlist | Being You – Always" },
       { name: "description", content: "Your saved Being You – Always favourites." },
       { property: "og:title", content: "Wishlist | Being You – Always" },

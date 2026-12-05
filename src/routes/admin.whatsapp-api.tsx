@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2, CircleDashed, KeyRound, Server, ShieldCheck, XCircle } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
@@ -15,7 +16,7 @@ import { abandonedStore, campaignStore, chatbotStore } from "@/services/whatsapp
 import { LiveWhatsAppConnection } from "@/components/admin/live/LiveWhatsAppConnection";
 import { isBackendConfigured } from "@/services/api";
 
-export const Route = createFileRoute("/admin/whatsapp-api")({ component: () => (isBackendConfigured() ? <LiveWhatsAppConnection /> : <WhatsAppConnection />) });
+export const Route = createFileRoute("/admin/whatsapp-api")({ head: pageHead("WhatsApp Connection", "View Being You – Always WhatsApp integration status.", true), component: () => (isBackendConfigured() ? <LiveWhatsAppConnection /> : <WhatsAppConnection />) });
 
 const STATE_LABEL: Record<WhatsAppStatus["state"], string> = {
   "backend-missing": "Not connected — Hostinger server not available yet",

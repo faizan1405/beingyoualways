@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -16,7 +17,7 @@ import { chatbotStore, fillTemplate, whatsappService } from "@/services/whatsapp
 import { LiveChatbot } from "@/components/admin/live/LiveChatbot";
 import { isBackendConfigured } from "@/services/api";
 
-export const Route = createFileRoute("/admin/chatbot")({ component: () => (isBackendConfigured() ? <LiveChatbot /> : <Chatbot />) });
+export const Route = createFileRoute("/admin/chatbot")({ head: pageHead("Chatbot Administration", "Manage Being You – Always customer support responses.", true), component: () => (isBackendConfigured() ? <LiveChatbot /> : <Chatbot />) });
 
 type Bubble = { from: "bot" | "user"; text: string; options?: ChatbotOption[] | undefined };
 const STORE = { store_url: "beingyoualways.com" };

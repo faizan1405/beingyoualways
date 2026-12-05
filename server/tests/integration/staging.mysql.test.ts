@@ -16,6 +16,8 @@ import { createPrisma } from "../../src/db.js";
 import { createLogger } from "../../src/logger.js";
 import { MARKER_KEY, ensureDatabaseMarker, ensureMediaMarker } from "../../src/services/environmentMarker.js";
 import { runPreflight } from "../../src/services/preflight.js";
+import { seedDatabase } from "../../src/services/seed.js";
+import { ensureOwner } from "../../src/services/ownerSetup.js";
 import { WA_ENV, createFakeMeta } from "../support/fakeMeta.js";
 
 const DB = process.env["TEST_DATABASE_URL"];
@@ -79,6 +81,8 @@ describe("staging WhatsApp", () => {
 describe("deploy:check", () => {
   it("passes a correct staging setup end to end over HTTP and names the problems in a wrong one", async () => {
     await ensureMediaMarker(media, "staging");
+    await seedDatabase(prisma, { categories: [], products: [] });
+    await ensureOwner(prisma, "Isolated-Setup-Verification-2026!");
     const app = createApp({ config, prisma, logger: createLogger("silent"), gateway: null, services: createServices({ config, prisma, logger: createLogger("silent"), gateway: null, graph: createFakeMeta().graph }) });
     const server = app.listen(0);
     const api = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;

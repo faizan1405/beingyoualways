@@ -12,6 +12,8 @@ import { adminContent, type AdminReview, type ReviewMediaItem } from "@/services
 import { absoluteMediaUrl } from "@/services/liveStories";
 import { testimonialCategories, testimonialPlacements, type TestimonialCategory, type TestimonialPlacement } from "@/services/testimonialService";
 import { LiveState, useLive } from "./shared";
+import { RatingHistoryImport } from "./RatingHistoryImport";
+import { LiveBrandMedia } from "./LiveBrandMedia";
 
 const ta = `${adminInput} h-auto py-2`;
 
@@ -179,6 +181,8 @@ function Stories({ reviews, onChanged }: { reviews: AdminReview[]; onChanged: ()
 
   return (
     <AdminPage title="Customer stories" subtitle="Stored in the store database. Only verified + consented + published stories appear on the storefront — the server enforces this too.">
+      <RatingHistoryImport />
+      <LiveBrandMedia />
       <div className="grid gap-4 xl:grid-cols-[1fr_400px]">
         <div className="xl:col-span-2 flex flex-wrap gap-3"><select aria-label="Filter reviews by product" className={adminInput} value={productFilter} onChange={(e) => setProductFilter(e.target.value)}><option value="">All products</option>{products.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select><select aria-label="Filter reviews by status" className={adminInput} value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}><option value="">All statuses</option><option value="PENDING">Awaiting approval</option><option value="PUBLISHED">Published</option><option value="HIDDEN">Rejected / hidden</option></select></div>
         <Panel title={`Stories (${reviews.length})`} action={

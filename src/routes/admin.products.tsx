@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Copy, Pencil, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -18,7 +19,7 @@ import { minPrice, productService, totalStock } from "@/services/productService"
 import { isBackendConfigured, isDemoMode } from "@/services/api";
 
 type Show = "low-stock" | "best-seller";
-export const Route = createFileRoute("/admin/products")({
+export const Route = createFileRoute("/admin/products")({ head: pageHead("Product Administration", "Manage Being You – Always products, inventory and combo offers.", true),
   validateSearch: (s: Record<string, unknown>): { show?: Show | undefined } => (s["show"] === "low-stock" || s["show"] === "best-seller" ? { show: s["show"] } : {}),
   component: Products,
 });

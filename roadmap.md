@@ -164,3 +164,14 @@ Open (needs the client / Hostinger — cannot be done from here):
 - [x] Replace only campaign images and floating packaging; preserve video, timing, controls, copy and homepage.
 - [x] Verify three viewport presentations, links and actual video cycle; 222 tests passed; report and screenshots updated.
 - [ ] Exact approved-reference comparison — image missing; requested from client.
+
+# Roadmap — final production preparation (December 5, 2026)
+- [x] Idempotent generated owner command/private credential retrieval; signed-in password change and private console recovery verified locally.
+- [x] Read-only data audit and private database backup/restore verified on isolated MySQL; existing live cleanup requires access and authorization.
+- [x] Coupon policy strip, preserved Express photograph, five-star summary and responsive checks; latest rating placement checked in preview (isolated older website evidence noted in report).
+- [x] Historical ratings, categories, original customer-media flags and owner-only activity log persisted through existing APIs; signed-in browser checks completed.
+- [ ] Combo publication blocked: approved prices, photographs and Night Serum identity missing; existing components and included-value view prepared.
+- [x] Production runbook, explicit disabled-service flags, 230 website tests and 246 server tests; cumulative report updated.
+- [ ] Production readiness blocked: dependency audit has six high production findings requiring verified remediation; Hostinger frontend build/start and real provider tests not performed.
+- [ ] Latest logo — blocked: no logo file supplied.
+- [ ] Live Hostinger deployment/provider verification — blocked: credentials, infrastructure and authorization.

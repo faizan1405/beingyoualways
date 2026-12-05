@@ -6,6 +6,8 @@ import { productService } from "@/services/productService";
 export const Route = createFileRoute("/_site/skincare")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Skincare | Being You – Always" },
       { name: "description", content: "Plant-based cleansers, serums and moisturisers for a calm, everyday ritual." },
       { property: "og:title", content: "Skincare | Being You – Always" },

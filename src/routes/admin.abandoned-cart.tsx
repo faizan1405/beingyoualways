@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -19,7 +20,7 @@ import { isBackendConfigured } from "@/services/api";
 const REMINDED = new Set<string>();
 const TONE: Record<ReminderDecision, "info" | "warn" | "muted"> = { due: "info", waiting: "warn", off: "muted", "checked-out": "muted", "no-consent": "muted", "already-sent": "muted", "invalid-number": "warn" };
 
-export const Route = createFileRoute("/admin/abandoned-cart")({ component: () => (isBackendConfigured() ? <LiveAbandonedCarts /> : <Abandoned />) });
+export const Route = createFileRoute("/admin/abandoned-cart")({ head: pageHead("Abandoned Carts", "Manage consent-based Being You – Always cart reminders.", true), component: () => (isBackendConfigured() ? <LiveAbandonedCarts /> : <Abandoned />) });
 
 const fmt = (d: Date) => d.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
 

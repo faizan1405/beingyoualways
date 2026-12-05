@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Download, Plus } from "lucide-react";
 import { useState } from "react";
@@ -16,7 +17,7 @@ import { LiveOrders } from "@/components/admin/live/LiveOrders";
 import { isBackendConfigured } from "@/services/api";
 
 type StatusFilter = OrderStatus | "pending" | "";
-export const Route = createFileRoute("/admin/orders")({
+export const Route = createFileRoute("/admin/orders")({ head: pageHead("Order Administration", "Manage Being You – Always orders and fulfilment.", true),
   validateSearch: (s: Record<string, unknown>): { status?: StatusFilter | undefined } =>
     typeof s["status"] === "string" && (s["status"] === "pending" || ORDER_STATUSES.includes(s["status"] as OrderStatus)) ? { status: s["status"] as StatusFilter } : {},
   component: () => (isBackendConfigured() ? <LiveOrders /> : <Orders />),

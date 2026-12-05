@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { AlertTriangle } from "lucide-react";
 import { Fragment, useMemo, useState, type ReactNode } from "react";
@@ -15,7 +16,7 @@ import { orderStore } from "@/services/orderService";
 import { LiveDashboard } from "@/components/admin/live/LiveDashboard";
 import { isBackendConfigured } from "@/services/api";
 
-export const Route = createFileRoute("/admin/")({ component: () => (isBackendConfigured() ? <LiveDashboard /> : <Overview />) });
+export const Route = createFileRoute("/admin/")({ head: pageHead("Sales Overview", "Database-backed Being You – Always sales and order analytics.", true), component: () => (isBackendConfigured() ? <LiveDashboard /> : <Overview />) });
 
 const RANGES: { key: RangeKey; label: string }[] = [
   { key: "today", label: "Today" },

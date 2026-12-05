@@ -10,6 +10,8 @@ export const Route = createFileRoute("/_site/verify-email")({
   validateSearch: (s: Record<string, unknown>): { token?: string | undefined } => ({ token: typeof s["token"] === "string" ? s["token"] : undefined }),
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Confirm your email | Being You – Always" },
       { name: "description", content: "Confirm the email address on your Being You – Always account." },
       { property: "og:title", content: "Confirm your email | Being You – Always" },

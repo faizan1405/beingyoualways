@@ -6,12 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { SampleBadge } from "@/components/shop/DemoNotice";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { ProductRating } from "@/components/shop/ProductRating";
+import { ComboContents } from "@/components/shop/ComboContents";
 import { productReviewService } from "@/services/productReviewService";
 import { ProductGallery } from "@/components/shop/ProductGallery";
 import { QtyStepper } from "@/components/site/CartLines";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { categories } from "@/lib/mock-data";
 import { inr } from "@/lib/format";
 import { qtyLimitText, roomLeft } from "@/lib/pricing";
 import { useShop } from "@/lib/shop-store";
@@ -30,7 +30,8 @@ export const Route = createFileRoute("/_site/product/$slug")({
     const related = await productService.related(product);
     const alsoLike = await productService.alsoLike(product, related.map((r) => r.id));
     const reviews = await productReviewService.list(product.id, product.slug);
-    return { product, related, alsoLike, reviews };
+    const category = await productService.getCategory(product.category);
+    return { product, related, alsoLike, reviews, category };
   },
   head: ({ loaderData }) => {
     const p = loaderData?.product;
@@ -56,7 +57,7 @@ export const Route = createFileRoute("/_site/product/$slug")({
 });
 
 function ProductPage() {
-  const { product: loaded, related: loadedRelated, alsoLike: loadedAlsoLike, reviews } = Route.useLoaderData();
+  const { product: loaded, related: loadedRelated, alsoLike: loadedAlsoLike, reviews, category } = Route.useLoaderData();
   const p = useLiveProduct(loaded);
   // Admin "related products" picks are saved in this browser, so re-pick after mount.
   const related = useLiveProducts(loadedRelated, (all) => relatedFor(all, all.find((x) => x.id === loaded.id) ?? loaded));
@@ -94,7 +95,7 @@ function ProductPage() {
   const priceIsFrom = !v && prices.size > 1;
   const avail = availabilityOf(v ?? (choose ? null : shown));
   const allOut = p.variants.every((x) => x.stock <= 0);
-  const cat = categories.find((c) => c.slug === p.category)!;
+  const cat = category ?? { name: p.category, slug: p.category };
   const wished = isWished(p.id);
   const inBag = v ? qtyInBag(p.id, v.id) : 0;
   const room = roomLeft(inBag);
@@ -167,8 +168,8 @@ function ProductPage() {
             {p.isSample && <SampleBadge />}
           </div>
           <h1 className="mt-3 text-[1.9rem] leading-[1.1] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">{p.name}</h1>
-          <ProductRating summary={p.ratingSummary} />
           {!isUnconfirmed(p.shortDescription) && <p className="mt-4 leading-relaxed text-muted-foreground">{p.shortDescription}</p>}
+          <ProductRating summary={p.ratingSummary} />
 
           <div className="mt-6">
             {priceBlock()}
@@ -274,6 +275,7 @@ function ProductPage() {
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Information here comes from Being You's original listing, product packaging and product notes. Anything not yet confirmed by the brand is left out rather than guessed.</p>
           </div>
           <Accordion type="multiple" defaultValue={["desc"]} className="min-w-0">
+            {(p.comboComponents?.length ?? 0) > 0 && <AccordionItem value="included"><AccordionTrigger className="font-serif text-xl font-normal">Included products & individual values</AccordionTrigger><AccordionContent><ComboContents product={p} /></AccordionContent></AccordionItem>}
             {info.description && (
               <AccordionItem value="desc"><AccordionTrigger className="font-serif text-xl font-normal">Description</AccordionTrigger>
                 <AccordionContent className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{info.description}</AccordionContent></AccordionItem>

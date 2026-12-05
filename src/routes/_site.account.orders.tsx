@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { DemoNotice } from "@/components/shop/DemoNotice";
@@ -8,7 +9,7 @@ import { DEMO_CUSTOMER_ID } from "@/services/customerService";
 import { customerAuthService } from "@/services/customerAuthService";
 import { orderService } from "@/services/orderService";
 
-export const Route = createFileRoute("/_site/account/orders")({
+export const Route = createFileRoute("/_site/account/orders")({ head: pageHead("My Orders", "View your Being You – Always order history.", true),
   // the shopper cookie only exists in the browser, so this page loads its data there, never during server rendering
   ssr: false,
   loader: async () => {

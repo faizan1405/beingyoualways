@@ -37,7 +37,7 @@ export async function seedDatabase(prisma: PrismaClient, catalogue: SeedCatalogu
     report.roles++;
   }
   for (const [position, c] of catalogue.categories.entries()) {
-    await prisma.category.upsert({ where: { slug: c.slug }, create: { ...c, position }, update: { name: c.name, tagline: c.tagline, description: c.description, position } });
+    await prisma.category.upsert({ where: { slug: c.slug }, create: { ...c, position }, update: {} });
     report.categories++;
   }
 

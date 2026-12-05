@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { useState } from "react";
@@ -9,7 +10,7 @@ import { DEMO_MODE, isBackendConfigured } from "@/services/api";
 import { DEMO_CUSTOMER_ID, customerService } from "@/services/customerService";
 import { customerAuthService, type ShopperAddress } from "@/services/customerAuthService";
 
-export const Route = createFileRoute("/_site/account/addresses")({
+export const Route = createFileRoute("/_site/account/addresses")({ head: pageHead("Saved Addresses", "Manage delivery addresses for your Being You – Always account.", true),
   // the shopper cookie only exists in the browser, so this page loads its data there, never during server rendering
   ssr: false,
   loader: async () => {

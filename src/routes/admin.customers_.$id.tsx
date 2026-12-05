@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -13,7 +14,7 @@ import { orderStore } from "@/services/orderService";
 import { LiveCustomerDetail } from "@/components/admin/live/LiveCustomers";
 import { isBackendConfigured } from "@/services/api";
 
-export const Route = createFileRoute("/admin/customers_/$id")({ component: CustomerRoute });
+export const Route = createFileRoute("/admin/customers_/$id")({ head: pageHead("Customer Details", "View and manage a Being You – Always customer record.", true), component: CustomerRoute });
 
 function CustomerRoute() {
   const { id } = Route.useParams();

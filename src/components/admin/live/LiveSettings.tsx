@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/button";
 import { INDIAN_STATES } from "@/lib/checkout-validation";
 import { adminCommerce, paiseToRupeesText, rupeesToPaise, type AllSettings, type CodSettings, type ShippingSettings } from "@/services/adminCommerceService";
 import { LiveState, useLive } from "./shared";
+import { PasswordChange } from "./PasswordChange";
+import { LiveOperations } from "./LiveOperations";
+import { LiveCategories } from "./LiveCategories";
 
 const lines = (s: string) => s.split(/[\s,]+/).map((x) => x.trim()).filter(Boolean);
 const money = (s: string, label: string) => { const p = rupeesToPaise(s); if (Number.isNaN(p)) throw new Error(`${label} must be a number.`); return p; };
@@ -60,6 +63,9 @@ function SettingsForms({ s, onSaved }: { s: AllSettings; onSaved: (s: AllSetting
 
   return (
     <AdminPage title="Settings" subtitle="These rules are saved in the store database and used by checkout immediately. Amounts are in rupees; nothing is filled in for you.">
+      <PasswordChange />
+      <LiveOperations />
+      <LiveCategories />
       <Panel title="Shipping">
         <Ready problems={r.shipping} ok="Shipping is set up — customers can place orders." />
         <form onSubmit={submitShip} className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

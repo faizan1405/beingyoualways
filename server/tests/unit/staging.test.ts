@@ -29,7 +29,7 @@ describe("staging configuration", () => {
     expect(() => loadConfig({ ...STAGING, STORE_TEST_MODE: "false" }, APP_DIR)).toThrow(/STORE_TEST_MODE can't be false on staging/);
   });
   it("accepts only Razorpay test keys on staging", () => {
-    const keys = { RAZORPAY_KEY_SECRET: "secret", RAZORPAY_WEBHOOK_SECRET: "hook" };
+    const keys = { RAZORPAY_ENABLED: "true", RAZORPAY_KEY_SECRET: "secret", RAZORPAY_WEBHOOK_SECRET: "hook" };
     expect(() => loadConfig({ ...STAGING, ...keys, RAZORPAY_KEY_ID: "rzp_live_ABC123" }, APP_DIR)).toThrow(/only Razorpay test keys/);
     expect(loadConfig({ ...STAGING, ...keys, RAZORPAY_KEY_ID: "rzp_test_ABC123" }, APP_DIR).razorpay?.mode).toBe("test");
   });
@@ -51,7 +51,7 @@ describe("staging configuration", () => {
   });
   it("needs WhatsApp test numbers before staging may send WhatsApp", () => {
     expect(() => loadConfig({ ...STAGING, ...WA_ENV, WHATSAPP_TEST_RECIPIENTS: "" }, APP_DIR)).toThrow(/WHATSAPP_TEST_RECIPIENTS/);
-    expect(loadConfig({ ...STAGING, ...WA_ENV }, APP_DIR).whatsapp?.testRecipients).toEqual(["919876500001"]);
+    expect(loadConfig({ ...STAGING, ...WA_ENV, WHATSAPP_ENABLED: "true" }, APP_DIR).whatsapp?.testRecipients).toEqual(["919876500001"]);
   });
 });
 
@@ -65,7 +65,7 @@ describe("staging email", () => {
   });
   it("keeps mail for anyone else in the outbox and never reports it as sent", async () => {
     const media = mkdtempSync(join(tmpdir(), "bya-staging-mail-"));
-    const config = loadConfig({ ...STAGING, ...SMTP, MAIL_ALLOWED_RECIPIENTS: "owner@example.com", MEDIA_ROOT: media }, "/srv/app");
+    const config = loadConfig({ ...STAGING, ...SMTP, SMTP_ENABLED: "true", MAIL_ALLOWED_RECIPIENTS: "owner@example.com", MEDIA_ROOT: media }, "/srv/app");
     const r = await createMailer(config, createLogger("silent")).send({ to: "real.customer@gmail.com", subject: "Confirm your email", text: "hello" });
     expect(r.delivered).toBe(false);
     expect(r.transport).toBe("outbox");

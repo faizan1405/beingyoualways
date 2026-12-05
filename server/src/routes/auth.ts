@@ -35,7 +35,15 @@ export function authRoutes(auth: AuthService, config: Config) {
 
   r.get("/me", requireAdmin, (req, res) => {
     res.setHeader("Cache-Control", "no-store");
-    res.json({ user: req.admin!.user });
+    res.json({ user: req.admin?.user });
+  });
+  r.post("/change-password", loginLimiter(), requireAdmin, async (req, res) => {
+    const data = z.object({ currentPassword: z.string().min(1).max(200), password: z.string().min(12).max(200) }).parse(req.body);
+    if (!req.admin) return;
+    const result = await auth.changePassword(req.admin, data.currentPassword, data.password);
+    res.clearCookie(config.cookie.name, cookie());
+    res.setHeader("Cache-Control", "no-store");
+    res.json(result);
   });
   return r;
 }

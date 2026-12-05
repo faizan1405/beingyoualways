@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Printer } from "lucide-react";
 import { useState } from "react";
@@ -14,7 +15,7 @@ import { orderService, orderStore } from "@/services/orderService";
 import { LiveOrderDetail } from "@/components/admin/live/LiveOrderDetail";
 import { isBackendConfigured } from "@/services/api";
 
-export const Route = createFileRoute("/admin/orders_/$id")({ component: OrderRoute });
+export const Route = createFileRoute("/admin/orders_/$id")({ head: pageHead("Order Administration Details", "Manage a Being You – Always order, payment and shipment.", true), component: OrderRoute });
 
 function OrderRoute() {
   const { id } = Route.useParams();

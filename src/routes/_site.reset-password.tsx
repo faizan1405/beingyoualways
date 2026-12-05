@@ -10,6 +10,8 @@ export const Route = createFileRoute("/_site/reset-password")({
   validateSearch: (s: Record<string, unknown>): { token?: string | undefined } => ({ token: typeof s["token"] === "string" ? s["token"] : undefined }),
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Choose a new password | Being You – Always" },
       { name: "description", content: "Set a new password for your Being You – Always account." },
       { property: "og:title", content: "Choose a new password | Being You – Always" },

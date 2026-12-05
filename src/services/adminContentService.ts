@@ -43,6 +43,9 @@ export const adminContent = {
     post<{ media: AdminMedia }>(`${withId(API_ENDPOINTS.mediaItem, id)}/delete`, {}).then((r) => r.media),
   purgeMedia: (id: string) => post<{ purged: boolean }>(`${withId(API_ENDPOINTS.mediaItem, id)}/purge`, {}),
 
+  ratingHistory: (productId: string) => apiRequest<{ history: { average: string; count: number; source: string; throughDate: string } | null }>(`${withId(API_ENDPOINTS.adminProduct, productId)}/rating-history`).then((r) => r.history),
+  saveRatingHistory: (productId: string, data: { average: number; count: number; source: string; throughDate: string; verified: true }) => post(`${withId(API_ENDPOINTS.adminProduct, productId)}/rating-history`, data, "PUT"),
+  removeRatingHistory: (productId: string) => apiRequest(`${withId(API_ENDPOINTS.adminProduct, productId)}/rating-history`, { method: "DELETE" }),
   // ── Customer stories ──
   listReviews: (f: { status?: ReviewStatus; productId?: string } = {}) =>
     apiRequest<{ reviews: AdminReview[] }>(API_ENDPOINTS.reviews + toQuery(f)).then((r) => r.reviews),

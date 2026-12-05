@@ -4,7 +4,7 @@
 import { categories, products as seed } from "@/lib/mock-data";
 import { resolveImageRefs, toImageRef } from "@/lib/image-refs";
 import { API_ENDPOINTS, ApiError, DEMO_MODE, apiRequest, isBackendConfigured, withId } from "./api";
-import type { CategorySlug, Product } from "@/lib/types";
+import type { Category, CategorySlug, Product } from "@/lib/types";
 import { bestSellerSlugs, productConcerns, type ConcernSlug } from "@/lib/concerns";
 import { BEST_SELLER_PICKS, CATALOGUE_REVISION, applyBestSellerPicks, reviseStored } from "@/lib/catalogue-revision";
 
@@ -300,10 +300,10 @@ const liveProductService: typeof demoProductService = {
   related: async (p: Product) => relatedFor(await liveAll(), p),
   alsoLike: async (p: Product, exclude: string[] = []) => recommendByConcern(await liveAll(), p, exclude),
   complements: async (ids: string[]) => complementsFor(await liveAll(), ids),
-  categories: () => delay(categories),
+  categories: () => apiRequest<{ categories: Category[] }>(API_ENDPOINTS.categories).then((r) => r.categories),
   byConcern: async (c: ConcernSlug) => active(await liveAll()).filter((p) => concernsOf(p).includes(c)),
   bySlugs: async (slugs: string[]) => active(await liveAll()).filter((p) => slugs.includes(p.slug)),
-  getCategory: (slug: string) => delay(categories.find((c) => c.slug === slug) ?? null),
+  getCategory: async (slug: string) => (await apiRequest<{ categories: Category[] }>(API_ENDPOINTS.categories)).categories.find((c) => c.slug === slug) ?? null,
   /** Saves to MySQL. Shows the server's reason when it refuses; nothing is kept locally on failure. */
   save: async (input: Product) => {
     const product = { ...input, slug: input.slug || slugify(input.name) };

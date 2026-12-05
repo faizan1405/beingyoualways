@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Download, KeyRound, RotateCcw, Upload } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -17,7 +18,7 @@ import { INTEGRATIONS, settingsService, settingsStore, type StoreSettings } from
 import { LiveSettings } from "@/components/admin/live/LiveSettings";
 import { isBackendConfigured } from "@/services/api";
 
-export const Route = createFileRoute("/admin/settings")({ component: () => (isBackendConfigured() ? <LiveSettings /> : <Settings />) });
+export const Route = createFileRoute("/admin/settings")({ head: pageHead("Store Settings", "Manage Being You – Always shipping, payment discounts and security settings.", true), component: () => (isBackendConfigured() ? <LiveSettings /> : <Settings />) });
 
 const money = (v: string) => (v === "" ? null : Number(v));
 const Status = ({ on, label }: { on: boolean; label?: string }) => on

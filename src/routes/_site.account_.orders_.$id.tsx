@@ -15,6 +15,8 @@ export const Route = createFileRoute("/_site/account_/orders_/$id")({
   },
   head: ({ params }) => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: `Order ${params.id} | Being You – Always` },
       { name: "description", content: "Order details (sample)." },
       { property: "og:title", content: `Order ${params.id}` },

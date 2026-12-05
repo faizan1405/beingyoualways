@@ -7,6 +7,7 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useShop } from "@/lib/shop-store";
 import { useSiteContent } from "@/hooks/use-demo-store";
 import { promoActive } from "@/services/contentService";
+import { onlineOfferService, onlineOfferText } from "@/services/onlineOfferService";
 
 const headerNav = navigationConfig.header;
 const moreNav = [
@@ -44,6 +45,15 @@ export function SiteHeader() {
   const prev = useRef(count);
   useEffect(() => { if (count > prev.current) setBump((b) => b + 1); prev.current = count; }, [count]);
   const { announcement, promo } = useSiteContent();
+  const [offer, setOffer] = useState<string | null>(null);
+  useEffect(() => {
+    let active = true;
+    const refresh = () => { void onlineOfferService.read().then((policy) => { if (active) setOffer(onlineOfferText(policy)); }).catch(() => { if (active) setOffer(null); }); };
+    refresh();
+    const timer = window.setInterval(refresh, 30_000);
+    window.addEventListener("focus", refresh);
+    return () => { active = false; window.clearInterval(timer); window.removeEventListener("focus", refresh); };
+  }, []);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -99,7 +109,7 @@ export function SiteHeader() {
         )}
       </header>
 
-      {(announcement.enabled && announcement.text.trim() || promoActive(promo, new Date()) && promo.couponCode) && <p role="note" className="border-b border-border bg-primary px-4 py-2 text-center text-xs text-primary-foreground">{announcement.enabled && announcement.text.trim() ? announcement.text : `${promo.heading} · Use code: ${promo.couponCode}`}</p>}
+      {(offer || announcement.enabled && announcement.text.trim() || promoActive(promo, new Date()) && promo.couponCode) && <p role="note" aria-label="Payment offer" className="border-b border-border bg-primary px-4 py-2 text-center text-xs font-medium text-primary-foreground">{offer ?? (announcement.enabled && announcement.text.trim() ? announcement.text : `${promo.heading} · Use code: ${promo.couponCode}`)}</p>}
 
       <Sheet open={menu} onOpenChange={setMenu}>
         <SheetContent side="left" className="w-[86vw] max-w-sm overflow-y-auto bg-background">

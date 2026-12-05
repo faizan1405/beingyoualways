@@ -4,6 +4,8 @@
 // (survive a refresh, cleared when the tab closes) — never in localStorage.
 import { createDemoStore, isArrayOf, isObject } from "@/lib/demo-store";
 import { seedPhotoStories, seedVideoReviews, type PhotoStory, type VideoReview } from "@/content/customer-media";
+import { isBackendConfigured } from "./api";
+import { liveCustomerMedia } from "./liveCustomerMedia";
 
 export type TestimonialCategory = "Skin" | "Hair" | "Pigmentation" | "De-Tan" | "General Experience";
 export const testimonialCategories: TestimonialCategory[] = ["Skin", "Hair", "Pigmentation", "De-Tan", "General Experience"];
@@ -83,13 +85,13 @@ const refresh = () => {
 
 /** Customer photo sets and video reviews migrated from the brand's site. */
 export const customerMediaService = {
-  photoStories: () => { refresh(); return photoCache; },
-  videoReviews: () => { refresh(); return videoCache; },
+  photoStories: () => { if (isBackendConfigured()) return liveCustomerMedia.photos(); refresh(); return photoCache; },
+  videoReviews: () => { if (isBackendConfigured()) return liveCustomerMedia.videos(); refresh(); return videoCache; },
   serverPhotoStories: () => seedPhotoStories,
   serverVideoReviews: () => seedVideoReviews,
-  setPhotoPublished: (id: string, published: boolean) => mediaStore.set((f) => ({ ...f, photos: { ...f.photos, [id]: published } })),
-  setVideoPublished: (id: string, published: boolean) => mediaStore.set((f) => ({ ...f, videos: { ...f.videos, [id]: published } })),
-  subscribe: mediaStore.subscribe,
+  setPhotoPublished: (id: string, published: boolean) => isBackendConfigured() ? liveCustomerMedia.set("photos", id, published) : mediaStore.set((f) => ({ ...f, photos: { ...f.photos, [id]: published } })),
+  setVideoPublished: (id: string, published: boolean) => isBackendConfigured() ? liveCustomerMedia.set("videos", id, published) : mediaStore.set((f) => ({ ...f, videos: { ...f.videos, [id]: published } })),
+  subscribe: isBackendConfigured() ? liveCustomerMedia.subscribe : mediaStore.subscribe,
 };
 
 export function validateTestimonial(t: Testimonial): string[] {

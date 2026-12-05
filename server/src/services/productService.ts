@@ -6,6 +6,7 @@ import { badRequest, conflict, notFound } from "../errors.js";
 import { productInclude, toAdminProduct, toPublicProduct, type ProductRow } from "../lib/productDto.js";
 import { productRuleProblems, type CreateProductInput, type UpdateProductInput, type VariantInput } from "../lib/productSchema.js";
 import { logActivity, type Actor } from "./activity.js";
+import { createRatingHistory } from "./ratingHistory.js";
 
 const STATUS = { active: "ACTIVE", draft: "DRAFT", archived: "ARCHIVED" } as const;
 const json = (v: unknown) => (v == null ? Prisma.DbNull : (v as Prisma.InputJsonValue));
@@ -77,9 +78,22 @@ export function createProductService(prisma: PrismaClient) {
     return parts.length ? parts.join("; ") : "details";
   }
 
+  const history = createRatingHistory(prisma);
   const ratingsFor = async (ids: string[]) => {
-    const rows = await prisma.review.groupBy({ by: ["productId"], where: { productId: { in: ids }, status: "PUBLISHED", consentGiven: true, verifiedPurchase: true, rating: { not: null } }, _avg: { rating: true }, _count: { rating: true } });
-    return new Map(rows.map((r) => [r.productId, { average: r._avg.rating, count: r._count.rating }]));
+    const snapshots = await prisma.productRatingHistory.findMany({ where: { productId: { in: ids } } });
+    const byId = new Map(snapshots.map((s) => [s.productId, s]));
+    const conditions = ids.map((productId) => ({ productId, ...(byId.get(productId) ? { createdAt: { gt: byId.get(productId)?.throughDate } } : {}) }));
+    const rows = ids.length ? await prisma.review.groupBy({ by: ["productId"], where: { OR: conditions, status: "PUBLISHED", consentGiven: true, verifiedPurchase: true, rating: { not: null } }, _avg: { rating: true }, _count: { rating: true } }) : [];
+    const result = new Map<string, { average: number | null; count: number }>();
+    for (const snapshot of snapshots) result.set(snapshot.productId, { average: Number(snapshot.average), count: snapshot.count });
+    for (const r of rows) {
+      if (!r.productId) continue;
+      const previous = result.get(r.productId);
+      const count = (previous?.count ?? 0) + r._count.rating;
+      const sum = (previous?.average ?? 0) * (previous?.count ?? 0) + (r._avg.rating ?? 0) * r._count.rating;
+      result.set(r.productId, { average: count ? sum / count : null, count });
+    }
+    return result;
   };
 
   const publicProducts = async (rows: ProductRow[]) => {
@@ -95,6 +109,14 @@ export function createProductService(prisma: PrismaClient) {
     });
   };
   return {
+    async updateCategory(slug: string, input: { name: string; tagline: string; description: string }, actor: Actor) {
+      return prisma.$transaction(async (tx) => {
+        const row = await tx.category.update({ where: { slug }, data: input });
+        await logActivity(tx, actor, { action: "category.update", entityType: "category", entityId: slug, summary: "Updated catalogue category information" });
+        return row;
+      });
+    },
+    ratingHistory: history,
     async listPublic() {
       const rows = await prisma.product.findMany({ where: { status: "ACTIVE" }, include: productInclude, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] });
       return publicProducts(rows);

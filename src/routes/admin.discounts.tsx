@@ -19,7 +19,7 @@ import { isBackendConfigured } from "@/services/api";
 export const Route = createFileRoute("/admin/discounts")({
   head: () => ({
     meta: [
-      { title: "Discounts (Demo) | Being You – Always Admin" },
+      { title: "Discounts | Being You – Always Admin" },
       { name: "description", content: "Create discount codes and preview how they apply (demo)." },
       { property: "og:title", content: "Discounts | Being You – Always Admin" },
       { property: "og:description", content: "Discount code manager (demo)." },

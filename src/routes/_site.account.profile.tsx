@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -8,7 +9,7 @@ import { isBackendConfigured } from "@/services/api";
 import { DEMO_CUSTOMER_ID, customerService } from "@/services/customerService";
 import { customerAuthService, type ShopperAccount } from "@/services/customerAuthService";
 
-export const Route = createFileRoute("/_site/account/profile")({
+export const Route = createFileRoute("/_site/account/profile")({ head: pageHead("My Profile", "Manage your Being You – Always account details.", true),
   // Live: the signed-in shopper is read in the browser (the cookie never reaches server rendering).
   loader: async () => (isBackendConfigured() ? { live: true as const, demo: null } : { live: false as const, demo: (await customerService.get(DEMO_CUSTOMER_ID)) ?? null }),
   component: Profile,
