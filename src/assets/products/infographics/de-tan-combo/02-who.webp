@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1280" viewBox="0 0 1024 1280">
+  <rect width="1024" height="1280" fill="#F5F2EC"/>
+  <rect x="64" y="64" width="896" height="1152" rx="24" fill="#FFFFFF" stroke="#E5E0D8" stroke-width="2"/>
+  <text x="120" y="180" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="#6B705C">WHO IS IT FOR?</text>
+  <text x="120" y="250" font-family="Georgia, serif" font-size="48" fill="#1F241F">De-Tan Combo</text>
+  <line x1="120" y1="290" x2="320" y2="290" stroke="#2D3B2D" stroke-width="3"/>
+  <g transform="translate(120, 390)"><circle cx="16" cy="-10" r="8" fill="#2D3B2D"/><text x="48" y="0" font-family="Arial, sans-serif" font-size="32" fill="#2B2F2B">Dull, sun-exposed or uneven skin</text></g><g transform="translate(120, 550)"><circle cx="16" cy="-10" r="8" fill="#2D3B2D"/><text x="48" y="0" font-family="Arial, sans-serif" font-size="32" fill="#2B2F2B">Daily outdoor &amp; UV exposure</text></g><g transform="translate(120, 710)"><circle cx="16" cy="-10" r="8" fill="#2D3B2D"/><text x="48" y="0" font-family="Arial, sans-serif" font-size="32" fill="#2B2F2B">Gentle daily cleansing + protection</text></g>
+  <text x="120" y="1140" font-family="Georgia, serif" font-size="24" letter-spacing="3" fill="#6B705C">BEING YOU — ALWAYS</text>
+</svg>

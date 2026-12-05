@@ -14,8 +14,8 @@ const shown = raw.filter((r) => infographicFor(r.slug)?.status === "ready");
 const drafts = raw.filter((r) => infographicFor(r.slug)?.status === "draft");
 
 describe("product infographic galleries", () => {
-  it("has a four-slide infographic set for all 20 catalogue products plus the new body lotion", () => {
-    expect(infographics).toHaveLength(21);
+  it("has a four-slide infographic set for all 20 catalogue products plus body lotion and 4 combos", () => {
+    expect(infographics).toHaveLength(25);
     for (const r of raw) expect(infographicImages(r.slug)).toHaveLength(4);
     expect(infographicImages("all-season-body-lotion")).toHaveLength(4);
   });
