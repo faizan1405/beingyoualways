@@ -173,5 +173,10 @@ Open (needs the client / Hostinger — cannot be done from here):
 - [ ] Combo publication blocked: approved prices, photographs and Night Serum identity missing; existing components and included-value view prepared.
 - [x] Production runbook, explicit disabled-service flags, 230 website tests and 246 server tests; cumulative report updated.
 - [ ] Production readiness blocked: dependency audit has six high production findings requiring verified remediation; Hostinger frontend build/start and real provider tests not performed.
-- [ ] Latest logo — blocked: no logo file supplied.
+- [ ] Latest logo — received `being_you_logo_8k.png`; replace header mark and favicon, verify desktop/mobile rendering.
 - [ ] Live Hostinger deployment/provider verification — blocked: credentials, infrastructure and authorization.
+
+# Roadmap — uploaded approved logo
+- [ ] Install the supplied logo without changing the approved page design; update browser and touch icons.
+- [ ] Check both supplied Index.tsx diagnostics against the actual project; do not invent missing files or speculative fixes.
+- [ ] Verify logo visibility, home navigation and existing tests; update cumulative report. Nothing deployed.
