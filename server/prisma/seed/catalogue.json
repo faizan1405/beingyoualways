@@ -1481,7 +1481,10 @@
       "shape": "bottle",
       "tint": "var(--primary)",
       "images": [
-        "/images/combos/de-tan-combo.jpg"
+        "/images/combos/de-tan-combo.jpg",
+        "asset:products/gallery/tomato-face-wash/01-hero.webp",
+        "asset:products/gallery/sunscreen/01-hero.webp",
+        "asset:products/gallery/face-mask/01-hero.webp"
       ],
       "featured": false,
       "bestSeller": false,
@@ -1506,7 +1509,25 @@
         }
       ],
       "status": "active",
-      "isSample": false
+      "isSample": false,
+      "faqs": [
+        {
+          "q": "What is included in De-Tan Combo?",
+          "a": "Includes Tomato Face Wash, Sunscreen, and Face Mask. Each item is full-sized and listed in the combo details."
+        },
+        {
+          "q": "How should I use this combo?",
+          "a": "Follow the step-by-step directions printed on each individual product pack."
+        },
+        {
+          "q": "How should I store these products?",
+          "a": "Store in a cool, dry place away from direct sunlight with caps tightly closed."
+        },
+        {
+          "q": "Are these suitable for daily use?",
+          "a": "Use each product according to its recommended frequency on the packaging; patch test before first use."
+        }
+      ]
     },
     {
       "id": "bya-draft-skin-care-combo",
@@ -1536,7 +1557,10 @@
       "shape": "bottle",
       "tint": "var(--primary)",
       "images": [
-        "/images/combos/skin-care-combo.jpg"
+        "/images/combos/skin-care-combo.jpg",
+        "asset:products/gallery/face-wash/01-hero.webp",
+        "asset:products/gallery/sunscreen/01-hero.webp",
+        "asset:products/gallery/face-serum/01-hero.webp"
       ],
       "featured": false,
       "bestSeller": false,
@@ -1556,7 +1580,25 @@
         }
       ],
       "status": "active",
-      "isSample": false
+      "isSample": false,
+      "faqs": [
+        {
+          "q": "What is included in Skin Care Combo?",
+          "a": "Includes Face Wash and Sunscreen. Each item is full-sized and listed in the combo details."
+        },
+        {
+          "q": "How should I use this combo?",
+          "a": "Follow the step-by-step directions printed on each individual product pack."
+        },
+        {
+          "q": "How should I store these products?",
+          "a": "Store in a cool, dry place away from direct sunlight with caps tightly closed."
+        },
+        {
+          "q": "Are these suitable for daily use?",
+          "a": "Use each product according to its recommended frequency on the packaging; patch test before first use."
+        }
+      ]
     },
     {
       "id": "bya-draft-hair-care-combo",
@@ -1586,7 +1628,10 @@
       "shape": "bottle",
       "tint": "var(--primary)",
       "images": [
-        "/images/combos/hair-care-combo.jpg"
+        "/images/combos/hair-care-combo.jpg",
+        "asset:products/gallery/hair-oil/01-hero.webp",
+        "asset:products/gallery/shampoo/01-hero.webp",
+        "asset:products/infographics/hair-oil/02-who.webp"
       ],
       "featured": false,
       "bestSeller": false,
@@ -1606,7 +1651,25 @@
         }
       ],
       "status": "active",
-      "isSample": false
+      "isSample": false,
+      "faqs": [
+        {
+          "q": "What is included in Hair Care Combo — Hair Fall & Growth?",
+          "a": "Includes Hair Oil and Shampoo. Each item is full-sized and listed in the combo details."
+        },
+        {
+          "q": "How should I use this combo?",
+          "a": "Follow the step-by-step directions printed on each individual product pack."
+        },
+        {
+          "q": "How should I store these products?",
+          "a": "Store in a cool, dry place away from direct sunlight with caps tightly closed."
+        },
+        {
+          "q": "Are these suitable for daily use?",
+          "a": "Use each product according to its recommended frequency on the packaging; patch test before first use."
+        }
+      ]
     },
     {
       "id": "bya-draft-complete-hair-care-combo",
@@ -1636,7 +1699,10 @@
       "shape": "bottle",
       "tint": "var(--primary)",
       "images": [
-        "/images/combos/complete-hair-care-combo.jpg"
+        "/images/combos/complete-hair-care-combo.jpg",
+        "asset:products/gallery/hair-oil/01-hero.webp",
+        "asset:products/gallery/shampoo/01-hero.webp",
+        "asset:products/gallery/hair-mask/01-hero.webp"
       ],
       "featured": false,
       "bestSeller": false,
@@ -1661,7 +1727,25 @@
         }
       ],
       "status": "active",
-      "isSample": false
+      "isSample": false,
+      "faqs": [
+        {
+          "q": "What is included in Complete Hair Care Combo?",
+          "a": "Includes Hair Oil, Shampoo, and Hair Mask. Each item is full-sized and listed in the combo details."
+        },
+        {
+          "q": "How should I use this combo?",
+          "a": "Follow the step-by-step directions printed on each individual product pack."
+        },
+        {
+          "q": "How should I store these products?",
+          "a": "Store in a cool, dry place away from direct sunlight with caps tightly closed."
+        },
+        {
+          "q": "Are these suitable for daily use?",
+          "a": "Use each product according to its recommended frequency on the packaging; patch test before first use."
+        }
+      ]
     }
   ]
 }

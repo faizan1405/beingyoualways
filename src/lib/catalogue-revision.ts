@@ -134,13 +134,31 @@ export const bodyLotionDraft: Product = {
   isSample: false,
 };
 
+const comboGalleryMap: Record<string, string[]> = {
+  "de-tan-combo": ["/images/combos/de-tan-combo.jpg", "/src/assets/products/gallery/tomato-face-wash/01-hero.webp", "/src/assets/products/gallery/sunscreen/01-hero.webp", "/src/assets/products/gallery/face-mask/01-hero.webp"],
+  "skin-care-combo": ["/images/combos/skin-care-combo.jpg", "/src/assets/products/gallery/face-wash/01-hero.webp", "/src/assets/products/gallery/sunscreen/01-hero.webp", "/src/assets/products/gallery/face-serum/01-hero.webp"],
+  "hair-care-combo": ["/images/combos/hair-care-combo.jpg", "/src/assets/products/gallery/hair-oil/01-hero.webp", "/src/assets/products/gallery/shampoo/01-hero.webp", "/src/assets/products/infographics/hair-oil/02-who.webp"],
+  "complete-hair-care-combo": ["/images/combos/complete-hair-care-combo.jpg", "/src/assets/products/gallery/hair-oil/01-hero.webp", "/src/assets/products/gallery/shampoo/01-hero.webp", "/src/assets/products/gallery/hair-mask/01-hero.webp"],
+};
+const comboRoutineMap: Record<string, string> = {
+  "de-tan-combo": "Includes Tomato Face Wash, Sunscreen, and Face Mask.",
+  "skin-care-combo": "Includes Face Wash and Sunscreen.",
+  "hair-care-combo": "Includes Hair Oil and Shampoo.",
+  "complete-hair-care-combo": "Includes Hair Oil, Shampoo, and Hair Mask.",
+};
+
 /** Products created by these revisions (added to saved demo data once). */
 export const comboDrafts: Product[] = [
   { slug: "de-tan-combo", name: "De-Tan Combo", category: "skincare" as const, slugs: ["tomato-face-wash", "sunscreen", "face-mask"], pending: "Night Serum identity and price need approval." },
   { slug: "skin-care-combo", name: "Skin Care Combo", category: "skincare" as const, slugs: ["face-wash", "sunscreen"], pending: "Night Serum identity and price need approval." },
   { slug: "hair-care-combo", name: "Hair Care Combo — Hair Fall & Growth", category: "haircare" as const, slugs: ["hair-oil", "shampoo"], pending: "Combo price needs approval." },
   { slug: "complete-hair-care-combo", name: "Complete Hair Care Combo", category: "haircare" as const, slugs: ["hair-oil", "shampoo", "hair-mask"], pending: "Combo price needs approval." },
-].map((c) => ({ id: `bya-draft-${c.slug}`, slug: c.slug, name: c.name, category: c.category, collection: "Combo Offers", shortDescription: c.pending, description: c.pending, ingredients: [], directions: "Follow the directions on each product pack.", details: [{ label: "Approval needed", value: c.pending }], variants: [{ id: `${c.slug}-1`, label: "Set", kind: "size" as const, price: 1000, stock: 0 }], shape: "bottle" as const, tint: "var(--primary)", images: [`/images/combos/${c.slug}.jpg`], featured: false, bestSeller: false, concerns: [], relatedSlugs: c.slugs, comboComponents: c.slugs.map((slug) => ({ variantId: `${slug}-1`, quantity: 1 })), status: "active" as const, isSample: false }));
+].map((c) => ({ id: `bya-draft-${c.slug}`, slug: c.slug, name: c.name, category: c.category, collection: "Combo Offers", shortDescription: c.pending, description: c.pending, ingredients: [], directions: "Follow the directions on each product pack.", faqs: [
+  { q: `What is included in ${c.name}?`, a: `${comboRoutineMap[c.slug]} Each item is full-sized and listed in the combo details.` },
+  { q: "How should I use this combo?", a: "Follow the step-by-step directions printed on each individual product pack." },
+  { q: "How should I store these products?", a: "Store in a cool, dry place away from direct sunlight with caps tightly closed." },
+  { q: "Are these suitable for daily use?", a: "Use each product according to its recommended frequency on the packaging; patch test before first use." },
+], details: [{ label: "Approval needed", value: c.pending }], variants: [{ id: `${c.slug}-1`, label: "Set", kind: "size" as const, price: 1000, stock: 0 }], shape: "bottle" as const, tint: "var(--primary)", images: comboGalleryMap[c.slug] ?? [`/images/combos/${c.slug}.jpg`], featured: false, bestSeller: false, concerns: [], relatedSlugs: c.slugs, comboComponents: c.slugs.map((slug) => ({ variantId: `${slug}-1`, quantity: 1 })), status: "active" as const, isSample: false }));
 export const addedProducts = [magicDropDraft, bodyLotionDraft, ...comboDrafts];
 
 const hasUpload = (p: Product) => (p.images ?? []).some((src) => src.startsWith("data:"));
