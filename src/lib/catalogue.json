@@ -33,6 +33,14 @@
       {
         "q": "What kind of finish does it leave after washing?",
         "a": "It leaves your skin with a fresh, clean glow after every wash."
+      },
+      {
+        "q": "How should I use Tomato Face Wash?",
+        "a": "Apply a small amount to damp face, gently massage to lather and remove dirt and excess oil, then rinse thoroughly with water."
+      },
+      {
+        "q": "How often can I use it and how should it be stored?",
+        "a": "Use it as part of your daily cleansing routine. Store in a cool, dry place away from direct sunlight, and discontinue use if irritation occurs."
       }
     ]
   },
@@ -79,7 +87,25 @@
       }
     ],
     "shape": "lipstick",
-    "featured": false
+    "featured": false,
+    "faqs": [
+      {
+        "q": "How do I apply True Base Liquid Foundation?",
+        "a": "Take 1–2 pumps on your fingertips or a makeup sponge, dab and blend evenly across your face and neck, and build coverage as desired for a natural or full-glam finish."
+      },
+      {
+        "q": "What skin types is this foundation suitable for?",
+        "a": "It is suitable for all skin types—oily, dry, or combination—and blends seamlessly with all skin tones."
+      },
+      {
+        "q": "What are the key ingredients and finish?",
+        "a": "Enriched with Vitamin E for skin nourishment and hydration, it delivers a lightweight, breathable, waterproof matte-glow finish without cracking or patchiness."
+      },
+      {
+        "q": "Can I wear it every day, and how should I store it?",
+        "a": "Yes, it is designed for everyday wear as well as special occasions. Keep the bottle tightly closed in a cool, dry place away from direct sunlight."
+      }
+    ]
   },
   {
     "id": "bya-1039",
@@ -104,7 +130,25 @@
       }
     ],
     "shape": "lipstick",
-    "featured": true
+    "featured": true,
+    "faqs": [
+      {
+        "q": "What are the key features of Being You Always Kajal?",
+        "a": "It features a smudge-proof, waterproof, long-lasting formula with intense jet-black pigmentation and smooth application without tugging or pulling."
+      },
+      {
+        "q": "What key ingredient is in this kajal?",
+        "a": "It is enriched with Vitamin E for nourishment and comfort, making it gentle on the eyes."
+      },
+      {
+        "q": "How should I use it and how often can I wear it?",
+        "a": "Glide smoothly along the waterline or lash line for everyday wear or bold glam looks. Suitable for daily use."
+      },
+      {
+        "q": "What precautions and storage should I follow?",
+        "a": "Keep the cap tightly closed after use and store in a cool, dry place. Avoid sharing eye makeup and discontinue use if eye irritation occurs."
+      }
+    ]
   },
   {
     "id": "bya-1041",
@@ -129,7 +173,25 @@
       }
     ],
     "shape": "lipstick",
-    "featured": false
+    "featured": false,
+    "faqs": [
+      {
+        "q": "How do I use Bright Banana Powder?",
+        "a": "Dust lightly over your face to set makeup, or apply under the eyes to brighten and prevent creasing for a seamless matte look."
+      },
+      {
+        "q": "Which skin types is it best suited for?",
+        "a": "Its oil-control, shine-free matte finish makes it ideal for oily and combination skin, while remaining lightweight and comfortable for all-day wear."
+      },
+      {
+        "q": "What are its key ingredients and formulation highlights?",
+        "a": "It features a Vitamin E-enriched formula that nourishes and protects the skin, and is 100% vegan, cruelty-free, and paraben-free."
+      },
+      {
+        "q": "Can it be used daily and how should it be stored?",
+        "a": "Yes, it is perfect for daily use and special occasions. Store in a cool, dry place with the lid tightly closed."
+      }
+    ]
   },
   {
     "id": "bya-1043",
@@ -155,7 +217,25 @@
       }
     ],
     "shape": "lipstick",
-    "featured": false
+    "featured": false,
+    "faqs": [
+      {
+        "q": "How do I use the Eyebrow Definer?",
+        "a": "Use short, light strokes with the precision tip to mimic natural brow hairs, fill in sparse areas, and shape the arch. Blend gently with a spoolie if desired."
+      },
+      {
+        "q": "Is it suitable for daily wear?",
+        "a": "Yes, its long-lasting, smudge-proof, and sweat-resistant formula is designed for everyday wear or glam looks from morning to night."
+      },
+      {
+        "q": "What kind of finish does it give?",
+        "a": "It delivers a natural-looking finish with easy-glide application that fills brows without tugging."
+      },
+      {
+        "q": "How should I store it and what precautions apply?",
+        "a": "Recap tightly after each use to prevent drying and store in a cool, dry place. Discontinue use if any irritation occurs."
+      }
+    ]
   },
   {
     "id": "bya-1045",
@@ -180,7 +260,25 @@
       }
     ],
     "shape": "lipstick",
-    "featured": false
+    "featured": false,
+    "faqs": [
+      {
+        "q": "How do I apply Being You Always Liquid Eyeliner?",
+        "a": "Shake well before use, apply along the lash line using the fine-tip precision brush, and let it dry for a few seconds. Layer once more for a bolder look."
+      },
+      {
+        "q": "What are the key ingredients?",
+        "a": "It is enriched with Vitamin E to soothe and protect delicate eye skin, film-forming agents for long-lasting wear, and natural waxes for a smooth, glide-on texture."
+      },
+      {
+        "q": "Is it suitable for all skin types and daily use?",
+        "a": "Yes, it is dermatologically tested, suitable for all skin types, waterproof, smudge-proof, and stays intact for up to 12 hours."
+      },
+      {
+        "q": "How should I store it?",
+        "a": "Keep the cap tightly closed in a cool, dry place away from direct heat or sunlight. Avoid contact with the inside of the eye."
+      }
+    ]
   },
   {
     "id": "bya-1047",
@@ -206,7 +304,25 @@
       }
     ],
     "shape": "tube",
-    "featured": true
+    "featured": true,
+    "faqs": [
+      {
+        "q": "What are the key benefits of Volcanic Scrub?",
+        "a": "Enriched with natural exfoliants and volcanic minerals, it deeply cleanses, detoxifies, brightens skin, and helps remove tan without stripping natural moisture."
+      },
+      {
+        "q": "How should I use Volcanic Scrub?",
+        "a": "Gently massage onto damp skin in circular motions to exfoliate, then rinse thoroughly with water."
+      },
+      {
+        "q": "Who can use it and how often?",
+        "a": "It is suitable for those looking to brighten skin and remove tan. Use 1–2 times a week as part of your skincare routine without over-exfoliating."
+      },
+      {
+        "q": "What precautions and storage should I follow?",
+        "a": "Avoid harsh scrubbing on irritated or broken skin, and keep away from eyes. Store in a cool, dry place with the lid tightly closed."
+      }
+    ]
   },
   {
     "id": "bya-1049",
@@ -271,7 +387,25 @@
       }
     ],
     "shape": "lipstick",
-    "featured": true
+    "featured": true,
+    "faqs": [
+      {
+        "q": "How should I apply Liquid Matte Lipstick?",
+        "a": "Glide smoothly onto clean, dry lips and allow it to dry to a velvety matte finish."
+      },
+      {
+        "q": "Is it waterproof and long-lasting?",
+        "a": "Yes, it has a waterproof, smudge-proof, long-lasting formula that stays put through eating and drinking without fading."
+      },
+      {
+        "q": "Is it free from harsh chemicals?",
+        "a": "Yes, it is paraben-free and gentle on the lips."
+      },
+      {
+        "q": "Can I wear it daily and how should I store it?",
+        "a": "Yes, its feather-light finish is comfortable for daily wear or special occasions. Store tightly closed in a cool, dry place."
+      }
+    ]
   },
   {
     "id": "bya-1051",
@@ -296,7 +430,25 @@
       }
     ],
     "shape": "lipstick",
-    "featured": false
+    "featured": false,
+    "faqs": [
+      {
+        "q": "What are the key ingredients in Being You Always Mascara?",
+        "a": "It contains Vitamin E to nourish and protect lashes, a natural wax blend for smooth application and definition, and safe polymers for longevity without irritation."
+      },
+      {
+        "q": "Is it suitable for all skin types and daily use?",
+        "a": "Yes, it is dermatologically tested, suitable for all skin types, and has a lightweight texture comfortable for daily wear without clumping or flaking."
+      },
+      {
+        "q": "How do I use it and is it waterproof?",
+        "a": "Sweep the wand from the base of your lashes to the tips for curled, lifted, voluminous lashes. It is smudge-proof and waterproof against humidity, sweat, and tears."
+      },
+      {
+        "q": "How should I store it and what precautions apply?",
+        "a": "Close the tube tightly after use and store in a cool, dry place. Remove gently at the end of the day and discontinue use if eye irritation occurs."
+      }
+    ]
   },
   {
     "id": "bya-1053",
@@ -320,7 +472,25 @@
       }
     ],
     "shape": "tube",
-    "featured": false
+    "featured": false,
+    "faqs": [
+      {
+        "q": "Which skin types and body areas is Herbal Wax Powder suitable for?",
+        "a": "It is suitable for all skin types—including sensitive skin—and can be used on legs, arms, and even sensitive areas."
+      },
+      {
+        "q": "How does it work and what are its benefits?",
+        "a": "Free from harsh chemicals, its natural herbal composition removes hair at the root for velvety-smooth skin without the risk of ingrown hairs."
+      },
+      {
+        "q": "What precautions should I take before using it?",
+        "a": "A patch test is recommended prior to using this hair removal powder on your skin."
+      },
+      {
+        "q": "How should I store Herbal Wax Powder?",
+        "a": "Keep the container tightly sealed in a cool, dry place away from moisture."
+      }
+    ]
   },
   {
     "id": "bya-1055",
@@ -347,7 +517,25 @@
       }
     ],
     "shape": "tube",
-    "featured": true
+    "featured": true,
+    "faqs": [
+      {
+        "q": "What skin and hair types is Aloe Vera Gel suitable for?",
+        "a": "It is suitable for all skin and hair types, and is completely free from sulphates, parabens, SLS, petroleum, and colours."
+      },
+      {
+        "q": "What are the key ingredients in Aloe Vera Gel?",
+        "a": "It is formulated with Aloe Vera, Vitamin E to nourish the scalp, and tea tree oil for natural antibacterial and antifungal purification."
+      },
+      {
+        "q": "How should I use it for skin and hair?",
+        "a": "Apply to skin for all-day hydration or generously overnight to soothe irritation, rashes, shaving discomfort, or sunburn. Apply to the scalp to help prevent dandruff and promote stronger, shinier hair."
+      },
+      {
+        "q": "How often can I use it and how should it be stored?",
+        "a": "It can be used daily on skin and regularly on the scalp. Store in a cool, dry place away from direct sunlight."
+      }
+    ]
   },
   {
     "id": "bya-1057",
@@ -371,7 +559,25 @@
       }
     ],
     "shape": "tube",
-    "featured": false
+    "featured": false,
+    "faqs": [
+      {
+        "q": "Who is the Herbal Wax Powder and Aloe Vera Gel Combo suitable for?",
+        "a": "Both products are suitable for all skin types, and the Aloe Vera Gel is also suitable for all hair types."
+      },
+      {
+        "q": "How do I use the combo together?",
+        "a": "Use the Herbal Wax Powder on legs, arms, or sensitive areas for hair removal at the root, then apply the Aloe Vera Gel (enriched with tea tree oil) to soothe and hydrate the skin."
+      },
+      {
+        "q": "What precautions should I take?",
+        "a": "A patch test is recommended before using the Herbal Wax Powder. For the Aloe Vera Gel, avoid contact with eyes and discontinue use if irritation occurs."
+      },
+      {
+        "q": "How should I store both products?",
+        "a": "Keep both containers tightly closed in a cool, dry place away from moisture and direct sunlight."
+      }
+    ]
   },
   {
     "id": "bya-1059",
@@ -407,6 +613,14 @@
       {
         "q": "How does it help with hair fall and growth?",
         "a": "Moringa oil is packed with vitamins and essential fatty acids that help stimulate hair growth, strengthen roots, and reduce hair fall."
+      },
+      {
+        "q": "What hair types is this hair oil suitable for?",
+        "a": "This all-natural blend of oils is ideal for all hair types."
+      },
+      {
+        "q": "How should I use it and how should it be stored?",
+        "a": "Massage into the scalp and through the hair regularly to nourish roots and improve circulation. Store in a cool, dry place away from direct sunlight."
       }
     ]
   },
@@ -443,7 +657,15 @@
       },
       {
         "q": "Is this hair mask suitable for all hair types?",
-        "a": "Yes, it is a sulfate-free treatment suitable for all hair types, including color-treated hair."
+        "a": "Yes, it is a sulfate-free treatment suitable for all hair types, including dry, damaged, curly, straight, and color-treated hair."
+      },
+      {
+        "q": "How should I use the Hair Mask?",
+        "a": "Apply to clean, damp hair focusing on lengths and ends, leave on for a few minutes to deeply hydrate and repair, then rinse thoroughly."
+      },
+      {
+        "q": "How often should I use it and how should it be stored?",
+        "a": "Use regularly as part of your haircare routine to maintain strength and frizz control. Store in a cool, dry place with the lid tightly closed."
       }
     ]
   },
@@ -480,6 +702,14 @@
       {
         "q": "What other skin benefits does it offer?",
         "a": "Packed with antioxidants, it helps protect against environmental damage from free radicals, brightens the complexion, removes tan, and improves overall skin texture."
+      },
+      {
+        "q": "How should I use the Face Mask?",
+        "a": "Apply an even layer to clean skin, leave on as directed, and rinse off gently with water for smoother, more supple skin."
+      },
+      {
+        "q": "How often should I use it and how should it be stored?",
+        "a": "Regular use helps improve overall skin texture. Store in a cool, dry place away from direct sunlight, and avoid contact with eyes."
       }
     ]
   },
@@ -516,6 +746,14 @@
       {
         "q": "Is it sulfate-free and what does it target?",
         "a": "Yes, it is sulfate-free and helps deep cleanse, even out skin tone, reduce the appearance of dark spots and discoloration, and enhance glow."
+      },
+      {
+        "q": "How should I use it and how often?",
+        "a": "Massage gently onto damp face and neck, then rinse thoroughly with water. Suitable for daily cleansing."
+      },
+      {
+        "q": "How should it be stored and what precautions apply?",
+        "a": "Store in a cool, dry place away from direct sunlight. Avoid direct contact with eyes and discontinue use if irritation occurs."
       }
     ]
   },
@@ -550,7 +788,15 @@
       },
       {
         "q": "Does it contain alcohol, dye, or artificial additives?",
-        "a": "No, it features an all-natural formula with no alcohol or dye, and its astringent properties gently close enlarged pores while helping tone and tighten skin."
+        "a": "No, it features an all-natural formula with no alcohol, dye, or artificial fragrances, and its astringent properties gently close enlarged pores while helping tone and tighten skin."
+      },
+      {
+        "q": "How should I use the Toner and how often?",
+        "a": "Apply to clean skin after washing your face. Regular use helps tone sagging skin and tighten facial contours."
+      },
+      {
+        "q": "How should it be stored?",
+        "a": "Keep the bottle tightly closed in a cool, dry place away from direct sunlight."
       }
     ]
   },
@@ -593,6 +839,10 @@
       {
         "q": "Is it suitable for all skin types?",
         "a": "Yes, Aloe Vera provides natural moisturizing without leaving the skin greasy, making it suitable for all skin types."
+      },
+      {
+        "q": "How should I use it and how should it be stored?",
+        "a": "Apply a few drops to clean skin as part of your daily skincare routine. Store in a cool, dry place away from direct sunlight."
       }
     ]
   },
@@ -630,7 +880,15 @@
       },
       {
         "q": "Is it suitable for all hair types?",
-        "a": "Yes, the AHA shampoo with Provitamin B5 is suitable for all hair types and helps protect each hair strand from environmental damage and heat styling."
+        "a": "Yes, the AHA shampoo with Provitamin B5 is suitable for all hair types, including dry, damaged, oily, and color-treated hair, and helps protect each strand from environmental damage and heat styling."
+      },
+      {
+        "q": "How should I use the Shampoo?",
+        "a": "Apply to wet hair, massage gently into the scalp and strands to lather, then rinse thoroughly with water."
+      },
+      {
+        "q": "How should it be stored and what precautions apply?",
+        "a": "Store in a cool, dry place away from direct sunlight. Avoid contact with eyes; rinse immediately with water if contact occurs."
       }
     ]
   },
@@ -672,6 +930,10 @@
       {
         "q": "Is it water-resistant?",
         "a": "Yes, it is water-resistant and stays put for continuous sun protection even after 80 minutes in water."
+      },
+      {
+        "q": "How should I use it and how should it be stored?",
+        "a": "Apply evenly to exposed skin before sun exposure and reapply after 80 minutes in water or sweating. Store in a cool, dry place away from direct heat."
       }
     ]
   }
