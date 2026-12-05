@@ -84,7 +84,7 @@ export function ScrollStory() {
             <p className="eyebrow hidden md:block" style={{ color: muted }}>The beauty of being you</p>
             <div className="relative min-h-[9.5rem] md:mt-6 md:min-h-[19rem]">
               {stages.map((s, n) => (
-                <div key={s.k} aria-hidden={n !== active} className="story-text absolute inset-0" data-on={n === active || undefined}>
+                <div key={s.k} aria-hidden={n !== active} className={cn("story-text absolute inset-0", s.k === "Express" && "rounded-2xl bg-background/55 p-4 backdrop-blur-[2px] md:p-6")} data-on={n === active || undefined}>
                   <p className="story-line font-serif text-base italic md:text-xl" style={{ color: muted }}>0{n + 1} — {s.k}</p>
                   <h2 className="story-line mt-1 text-[1.75rem] leading-[1.08] md:mt-3 md:text-5xl lg:text-6xl" style={{ color: fg }}>{s.title}</h2>
                   <p className="story-line mt-2 max-w-md text-sm leading-relaxed md:mt-5 md:text-[15px]" style={{ color: muted }}>{s.copy}</p>

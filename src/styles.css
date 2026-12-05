@@ -271,8 +271,8 @@
 .ba-handle:hover, .ba-handle:focus-visible { box-shadow: 0 0 0 8px color-mix(in oklab, var(--background) 35%, transparent), 0 8px 28px -6px color-mix(in oklab, var(--primary) 55%, transparent); }
 
 /* Scroll story scene crossfades (content stays readable without motion: mobile + no-JS show stacked scenes) */
-.story-text { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
-.story-text[data-on] { opacity: 1; transform: none; pointer-events: auto; }
+.story-text { opacity: 0; transform: translateY(18px); transition: opacity .15s ease, transform .2s ease; pointer-events: none; }
+.story-text[data-on] { opacity: 1; transform: none; transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); pointer-events: auto; }
 .story-text .story-line { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
 .story-text[data-on] .story-line { opacity: 1; transform: none; }
 .story-text[data-on] .story-line:nth-child(2) { transition-delay: .06s; }

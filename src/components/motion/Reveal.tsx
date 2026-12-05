@@ -17,6 +17,11 @@ function observe(el: Element) {
     el.classList.add("is-in");
     return () => {};
   }
+  const rect = el.getBoundingClientRect();
+  if ((rect.top < window.innerHeight * 0.98 && rect.bottom > 0) || rect.bottom <= 0) {
+    el.classList.add("is-in");
+    return () => {};
+  }
   document.documentElement.classList.add("motion-js");
   io ??= new IntersectionObserver(
     (entries) => {
@@ -27,10 +32,17 @@ function observe(el: Element) {
         }
       }
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+    { rootMargin: "0px 0px -2% 0px", threshold: 0.01 },
   );
   io.observe(el);
-  return () => io?.unobserve(el);
+  const failsafe = window.setTimeout(() => {
+    el.classList.add("is-in");
+    io?.unobserve(el);
+  }, 1500);
+  return () => {
+    window.clearTimeout(failsafe);
+    io?.unobserve(el);
+  };
 }
 
 function useReveal<T extends HTMLElement>() {

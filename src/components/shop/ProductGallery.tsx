@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useCallback, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { ProductShape } from "@/lib/types";
@@ -13,17 +13,23 @@ import { ProductVisual } from "./ProductVisual";
  * and a full-screen viewer. Only real photos are shown — no padding slides.
  */
 export function ProductGallery({ images, name, shape, tint }: { images: string[]; name: string; shape: ProductShape; tint: string }) {
-  const n = images.length;
+  const imgs = images.filter(Boolean);
+  const n = imgs.length;
   const [idx, setIdx] = useState(0);
   const [loaded, setLoaded] = useState<Record<number, boolean>>({});
   const [full, setFull] = useState(false);
   const reduce = useReducedMotion();
 
+  useEffect(() => {
+    setIdx(0);
+    setLoaded({});
+  }, [images]);
 
+  const safeIdx = idx < n ? idx : 0;
   const dragged = useRef(false);
   const markLoaded = useCallback((i: number) => setLoaded((l) => (l[i] ? l : { ...l, [i]: true })), []);
   const go = useCallback((d: number) => setIdx((i) => (i + d + n) % n), [n]);
-  const alt = (i: number) => galleryAlt(name, images[i] ?? "", i, n);
+  const alt = (i: number) => galleryAlt(name, imgs[i] ?? "", i, n);
 
   if (n === 0) return <ProductVisual shape={shape} tint={tint} label={name} eager className="rounded-xl" />;
 
@@ -42,10 +48,10 @@ export function ProductGallery({ images, name, shape, tint }: { images: string[]
         aria-roledescription="carousel"
         aria-label={`${name} photos`}
       >
-        {!loaded[idx] && <div className="skeleton-shimmer absolute inset-0" aria-hidden />}
+        {!loaded[safeIdx] && <div className="skeleton-shimmer absolute inset-0" aria-hidden />}
         <AnimatePresence initial={false} mode="popLayout">
           <motion.div
-            key={idx}
+            key={safeIdx}
             initial={reduce ? false : { opacity: 0, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
@@ -58,16 +64,17 @@ export function ProductGallery({ images, name, shape, tint }: { images: string[]
             className="absolute inset-0 touch-pan-y"
           >
             <img
-              ref={(el) => { if (el?.complete && el.naturalWidth > 0 && !loaded[idx]) markLoaded(idx); }}
-              src={images[idx]}
-              alt={alt(idx)}
+              ref={(el) => { if (el?.complete && el.naturalWidth > 0 && !loaded[safeIdx]) markLoaded(safeIdx); }}
+              src={imgs[safeIdx]}
+              alt={alt(safeIdx)}
               width={900}
               height={1125}
-              loading={idx === 0 ? "eager" : "lazy"}
+              loading={safeIdx === 0 ? "eager" : "lazy"}
               decoding="async"
               draggable={false}
-              onLoad={() => markLoaded(idx)}
-              className={cn("absolute inset-0 h-full w-full select-none object-cover transition-[opacity,transform] duration-300 ease-out", loaded[idx] ? "opacity-100" : "opacity-0")}
+              onLoad={() => markLoaded(safeIdx)}
+              onError={() => markLoaded(safeIdx)}
+              className={cn("absolute inset-0 h-full w-full select-none object-cover transition-[opacity,transform] duration-300 ease-out", loaded[safeIdx] ? "opacity-100" : "opacity-0")}
             />
           </motion.div>
         </AnimatePresence>
@@ -86,23 +93,23 @@ export function ProductGallery({ images, name, shape, tint }: { images: string[]
             <button type="button" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label="Previous photo" className="press absolute left-3 top-1/2 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-card/90 shadow-soft backdrop-blur transition-opacity md:grid md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"><ChevronLeft className="size-5" /></button>
             <button type="button" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label="Next photo" className="press absolute right-3 top-1/2 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-card/90 shadow-soft backdrop-blur transition-opacity md:grid md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"><ChevronRight className="size-5" /></button>
             <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5 md:hidden" aria-hidden>
-              {images.map((_, i) => <span key={i} className={cn("h-1.5 rounded-full bg-card/90 shadow-soft transition-all duration-300", i === idx ? "w-5" : "w-1.5 opacity-60")} />)}
+              {imgs.map((_, i) => <span key={i} className={cn("h-1.5 rounded-full bg-card/90 shadow-soft transition-all duration-300", i === safeIdx ? "w-5" : "w-1.5 opacity-60")} />)}
             </div>
-            <p className="sr-only" aria-live="polite">Photo {idx + 1} of {n}</p>
+            <p className="sr-only" aria-live="polite">Photo {safeIdx + 1} of {n}</p>
           </>
         )}
       </div>
 
       {n > 1 && (
         <div className="mt-3 flex gap-2.5 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label="Choose a photo">
-          {images.map((src, i) => (
+          {imgs.map((src, i) => (
             <button
               key={src}
               type="button"
               onClick={() => setIdx(i)}
               aria-label={`Show photo ${i + 1} of ${n}`}
-              aria-current={idx === i}
-              className={cn("press relative aspect-square w-[4.5rem] shrink-0 overflow-hidden rounded-md border-2 bg-secondary transition-all duration-300 sm:w-20", idx === i ? "border-primary shadow-soft" : "border-transparent opacity-60 hover:opacity-100")}
+              aria-current={safeIdx === i}
+              className={cn("press relative aspect-square w-[4.5rem] shrink-0 overflow-hidden rounded-md border-2 bg-secondary transition-all duration-300 sm:w-20", safeIdx === i ? "border-primary shadow-soft" : "border-transparent opacity-60 hover:opacity-100")}
             >
               <img src={src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
             </button>
