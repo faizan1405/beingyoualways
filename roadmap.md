@@ -157,3 +157,10 @@ Open (needs the client / Hostinger — cannot be done from here):
 - [x] Replace split image/text framing with full-height cover media and overlaid copy; preserve three-slide behavior.
 - [x] Recovered original document Pinterest forest film in 720×1280; actual 9.23s video plays first and completes cycle.
 - [x] Verified portrait/desktop layout, timing, links and 220 website tests; report and screenshot evidence updated.
+
+# Roadmap — final campaign creative placement
+
+- [x] Capture existing serum/oil banners and compose separate mobile/desktop photographs with genuine packaging on a foreground surface.
+- [x] Replace only campaign images and floating packaging; preserve video, timing, controls, copy and homepage.
+- [x] Verify three viewport presentations, links and actual video cycle; 222 tests passed; report and screenshots updated.
+- [ ] Exact approved-reference comparison — image missing; requested from client.

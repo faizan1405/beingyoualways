@@ -6,7 +6,7 @@ import { useSiteContent } from '@/hooks/use-demo-store';
 import { useLiveProducts } from '@/hooks/use-live-products';
 import type { Product } from '@/lib/types';
 import { isUnconfirmed } from '@/lib/variants';
-import { campaignFilm, campaignImages } from '@/services/contentService';
+import { campaignFilm, campaignCreative } from '@/services/contentService';
 import { adjacentCampaign, afterVideoEvent, campaignDelay } from './campaign-playback';
 
 export function HomeCampaigns({ products }: { products: Product[] }) {
@@ -61,7 +61,7 @@ export function HomeCampaigns({ products }: { products: Product[] }) {
     return () => window.clearTimeout(timer);
   }, [slide, stop]);
 
-  const images = [poster, banners?.serumImage ?? campaignImages.serum, banners?.oilImage ?? campaignImages.oil];
+  const creatives = [null, campaignCreative('serum', banners?.serumImage), campaignCreative('oil', banners?.oilImage)];
   return <section ref={region} aria-label="Homepage campaigns" aria-roledescription="carousel" data-slide={slide} className="relative isolate overflow-hidden bg-page"
     onMouseEnter={e => { if (window.matchMedia('(hover: hover)').matches && e.buttons === 0) setHovered(true); }} onMouseLeave={() => setHovered(false)}
     onFocusCapture={() => setFocused(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}
@@ -73,10 +73,12 @@ export function HomeCampaigns({ products }: { products: Product[] }) {
         const ingredients = p?.keyIngredients?.filter(i => !isUnconfirmed(i)) ?? [];
         const benefits = p?.benefits?.filter(i => !isUnconfirmed(i)) ?? [];
         return <div key={index} role="group" aria-roledescription="slide" aria-label={`${index + 1} of 3: ${index === 0 ? 'Plant-based beauty' : index === 1 ? 'Face Serum' : 'Hair Oil'}`} aria-hidden={slide !== index} inert={slide !== index} className="relative flex w-full shrink-0 flex-col justify-end">
-          <img src={images[index]} alt={index === 2 ? 'Woman applying hair oil beside Being You Hair Oil' : 'Woman applying serum beside Being You Face Serum'} className="absolute inset-0 h-full w-full object-cover object-[36%_center] md:object-center" loading={index === 0 ? 'eager' : 'lazy'} />
+          <picture>
+            {creatives[index] && <source media="(max-width: 767px)" srcSet={creatives[index]?.mobile} />}
+            <img src={creatives[index]?.desktop ?? poster} alt={index === 2 ? 'Woman applying hair oil with original Being You Hair Oil bottle and box on a stone pedestal' : 'Woman applying serum with original Being You Face Serum bottle and box on a stone pedestal'} className="absolute inset-0 h-full w-full object-cover object-center" loading={index === 0 ? 'eager' : 'lazy'} />
+          </picture>
           {index === 0 && !failed && <video ref={video} src={film} poster={poster} muted playsInline autoPlay={!reduced} preload="auto" className="absolute inset-0 h-full w-full object-cover" onEnded={() => setSlide(current => afterVideoEvent(current, stop))} onError={() => { setFailed(true); setBlocked(false); }} />}
-          {index > 0 && p?.images?.[0] && <img src={p.images[0]} alt={`${p.name.split(' – ')[0]} original packaging`} className="absolute bottom-[230px] right-2 h-[170px] w-[120px] object-contain mix-blend-multiply md:hidden" loading="lazy" />}
-          <div className="campaign-copy relative px-5 pb-20 pt-20 md:px-16 md:pb-20 md:pt-24">
+          <div className={`${index === 0 ? 'campaign-copy' : ''} relative px-5 pb-20 pt-20 md:px-16 md:pb-20 md:pt-24`}>
             {index === 0 && <h1 className="text-3xl md:text-4xl">India's Plant-Based Skin &amp; Hair Care</h1>}
             {index > 0 && <><h2 className="text-3xl">{p?.name.split(' – ')[0] ?? (index === 1 ? 'Face Serum' : 'Hair Oil')}</h2>{ingredients.length > 0 && <p className="mt-2 text-sm text-primary">{ingredients.join(' · ')}</p>}{benefits.length > 0 && <p className="mt-1 text-sm text-muted-foreground">{benefits.join(' · ')}</p>}</>}
             {index === 0 && failed && <p role="status" className="mt-2 text-xs text-muted-foreground">Video unavailable</p>}

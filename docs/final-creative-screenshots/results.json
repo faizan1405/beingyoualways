@@ -1,0 +1,81 @@
+[
+  {
+    "viewport": "desktop",
+    "banner": "serum",
+    "image": {
+      "src": "http://localhost:8080/__l5e/assets-v1/25755281-4919-4b16-92bb-ff4679ebc2b0/being-you-serum-desktop-v2.webp",
+      "width": 1904,
+      "height": 816
+    },
+    "overflow": false
+  },
+  {
+    "viewport": "desktop",
+    "banner": "oil",
+    "image": {
+      "src": "http://localhost:8080/__l5e/assets-v1/fcb24873-addf-4324-8932-1214867fd20c/being-you-oil-desktop-v2.webp",
+      "width": 1904,
+      "height": 816
+    },
+    "overflow": false
+  },
+  {
+    "viewport": "desktop",
+    "productLink": "PASS",
+    "runtimeErrors": []
+  },
+  {
+    "viewport": "mobile",
+    "banner": "serum",
+    "image": {
+      "src": "http://localhost:8080/__l5e/assets-v1/1627b7fc-a320-4449-b594-4fe651eb18a2/being-you-serum-mobile-v2.webp",
+      "width": 1008,
+      "height": 1792
+    },
+    "overflow": false
+  },
+  {
+    "viewport": "mobile",
+    "banner": "oil",
+    "image": {
+      "src": "http://localhost:8080/__l5e/assets-v1/1811432d-df48-4fb2-aa3f-30b1ba004f62/being-you-oil-mobile-v2.webp",
+      "width": 1008,
+      "height": 1792
+    },
+    "overflow": false
+  },
+  {
+    "viewport": "mobile",
+    "productLink": "PASS",
+    "runtimeErrors": []
+  },
+  {
+    "viewport": "narrow",
+    "banner": "serum",
+    "image": {
+      "src": "http://localhost:8080/__l5e/assets-v1/1627b7fc-a320-4449-b594-4fe651eb18a2/being-you-serum-mobile-v2.webp",
+      "width": 1008,
+      "height": 1792
+    },
+    "overflow": false
+  },
+  {
+    "viewport": "narrow",
+    "banner": "oil",
+    "image": {
+      "src": "http://localhost:8080/__l5e/assets-v1/1811432d-df48-4fb2-aa3f-30b1ba004f62/being-you-oil-mobile-v2.webp",
+      "width": 1008,
+      "height": 1792
+    },
+    "overflow": false
+  },
+  {
+    "viewport": "narrow",
+    "productLink": "PASS",
+    "runtimeErrors": []
+  },
+  {
+    "actualForestVideoCycle": "PASS",
+    "fourSecondImageSequence": "PASS"
+  }
+]

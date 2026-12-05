@@ -335,3 +335,61 @@ Built-in video/poster defaults now come from contentService. Configured nonempty
 **Timeline (UTC):** 09:37 brief/code reviewed; 09:38 original document hyperlink found; 09:39 forest reference recovered and full-cover framing applied; 09:40 HD film installed and service defaults wired; 09:41–09:42 actual-media cycle verified across three screens and 220 tests passed; report/evidence finalized afterward.
 
 **Completed:** unified full vertical mobile layout, actual referenced video first, automatic ended→serum→oil→video cycle, green buttons, preserved controls, genuine mobile packaging and unchanged remaining homepage structure. **Still pending:** owner visual/media-rights acceptance for public reuse of the supplied Pinterest source, real iOS/Safari playback and Hostinger asset delivery acceptance; existing logo/rating-reference/coupon/approved-benefit and deployment dependencies. Previous “approved main video missing” statements are superseded by this recovery. Nothing deployed or published; production launch readiness is not claimed.
+
+
+## O. Final campaign creative product placement — 5 December 2026
+
+### Previous work and problem
+
+Sections A–N retain the cumulative work and historical verification: catalogue/admin, checkout and server-priced money, staging safeguards, genuine reviews, revised homepage order, Express portrait, automatic banners and recovered forest video. The approved slider, tall phone framing, timing and homepage structure were already implemented. Before this task the phone used a crop of a desktop creative plus a separate product overlay, placing the pack across the woman's neck/body; packaging could fade beneath the bottom scrim. No backend fault was involved.
+
+### Changes and scope
+
+Generated four **background photographs** without packaging: serum and oil in independently composed portrait (1008×1792) and wide (1904×816) formats. Composited cutouts from genuine existing gallery hero photographs onto the stone surfaces with contact shadows. The original label artwork, logo, colours and bottle/box shapes were not regenerated; resampling/compression occurs for web delivery. Backgrounds contain women applying the relevant product, serum/oil texture and mulberry/moringa ingredients. No claims, headings or buttons are baked into the images.
+
+Removed the floating phone product overlay and selected portrait/wide sources through `picture`. Removed the photograph slides' bottom whitening scrim so the surface and label stay visible; the video scrim remains unchanged. All existing copy, green links, controls, hero dimensions, video source, timing, other sections, admin and backend remain unchanged. Built-in older campaign URLs upgrade to the new images; custom CMS URLs remain authoritative and use their supplied image at both sizes.
+
+### Requirement and verification status
+
+| Requirement | Status | Evidence / limitation |
+|---|---|---|
+| Serum product on foreground surface, not face/neck | PASS | Portrait and desktop screenshots visually reviewed; real pack cutouts grounded on stone |
+| Hair-oil bottle and box bottom-right on surface | PASS | Portrait and desktop screenshots reviewed, original packaging and oil/ingredient details visible |
+| Independently composed phone/desktop photographs | PASS | Browser `currentSrc` selects mobile-v2 at 393/320px and desktop-v2 at 1440px |
+| Preserve website text and functional green Shop Now | PASS | Text unchanged; serum link clicked and populated product page read back at all three widths |
+| Preserve tall phone banner and homepage layout | PASS | 393×722, 320×640 and 1440×1000 screenshots; no horizontal overflow or runtime errors |
+| Video completes → serum 4s → oil 4s → repeat | PASS | Actual forest video sought near its end, native completion observed; next two four-second transitions observed; unchanged playback tests pass |
+| Custom CMS image choices retained | PASS | Two new concrete service tests preserve client serum and oil URLs |
+| Website automated regression | PASS | 25 files, **222 tests passed**, zero failures, rerun after final adjustment |
+| Preview compilation | PASS | Latest automatic build OK, 09:58:24 UTC |
+| Exact approved-reference match | PENDING | Uploaded brief mentions a reference image but none was attached; requested; written composition requirements used |
+| New Safari/iOS physical-device verification | NOT TESTED | Chromium phone viewports only in this task |
+| Hostinger/live provider checks | NOT TESTED | No credentials or deployment supplied/changed |
+
+The app-written diagnostic `src/main.tsx(8,19)` cannot be reproduced against this checkout: `src/main.tsx` is absent and current preview compilation is clean. No arbitrary event-handler cast or fabricated entry file was added.
+
+### Assets, modified files and evidence
+
+New immutable asset pointers: `src/assets/campaigns/{serum,oil}-{mobile,desktop}-v2.webp.asset.json`. Old campaign assets retained for reversibility; catalogue/gallery images and Express portrait are untouched. Generation jobs: `image_4harp59cf29aj8fzhtj1vzpk4x` (serum portrait), `image_15ctr6snp096f9mza0n98tnrfv` (oil portrait), `image_2eapk672x78b094kv02j0gtrvj` (serum wide), `image_0g22k76nhd98sttf7612mmvzc2` (oil wide).
+
+Code: `src/components/home/HomeCampaigns.tsx`, `src/services/contentService.ts`, `src/test/live-content.test.ts`. Homepage head metadata in `src/routes/_site.index.tsx` drops invalid relative image tags; its unique title/description/social text remains. `AGENTS.md` records service-owned sized creatives. Documentation: `roadmap.md`, this report, `docs/final-creative-screenshots/`. No server, database, admin, payment or deployment files changed.
+
+Before screenshots in that folder are the prior committed portrait-hero evidence, copied without modification (the initial in-turn captures were accidentally overwritten by a later capture; they are not presented as before evidence). After screenshots are this task's browser captures.
+
+- [Desktop serum before](final-creative-screenshots/before-desktop-serum.png) / [after](final-creative-screenshots/after-desktop-serum.png)
+- [Desktop oil before](final-creative-screenshots/before-desktop-oil.png) / [after](final-creative-screenshots/after-desktop-oil.png)
+- [Phone serum before](final-creative-screenshots/before-mobile-serum.png) / [after](final-creative-screenshots/after-mobile-serum.png)
+- [Phone oil before](final-creative-screenshots/before-mobile-oil.png) / [after](final-creative-screenshots/after-mobile-oil.png)
+- Narrow-phone captures and machine-readable `results.json` also retained.
+
+### Cumulative status and GitHub-to-Hostinger readiness
+
+**PASS (implemented/local verification):** store presentation, catalogue order/archive, review moderation, FAQs/recommendations, server quote/discount logic, combo component inventory, staging environment safeguards, slider/forest video, Express scene and these four creatives. Earlier server/database test totals remain historical, not rerun for this presentation-only task.
+
+**PARTIAL:** hidden combo drafts await approved prices/photos; Night Serum identity remains unconfirmed; content controls exist but approved FAQ/review/promotion content and coupon offers are still needed. Generated creatives await client acceptance and exact reference comparison. Shipping/COD charges and actual stock require client confirmation.
+
+**PENDING (client dependencies):** approved reference image, latest logo, rating reference, Night Serum identity, combo pricing/media, final content and business confirmations, authorized Hostinger staging apps/database/DNS, provider credentials and templates. The recovered original video replaces the earlier missing-video blocker, but client acceptance of its provenance and physical-device playback remains outstanding. Older roadmap media blockers are historical and superseded by sections L/N/O.
+
+**NOT TESTED / not launch-ready:** real Hostinger packaging/CDN reachability, staging-to-production deployment, Razorpay/Meta/Google/SMTP live flows and new physical iOS/Safari checks. Hostinger environment templates and preflight instructions already exist; this task changes no production configuration. Git save is not a deployment. **Nothing published or deployed.**
+
+Timeline UTC: 09:54–09:55 brief/reference and before review; 09:55–09:57 backgrounds, genuine cutouts and responsive integration; 09:57–09:59 compilation/tests and browser flow; 10:00 evidence and cumulative report finalization.

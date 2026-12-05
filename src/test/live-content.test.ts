@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest";
 
-import { campaignFilm, defaultContent, mergeSiteContent } from "@/services/contentService";
+import { campaignCreative, campaignFilm, defaultContent, mergeSiteContent } from "@/services/contentService";
 import { reviewToTestimonial } from "@/services/liveStories";
 import type { AdminReview } from "@/services/adminContentService";
 
 describe("mergeSiteContent", () => {
+  it('preserves custom serum campaign media at both sizes', () => {
+    expect(campaignCreative('serum', 'https://example.com/client-serum.webp')).toEqual({ desktop: 'https://example.com/client-serum.webp', mobile: 'https://example.com/client-serum.webp' });
+  });
+  it('preserves custom hair-oil campaign media at both sizes', () => {
+    expect(campaignCreative('oil', 'https://example.com/client-oil.webp')).toEqual({ desktop: 'https://example.com/client-oil.webp', mobile: 'https://example.com/client-oil.webp' });
+  });
   it("starts with the original document forest film and retains a custom video", () => {
     expect(defaultContent().homeBanners?.video).toBe(campaignFilm.video);
     expect(campaignFilm.video).toContain('forest-campaign-film.mp4');

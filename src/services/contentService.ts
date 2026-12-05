@@ -10,8 +10,21 @@ import oilCampaign from "@/assets/campaigns/hair-oil.webp.asset.json";
 import expressPortrait from "@/assets/campaigns/express.webp.asset.json";
 import forestFilm from "@/assets/campaigns/forest-film.mp4.asset.json";
 import forestPoster from "@/assets/campaigns/forest-poster.webp.asset.json";
+import serumDesktop from "@/assets/campaigns/serum-desktop-v2.webp.asset.json";
+import serumMobile from "@/assets/campaigns/serum-mobile-v2.webp.asset.json";
+import oilDesktop from "@/assets/campaigns/oil-desktop-v2.webp.asset.json";
+import oilMobile from "@/assets/campaigns/oil-mobile-v2.webp.asset.json";
 
-export const campaignImages = { serum: serumCampaign.url, oil: oilCampaign.url, express: expressPortrait.url };
+export const campaignImages = { serum: serumDesktop.url, oil: oilDesktop.url, express: expressPortrait.url };
+// Upgrade built-in creatives without overwriting a client's CMS image choice.
+export function campaignCreative(kind: 'serum' | 'oil', configured?: string | null) {
+  const desktop = campaignImages[kind];
+  const previous = kind === 'serum' ? serumCampaign.url : oilCampaign.url;
+  const mobile = kind === 'serum' ? serumMobile.url : oilMobile.url;
+  return configured && configured !== previous && configured !== desktop
+    ? { desktop: configured, mobile: configured }
+    : { desktop, mobile };
+}
 export const campaignFilm = { video: forestFilm.url, poster: forestPoster.url };
 
 export const HOME_SECTIONS = [
