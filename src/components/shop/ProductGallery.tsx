@@ -74,7 +74,7 @@ export function ProductGallery({ images, name, shape, tint }: { images: string[]
               draggable={false}
               onLoad={() => markLoaded(safeIdx)}
               onError={() => markLoaded(safeIdx)}
-              className={cn("absolute inset-0 h-full w-full select-none object-cover transition-[opacity,transform] duration-300 ease-out", loaded[safeIdx] ? "opacity-100" : "opacity-0")}
+              className="absolute inset-0 h-full w-full select-none object-cover opacity-100 transition-[opacity,transform] duration-300 ease-out"
             />
           </motion.div>
         </AnimatePresence>

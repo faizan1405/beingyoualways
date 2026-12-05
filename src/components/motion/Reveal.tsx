@@ -94,7 +94,7 @@ export function TextReveal({
   const label = typeof text === "string" ? text : undefined;
   return createElement(
     as,
-    { ref, id, "data-reveal": "text", className, style: { "--reveal-delay": `${delay}ms` }, "aria-label": label },
+    { ref, id, "data-reveal": "text", className: cn(as === "h1" && "is-in", className), style: { "--reveal-delay": `${delay}ms` }, "aria-label": label },
     parts.map((p, i) => (
       <span key={i} aria-hidden={label ? true : undefined}>
         <span className="text-mask"><span style={{ "--i": i } as CSSProperties}>{p}</span></span>

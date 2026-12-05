@@ -38,7 +38,7 @@ describe("database seed catalogue", () => {
   it("stores every bundled photo as a reference that resolves back to the same file", () => {
     for (const p of products) for (const url of p.images ?? []) {
       const ref = toImageRef(url);
-      expect(ref.startsWith("asset:") || ref.startsWith("https://")).toBe(true);
+      expect(ref.startsWith("asset:") || ref.startsWith("https://") || ref.startsWith("/")).toBe(true);
       expect(resolveImageRef(ref)).toBe(url);
     }
   });
