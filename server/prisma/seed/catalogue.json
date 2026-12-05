@@ -1120,7 +1120,9 @@
       ],
       "shape": "bottle",
       "tint": "var(--primary)",
-      "images": [],
+      "images": [
+        "/images/combos/de-tan-combo.jpg"
+      ],
       "featured": false,
       "bestSeller": false,
       "concerns": [],
@@ -1173,7 +1175,9 @@
       ],
       "shape": "bottle",
       "tint": "var(--primary)",
-      "images": [],
+      "images": [
+        "/images/combos/skin-care-combo.jpg"
+      ],
       "featured": false,
       "bestSeller": false,
       "concerns": [],
@@ -1221,7 +1225,9 @@
       ],
       "shape": "bottle",
       "tint": "var(--primary)",
-      "images": [],
+      "images": [
+        "/images/combos/hair-care-combo.jpg"
+      ],
       "featured": false,
       "bestSeller": false,
       "concerns": [],
@@ -1269,7 +1275,9 @@
       ],
       "shape": "bottle",
       "tint": "var(--primary)",
-      "images": [],
+      "images": [
+        "/images/combos/complete-hair-care-combo.jpg"
+      ],
       "featured": false,
       "bestSeller": false,
       "concerns": [],
