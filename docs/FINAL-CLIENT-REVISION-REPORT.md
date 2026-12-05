@@ -158,3 +158,82 @@ Screenshots are kept alongside this report under `docs/final-revision-screenshot
 8. Review sourcing/legal/claims and sign off before any production publish.
 
 **Changed areas:** homepage components, global button/photo tokens, catalogue revision/mappings/seed, product/checkout/bag/editor routes, live content/review/settings/order screens, product/shop/content services, Express product/review/settings/checkout/media/content/order services, pricing/schema/DTO, Prisma schema/migration, regression tests, roadmap and architecture rules. See Git change inventory for exact paths. Commit is recorded in repository history after this report is saved; no deployment is implied by committing.
+
+## K. Strict client presentation corrections — 5 December 2026
+
+This section supersedes the presentation status above where noted. The original report is retained as the before-task record. This is a targeted frontend correction, not a redesign or a backend rollback. Nothing was published or deployed.
+
+### Before implementation
+
+- Working: catalogue shopping, admin controls, four-image galleries, client-approved homepage ordering, four-stage scrolling story, verified-review data contracts, combo inventory and online-discount implementation.
+- Incorrect additions: `HomeCampaigns` introduced Skin Ritual/Hair Ritual headings, ingredient lists and benefit descriptions in three-column editorial sections. The new main fallback was a faded packshot instead of the previously approved transformation scene.
+- Product-photo rendering had changed from the prior `object-cover` rendering to `object-contain` with multiply blending, giving white product photographs a grey cast. Ratings were above product names, short descriptions were absent, and unrated cards showed no stars.
+- Actual Express before screenshot showed the old lipstick texture image, not a replacement woman/product photograph.
+- Pending: main video, campaign creative photographs, Express replacement, updated logo, Night Serum identity, combo prices/media, approved content, stock/shipping/COD inputs, provider credentials and authorized Hostinger deployment.
+
+### After implementation
+
+- Removed Skin Ritual/Hair Ritual headings and all campaign ingredient/benefit descriptions. No replacement editorial headings or sections were added. Both products remain in the catalogue.
+- Retained exactly three campaign positions: main, serum and hair oil. Without a configured video, the main position now uses the existing approved `Hero` scene, with its original typography, scrolling transformation and calls to action. A configured video still uses the existing video controls. The video branch was not exercised because no approved video is configured.
+- Serum and hair oil positions are image-led advertisements with existing Shop Now links and genuine packshot fallbacks. They are **not** claimed to meet the requested woman/application/texture creative brief yet.
+- Restored prior product-photo fit and removed multiply blending without changing any product image files, catalogue records or galleries. Retained approved green buttons and neutral studio surface token.
+- Shared cards now show name → short description → five olive-green stars → price. Genuine counts appear beside stars when available. Unrated cards show five outlines and “Unrated”; fractional averages use proportional fill rather than rounding up to whole stars.
+- Added the same description/star/price arrangement to compact bag/checkout recommendations, preserving their existing add/choose behavior.
+- Express was deliberately **not replaced** while the uploaded instructions conflict: the strict brief requires generating photographs, while the companion note explicitly forbids AI image generation. Clarification was requested; no generation spending or new media was undertaken. No unrelated existing customer photograph was repurposed to imply campaign permission.
+- The other three story stages, Express text, transitions/progress/backgrounds, header/footer, page order, concern experience, testimonials/videos, admin, database, Google, WhatsApp, Razorpay and online-discount logic were not edited.
+
+### Requirement-by-requirement verification
+
+| Requirement | Previous Status | Current Status | Verification Result | Remaining Work |
+|---|---|---|---|---|
+| Restore approved presentation while retaining requested changes | PARTIAL | PARTIAL | PASS for approved main fallback and original product-photo rendering in desktop/mobile screenshots; no broad redesign | Owner visual acceptance; campaign creatives pending |
+| Remove Skin Ritual and Hair Ritual content | FAIL | PASS | Browser confirms both headings absent; ingredients/benefit columns removed; catalogue products retained | None |
+| Keep three requested campaign positions | PARTIAL | PARTIAL | PASS for main + serum + oil positions and links; packshots visible | Authorized main video; resolve image instruction conflict and create/integrate specified creatives |
+| Replace Express with clear woman/authentic product photograph | FAIL | PENDING | Before/after browser captures confirm old photograph remains; no false completion claim | Resolve image permission conflict, then replace and visually verify |
+| Five stars below short description and above price | FAIL | PASS | Measured description bottom ≤ stars top and stars bottom ≤ price top at 1440px/390px; five visible olive-green stars | None for written placement |
+| Exact Minimalist screenshot match | PENDING | PENDING | NOT TESTED: referenced screenshot is not among supplied attachments; requested upload | Supply rating-only reference |
+| Genuine product-specific ratings/counts | PASS (implementation) | PARTIAL (verification) | Existing backend summaries unchanged; unrated state verified; no ratings fabricated | Live populated review read-back/provider environment not available in this task |
+| Shared layout across best sellers/home/category/shop/related/recommendations | PARTIAL | PASS | Shared ProductCard/ProductRating paths updated; shop/category/product routes checked; populated bag recommendations shown | Full live-data review-flow check remains separate |
+| Preserve backend and all other requested areas | PASS | PASS (scope) | Git diff contains no server/database/payment/auth changes; website regression suite passes | Real providers not rerun |
+| Desktop/mobile visual verification | PARTIAL | PASS | 1440×1000 and 390×844, screenshots reviewed; no overflow/runtime errors across eight additional routes per viewport | Physical devices not tested |
+| Production build | NOT TESTED | PARTIAL | Latest automatic preview build: build OK | Separate Hostinger production packaging not run; no manual build invoked |
+| Detailed report and before/after screenshots | PASS | PASS | Existing report updated; new screenshots listed below | None |
+| Do not deploy/publish | PASS | PASS | No deployment/publish action performed | Owner authorization required for future staging |
+
+### Tests and browser results in this task
+
+- `bunx vitest run --maxWorkers=2`: **24 files, 212 tests passed, 0 failed**. These are current website results, not previous server-test counts.
+- No server tests rerun: server and database files were not changed. Earlier server counts remain historical only.
+- Browser: desktop 1440×1000 and mobile 390×844. Removed headings, three campaign positions, visible packshot loading, star placement and existing Express scene checked.
+- Eight additional routes on each viewport: `/shop`, `/skincare`, `/haircare`, `/colour-cosmetics`, `/product/face-serum`, `/cart`, `/checkout`, `/explore-concerns`. **16 route/viewport overflow checks passed; no captured runtime errors.**
+- Added the genuine catalogue Face Serum to the bag through the normal storefront button and read it back on `/cart` on both viewports. **PASS in browser demo mode**, not a live Hostinger order/payment test.
+- Measurements for rating layout: desktop description bottom 685.5, stars top 693.5, stars bottom 713.5, price top 721.5; mobile 304, 312, 332, 340 respectively. Ten SVG layers render **five visible stars** (outline + clipped-fill layer per star).
+- No reviews were seeded or fabricated to demonstrate filled stars. Rated/fractional UI with a genuine live populated review set was **NOT TESTED**.
+- Automatic build log after presentation changes: **build OK**, 5 December 2026 09:11 UTC. This is not a Hostinger production packaging/deployment check.
+
+### Before-and-after screenshots
+
+Screenshots are in `docs/strict-correction-screenshots/` (actual browser captures, not mockups):
+
+- `before-desktop-home.png` / `after-desktop-home.png`
+- `before-mobile-home.png` / `after-mobile-home.png`
+- `before-desktop-campaign.png` / `after-desktop-campaign.png`
+- `before-mobile-campaign.png` / `after-mobile-campaign.png`
+- `before-desktop-ratings.png` / `after-desktop-ratings.png`
+- `before-mobile-ratings.png` / `after-mobile-ratings.png`
+- `after-desktop-card.png` / `after-mobile-card.png`
+- `before-desktop-express.png` / `after-desktop-express.png` (intentionally unchanged, pending permission)
+- `before-mobile-express.png` / `after-mobile-express.png`
+- `after-desktop-oil.png` / `after-mobile-oil.png`
+- `after-desktop-bag.png` / `after-mobile-bag.png`
+- `browser-results.json`: measured placement/route/interaction results.
+
+### Technical inventory, bugs and remaining work
+
+Modified implementation files: `src/components/home/HomeCampaigns.tsx`, `src/components/shop/ProductCard.tsx`, `src/components/shop/ProductRating.tsx`, `src/components/shop/ProductVisual.tsx`, `src/components/shop/BagRecommendations.tsx`. Documentation: this report, `roadmap.md`, `AGENTS.md`; screenshots added separately. No server, migration, catalogue, gallery, global typography or navigation files changed.
+
+Fixed presentation issues: unrequested editorial campaigns, washed-out main fallback, altered product-photo blending/fit, misplaced ratings, missing short descriptions and missing empty stars. The supplied `src/main.tsx` diagnostic does not identify this TanStack project's route/bootstrap structure; no file was fabricated to address it.
+
+Remaining visual dependencies: conflicting image instructions (question open), actual main video, serum/oil creative photographs, Express photograph, rating reference screenshot, updated logo and owner visual approval. Existing content/commerce dependencies: Night Serum identity, combo prices/media, approved FAQs/reviews/promotions, real stock, shipping/COD decisions and legal/claim approvals. Existing integration dependencies: Hostinger apps/database/DNS, Google/SMTP/Meta/Razorpay credentials and real staging acceptance. **No production launch readiness is claimed.**
+
+Git comparison baseline: `75b264d` (latest client revisions), parent `d7a5aa2` (prior presentation). This correction is saved in the next separate Git commit, inspect repository history for its generated hash; no backend rollback and no publish are implied.

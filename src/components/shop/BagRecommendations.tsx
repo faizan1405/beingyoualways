@@ -6,6 +6,7 @@ import { useShop } from "@/lib/shop-store";
 import { inr } from "@/lib/format";
 import type { Product } from "@/lib/types";
 import { productService } from "@/services/productService";
+import { ProductRating } from "./ProductRating";
 
 export function BagRecommendations() {
   const { lines, add } = useShop();
@@ -22,7 +23,10 @@ export function BagRecommendations() {
     <div className="mt-4 grid gap-4 sm:grid-cols-2">
       {list.map((p) => { const v = p.variants[0]; if (!v) return null; return <article key={p.id} className="flex min-w-0 items-center gap-3">
         <Link to="/product/$slug" params={{ slug: p.slug }} className="size-20 shrink-0 overflow-hidden rounded-md bg-studio"><img src={p.images?.[0]} alt={p.name} loading="lazy" className="h-full w-full object-contain" /></Link>
-        <div className="min-w-0"><Link to="/product/$slug" params={{ slug: p.slug }} className="line-clamp-2 text-sm">{p.name}</Link><p className="mt-1 text-sm text-primary">{inr(v.price)}</p>
+        <div className="min-w-0"><Link to="/product/$slug" params={{ slug: p.slug }} className="line-clamp-2 text-sm">{p.name}</Link>
+          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{p.shortDescription}</p>
+          <ProductRating summary={p.ratingSummary} />
+          <p className="mt-1 text-sm text-primary">{inr(v.price)}</p>
           {p.variants.length === 1 ? <Button size="sm" variant="lux" className="mt-2" onClick={() => add(p.id, v.id, 1, { openDrawer: false })}><Plus /> Add to bag</Button> : <Button size="sm" variant="lux" className="mt-2" asChild><Link to="/product/$slug" params={{ slug: p.slug }}>Choose options</Link></Button>}
         </div>
       </article>; })}

@@ -132,3 +132,13 @@ Open (needs the client / Hostinger — cannot be done from here):
 - [x] Responsive/browser/regression tests and detailed completion report (production integrations remain unverified).
 - [ ] Client assets: authorized video, banner photos, Express photo, updated logo.
 - [ ] Client confirmation: Night Serum identity and combo prices; live credentials/deployment remain blocked.
+
+# Roadmap — strict presentation corrections (December 2026, not deployed)
+
+- [x] Compare previous approved presentation and capture desktop/mobile before views.
+- [x] Remove ritual descriptions, retain three campaign positions and restore approved main-scene fallback.
+- [x] Restore unaltered product-photo rendering; shared five-star row below descriptions and above prices, including recommendations.
+- [ ] Generate campaign/Express photos — blocked by conflicting uploaded image instructions; clarification requested.
+- [ ] Exact rating screenshot comparison — reference screenshot not supplied; written arrangement implemented.
+- [x] 212 website regression tests, desktop/mobile browser checks and detailed report updated; automatic build OK.
+- [ ] Real provider/live rating data and Hostinger production packaging checks — existing credentials/deployment dependency, not exercised in this presentation task.

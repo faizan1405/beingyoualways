@@ -1,0 +1,114 @@
+[
+  {
+    "viewport": "desktop",
+    "ratingLayout": {
+      "descriptionBottom": 685.5,
+      "ratingTop": 693.5,
+      "ratingBottom": 713.5,
+      "priceTop": 721.5,
+      "stars": 10,
+      "color": "oklch(0.33 0.036 160)"
+    }
+  },
+  {
+    "viewport": "desktop",
+    "path": "/shop",
+    "overflow": false
+  },
+  {
+    "viewport": "desktop",
+    "path": "/skincare",
+    "overflow": false
+  },
+  {
+    "viewport": "desktop",
+    "path": "/haircare",
+    "overflow": false
+  },
+  {
+    "viewport": "desktop",
+    "path": "/colour-cosmetics",
+    "overflow": false
+  },
+  {
+    "viewport": "desktop",
+    "path": "/product/face-serum",
+    "overflow": false
+  },
+  {
+    "viewport": "desktop",
+    "path": "/cart",
+    "overflow": false
+  },
+  {
+    "viewport": "desktop",
+    "path": "/checkout",
+    "overflow": false
+  },
+  {
+    "viewport": "desktop",
+    "path": "/explore-concerns",
+    "overflow": false
+  },
+  {
+    "viewport": "desktop",
+    "addToBag": "PASS",
+    "runtimeErrors": []
+  },
+  {
+    "viewport": "mobile",
+    "ratingLayout": {
+      "descriptionBottom": 304,
+      "ratingTop": 312,
+      "ratingBottom": 332,
+      "priceTop": 340,
+      "stars": 10,
+      "color": "oklch(0.33 0.036 160)"
+    }
+  },
+  {
+    "viewport": "mobile",
+    "path": "/shop",
+    "overflow": false
+  },
+  {
+    "viewport": "mobile",
+    "path": "/skincare",
+    "overflow": false
+  },
+  {
+    "viewport": "mobile",
+    "path": "/haircare",
+    "overflow": false
+  },
+  {
+    "viewport": "mobile",
+    "path": "/colour-cosmetics",
+    "overflow": false
+  },
+  {
+    "viewport": "mobile",
+    "path": "/product/face-serum",
+    "overflow": false
+  },
+  {
+    "viewport": "mobile",
+    "path": "/cart",
+    "overflow": false
+  },
+  {
+    "viewport": "mobile",
+    "path": "/checkout",
+    "overflow": false
+  },
+  {
+    "viewport": "mobile",
+    "path": "/explore-concerns",
+    "overflow": false
+  },
+  {
+    "viewport": "mobile",
+    "addToBag": "PASS",
+    "runtimeErrors": []
+  }
+]

@@ -56,10 +56,11 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         {!out && mrp && <span className="absolute left-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent-foreground">Offer</span>}
       </div>
       <div className="mt-4 flex flex-1 flex-col">
-        <ProductRating summary={product.ratingSummary} />
         <Link to="/product/$slug" params={{ slug: product.slug }} className="line-clamp-2 font-serif text-lg leading-snug transition-colors hover:text-primary md:text-xl">
           {product.name}
         </Link>
+        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{product.shortDescription}</p>
+        <ProductRating summary={product.ratingSummary} />
         <div className="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="font-serif text-2xl font-semibold leading-none text-primary md:text-[1.7rem]">
             {fromPrice && <span className="mr-1 font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">From</span>}

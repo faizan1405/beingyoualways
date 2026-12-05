@@ -11,7 +11,7 @@ export function ProductVisual({
   if (src) {
     return (
       <div className={cn("relative aspect-[4/5] overflow-hidden bg-studio", className)}>
-        <img src={src} alt={label || ""} width={1024} height={1280} loading={eager ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-contain mix-blend-multiply" />
+        <img src={src} alt={label || ""} width={1024} height={1280} loading={eager ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
       </div>
     );
   }
