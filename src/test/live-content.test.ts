@@ -1,10 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { defaultContent, mergeSiteContent } from "@/services/contentService";
+import { campaignFilm, defaultContent, mergeSiteContent } from "@/services/contentService";
 import { reviewToTestimonial } from "@/services/liveStories";
 import type { AdminReview } from "@/services/adminContentService";
 
 describe("mergeSiteContent", () => {
+  it("starts with the original document forest film and retains a custom video", () => {
+    expect(defaultContent().homeBanners?.video).toBe(campaignFilm.video);
+    expect(campaignFilm.video).toContain('forest-campaign-film.mp4');
+    expect(mergeSiteContent({ homeBanners: { video: 'https://example.com/approved.mp4' } }).homeBanners?.video).toBe('https://example.com/approved.mp4');
+  });
   it("returns the built-in copy when nothing is stored", () => {
     expect(mergeSiteContent(null)).toEqual(defaultContent());
     expect(mergeSiteContent("garbage")).toEqual(defaultContent());

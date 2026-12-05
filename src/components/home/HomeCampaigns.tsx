@@ -6,7 +6,7 @@ import { useSiteContent } from '@/hooks/use-demo-store';
 import { useLiveProducts } from '@/hooks/use-live-products';
 import type { Product } from '@/lib/types';
 import { isUnconfirmed } from '@/lib/variants';
-import { campaignImages } from '@/services/contentService';
+import { campaignFilm, campaignImages } from '@/services/contentService';
 import { adjacentCampaign, afterVideoEvent, campaignDelay } from './campaign-playback';
 
 export function HomeCampaigns({ products }: { products: Product[] }) {
@@ -26,6 +26,8 @@ export function HomeCampaigns({ products }: { products: Product[] }) {
   const touch = useRef<{ x: number; y: number } | null>(null);
   const stop = paused || hovered || focused || hidden || !visible || reduced;
   const banners = c.homeBanners;
+  const film = banners?.video || campaignFilm.video;
+  const poster = banners?.poster || campaignFilm.poster;
   const serum = all.find(p => p.slug === 'face-serum' && p.status === 'active');
   const oil = all.find(p => p.slug === 'hair-oil' && p.status === 'active');
   const go = (next: number) => { setSlide(next); setBlocked(false); };
@@ -41,7 +43,7 @@ export function HomeCampaigns({ products }: { products: Product[] }) {
     if (region.current) observer.observe(region.current);
     return () => { observer.disconnect(); media.removeEventListener('change', motion); document.removeEventListener('visibilitychange', visibility); };
   }, []);
-  useEffect(() => { setFailed(false); }, [banners?.video]);
+  useEffect(() => { setFailed(false); }, [film]);
   useEffect(() => {
     const el = video.current;
     if (!el) return;
@@ -51,7 +53,7 @@ export function HomeCampaigns({ products }: { products: Product[] }) {
     let cancelled = false;
     void el.play().then(() => { if (cancelled) el.pause(); else setBlocked(false); }).catch(() => { if (!cancelled) setBlocked(true); });
     return () => { cancelled = true; el.pause(); };
-  }, [slide, stop, failed, banners?.video]);
+  }, [slide, stop, failed, film]);
   useEffect(() => {
     const delay = campaignDelay(slide, stop);
     if (delay === null) return;
@@ -59,31 +61,32 @@ export function HomeCampaigns({ products }: { products: Product[] }) {
     return () => window.clearTimeout(timer);
   }, [slide, stop]);
 
-  const images = [banners?.poster ?? campaignImages.serum, banners?.serumImage ?? campaignImages.serum, banners?.oilImage ?? campaignImages.oil];
+  const images = [poster, banners?.serumImage ?? campaignImages.serum, banners?.oilImage ?? campaignImages.oil];
   return <section ref={region} aria-label="Homepage campaigns" aria-roledescription="carousel" data-slide={slide} className="relative isolate overflow-hidden bg-page"
     onMouseEnter={e => { if (window.matchMedia('(hover: hover)').matches && e.buttons === 0) setHovered(true); }} onMouseLeave={() => setHovered(false)}
     onFocusCapture={() => setFocused(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}
     onTouchStart={e => { const p = e.touches[0]; if (p) { touch.current = { x: p.clientX, y: p.clientY }; setHovered(true); } }}
     onTouchEnd={e => { const p = e.changedTouches[0], start = touch.current; setHovered(false); touch.current = null; if (p && start && Math.abs(p.clientX - start.x) > 50 && Math.abs(p.clientX - start.x) > Math.abs(p.clientY - start.y)) go(adjacentCampaign(slide, p.clientX < start.x ? 1 : -1)); }} onTouchCancel={() => { touch.current = null; setHovered(false); }}>
-    <div className="campaign-track flex h-[490px] md:h-[min(560px,68svh)]" data-active={slide}>
+    <div className="campaign-track flex h-[calc(100svh-100px)] min-h-[560px] md:h-[min(620px,76svh)] md:min-h-[460px]" data-active={slide}>
       {[0, 1, 2].map(index => {
         const p = index === 1 ? serum : index === 2 ? oil : undefined;
         const ingredients = p?.keyIngredients?.filter(i => !isUnconfirmed(i)) ?? [];
         const benefits = p?.benefits?.filter(i => !isUnconfirmed(i)) ?? [];
         return <div key={index} role="group" aria-roledescription="slide" aria-label={`${index + 1} of 3: ${index === 0 ? 'Plant-based beauty' : index === 1 ? 'Face Serum' : 'Hair Oil'}`} aria-hidden={slide !== index} inert={slide !== index} className="relative flex w-full shrink-0 flex-col justify-end">
-          <img src={images[index]} alt={index === 2 ? 'Woman applying hair oil beside Being You Hair Oil' : 'Woman applying serum beside Being You Face Serum'} className="absolute inset-x-0 top-0 h-[calc(100%-190px)] w-full object-contain object-center" loading={index === 0 ? 'eager' : 'lazy'} />
-          {index === 0 && banners?.video && !failed && <video ref={video} src={banners.video} poster={banners.poster ?? undefined} muted playsInline autoPlay={!reduced} preload="metadata" className="absolute inset-x-0 top-0 h-[calc(100%-190px)] w-full object-contain" onEnded={() => setSlide(current => afterVideoEvent(current, stop))} onError={() => { setFailed(true); setBlocked(false); }} />}
-          <div className="relative bg-page px-5 pb-16 pt-5 md:px-16 md:pb-16 md:pt-6">
+          <img src={images[index]} alt={index === 2 ? 'Woman applying hair oil beside Being You Hair Oil' : 'Woman applying serum beside Being You Face Serum'} className="absolute inset-0 h-full w-full object-cover object-[36%_center] md:object-center" loading={index === 0 ? 'eager' : 'lazy'} />
+          {index === 0 && !failed && <video ref={video} src={film} poster={poster} muted playsInline autoPlay={!reduced} preload="auto" className="absolute inset-0 h-full w-full object-cover" onEnded={() => setSlide(current => afterVideoEvent(current, stop))} onError={() => { setFailed(true); setBlocked(false); }} />}
+          {index > 0 && p?.images?.[0] && <img src={p.images[0]} alt={`${p.name.split(' – ')[0]} original packaging`} className="absolute bottom-[230px] right-2 h-[170px] w-[120px] object-contain mix-blend-multiply md:hidden" loading="lazy" />}
+          <div className="campaign-copy relative px-5 pb-20 pt-20 md:px-16 md:pb-20 md:pt-24">
             {index === 0 && <h1 className="text-3xl md:text-4xl">India's Plant-Based Skin &amp; Hair Care</h1>}
             {index > 0 && <><h2 className="text-3xl">{p?.name.split(' – ')[0] ?? (index === 1 ? 'Face Serum' : 'Hair Oil')}</h2>{ingredients.length > 0 && <p className="mt-2 text-sm text-primary">{ingredients.join(' · ')}</p>}{benefits.length > 0 && <p className="mt-1 text-sm text-muted-foreground">{benefits.join(' · ')}</p>}</>}
-            {index === 0 && (!banners?.video || failed) && <p role="status" className="mt-2 text-xs text-muted-foreground">{failed ? 'Video unavailable' : 'Campaign film coming soon'}</p>}
+            {index === 0 && failed && <p role="status" className="mt-2 text-xs text-muted-foreground">Video unavailable</p>}
             {index === 0 && blocked && <Button variant="luxOutline" className="mt-3" onClick={() => { setPaused(false); setReduced(false); setFocused(false); setHovered(false); const el = video.current; if (el) void el.play().then(() => setBlocked(false)).catch(() => setBlocked(true)); }}><Play /> Play film</Button>}
             <Button variant="lux" asChild className="mt-3">{p ? <Link to="/product/$slug" params={{ slug: p.slug }}>Shop Now <ArrowRight /></Link> : <Link to="/shop">Shop Collection <ArrowRight /></Link>}</Button>
           </div>
         </div>;
       })}
     </div>
-    <div className="absolute inset-x-0 bottom-3 flex items-center justify-center gap-3">
+    <div className="absolute inset-x-0 bottom-3 flex items-center justify-center gap-3 text-foreground">
       <Button variant="ghost" size="icon" aria-label="Previous banner" title="Previous banner" onClick={() => go(adjacentCampaign(slide, -1))}><ChevronLeft /></Button>
       {[0, 1, 2].map(i => <Button key={i} variant="ghost" size="icon" aria-label={`Show banner ${i + 1}`} aria-current={slide === i ? 'true' : undefined} onClick={() => go(i)}><span className={`size-2 rounded-full ${slide === i ? 'bg-primary' : 'bg-muted-foreground/40'}`} /></Button>)}
       <Button variant="ghost" size="icon" aria-label="Next banner" title="Next banner" onClick={() => go(adjacentCampaign(slide, 1))}><ChevronRight /></Button>

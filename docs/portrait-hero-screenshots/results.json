@@ -1,0 +1,56 @@
+[
+  {
+    "viewport": "mobile",
+    "realForestVideo": {
+      "src": "http://localhost:8080/__l5e/assets-v1/92b361f9-4370-434d-b58e-41babcef668f/forest-campaign-film.mp4",
+      "muted": true,
+      "inline": true,
+      "loop": false,
+      "width": 720,
+      "height": 1280,
+      "duration": 9.233333
+    },
+    "heroHeight": 744,
+    "mediaFillsHeight": true,
+    "endedAnd4secondCycle": true,
+    "pausedAndRestarted": true,
+    "productLink": true,
+    "errors": []
+  },
+  {
+    "viewport": "current",
+    "realForestVideo": {
+      "src": "http://localhost:8080/__l5e/assets-v1/92b361f9-4370-434d-b58e-41babcef668f/forest-campaign-film.mp4",
+      "muted": true,
+      "inline": true,
+      "loop": false,
+      "width": 720,
+      "height": 1280,
+      "duration": 9.233333
+    },
+    "heroHeight": 548.71875,
+    "mediaFillsHeight": true,
+    "endedAnd4secondCycle": true,
+    "pausedAndRestarted": true,
+    "productLink": true,
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "realForestVideo": {
+      "src": "http://localhost:8080/__l5e/assets-v1/92b361f9-4370-434d-b58e-41babcef668f/forest-campaign-film.mp4",
+      "muted": true,
+      "inline": true,
+      "loop": false,
+      "width": 720,
+      "height": 1280,
+      "duration": 9.233333
+    },
+    "heroHeight": 620,
+    "mediaFillsHeight": true,
+    "endedAnd4secondCycle": true,
+    "pausedAndRestarted": true,
+    "productLink": true,
+    "errors": []
+  }
+]

@@ -397,4 +397,6 @@ body { overflow-x: clip; }
 .campaign-track { transition: transform 650ms ease; }
 .campaign-track[data-active="1"] { transform: translateX(-100%); }
 .campaign-track[data-active="2"] { transform: translateX(-200%); }
+.campaign-copy { background: var(--campaign-copy-scrim); }
+:root { --campaign-copy-scrim: linear-gradient(to bottom, transparent, var(--surface-page) 72%); }
 @media (prefers-reduced-motion: reduce) { .campaign-track { transition: none; } }

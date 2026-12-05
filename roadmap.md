@@ -151,3 +151,9 @@ Open (needs the client / Hostinger — cannot be done from here):
 - [x] Verified actual MP4-ended flow, four-second transitions/restart, pause, swipe, reduced motion, fallback and links; 219 tests passed; report updated.
 - [ ] Approved main video, latest logo and rating screenshot — client assets not supplied.
 - [ ] Approved coupon offer and benefit wording — no invented promotions or treatment claims.
+
+# Roadmap — portrait hero correction
+
+- [x] Replace split image/text framing with full-height cover media and overlaid copy; preserve three-slide behavior.
+- [x] Recovered original document Pinterest forest film in 720×1280; actual 9.23s video plays first and completes cycle.
+- [x] Verified portrait/desktop layout, timing, links and 220 website tests; report and screenshot evidence updated.
