@@ -65,6 +65,7 @@ const imported: Product[] = (catalogue as Raw[]).map((r) => ({
   status: "active",
   isSample: false,
   sourceUrl: r.sourceUrl,
+  ...("faqs" in r && r.faqs ? { faqs: r.faqs } : {}),
 }));
 
 export const products: Product[] = [...imported.map(applyPatch), ...addedProducts.map((p) => structuredClone(p))];

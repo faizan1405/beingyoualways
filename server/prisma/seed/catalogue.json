@@ -68,6 +68,16 @@
       "keyIngredients": [
         "Tomato",
         "Fruit AHA"
+      ],
+      "faqs": [
+        {
+          "q": "What are the key benefits of Tomato Face Wash?",
+          "a": "Infused with the natural goodness of tomatoes, it gently removes dirt, excess oil, and impurities while helping to brighten and rejuvenate your skin."
+        },
+        {
+          "q": "What kind of finish does it leave after washing?",
+          "a": "It leaves your skin with a fresh, clean glow after every wash."
+        }
       ]
     },
     {
@@ -683,6 +693,16 @@
         "Organic Moringa Oil",
         "Pumpkin Seed Oil",
         "Olive Oil"
+      ],
+      "faqs": [
+        {
+          "q": "What oils are in the Moringa Hair Oil blend?",
+          "a": "It combines Moringa oil with pumpkin, olive, jojoba, almond, and wheatgrass oils to support hair and scalp health."
+        },
+        {
+          "q": "How does it help with hair fall and growth?",
+          "a": "Moringa oil is packed with vitamins and essential fatty acids that help stimulate hair growth, strengthen roots, and reduce hair fall."
+        }
       ]
     },
     {
@@ -729,6 +749,16 @@
       "sourceUrl": "https://beingyoualways.com/product/hair-mask/",
       "relatedSlugs": [
         "shampoo"
+      ],
+      "faqs": [
+        {
+          "q": "What does the Protein Bond Repair Hair Mask do?",
+          "a": "It rebuilds and reinforces protein bonds within the hair, deeply hydrates dry and brittle strands, and repairs damage including split ends, breakage, and chemical or heat damage."
+        },
+        {
+          "q": "Is this hair mask suitable for all hair types?",
+          "a": "Yes, it is a sulfate-free treatment suitable for all hair types, including color-treated hair."
+        }
       ]
     },
     {
@@ -775,6 +805,16 @@
       "sourceUrl": "https://beingyoualways.com/product/face-mask/",
       "keyIngredients": [
         "Mexican Cactus Extract"
+      ],
+      "faqs": [
+        {
+          "q": "What is the key hydrating ingredient in the Face Mask?",
+          "a": "It contains Mexico’s cactus extract, which is rich in moisture to deeply hydrate the skin and replenish lost moisture."
+        },
+        {
+          "q": "What other skin benefits does it offer?",
+          "a": "Packed with antioxidants, it helps protect against environmental damage from free radicals, brightens the complexion, removes tan, and improves overall skin texture."
+        }
       ]
     },
     {
@@ -826,6 +866,16 @@
         "ProVitamin B5",
         "Niacinamide",
         "Aloe Vera"
+      ],
+      "faqs": [
+        {
+          "q": "What are the key ingredients in this Face Wash?",
+          "a": "It is formulated with Daisy Flower Extract for natural brightening and antioxidant protection, and Provitamin B5 to deeply moisturize and support skin renewal."
+        },
+        {
+          "q": "Is it sulfate-free and what does it target?",
+          "a": "Yes, it is sulfate-free and helps deep cleanse, even out skin tone, reduce the appearance of dark spots and discoloration, and enhance glow."
+        }
       ]
     },
     {
@@ -873,6 +923,16 @@
       "keyIngredients": [
         "Fennel Extract",
         "Niacinamide"
+      ],
+      "faqs": [
+        {
+          "q": "What are the key ingredients in the Toner?",
+          "a": "It is made with a blend of Fennel, Aloe Vera extract, and Niacinamide to naturally brighten, minimize open pores, and act as an anti-ageing formulation."
+        },
+        {
+          "q": "Does it contain alcohol, dye, or artificial additives?",
+          "a": "No, it features an all-natural formula with no alcohol or dye, and its astringent properties gently close enlarged pores while helping tone and tighten skin."
+        }
       ]
     },
     {
@@ -921,6 +981,20 @@
         "Mulberry Extract",
         "Alpha Arbutin 2%",
         "Niacinamide 3%"
+      ],
+      "faqs": [
+        {
+          "q": "What are the key ingredients in the Face Serum?",
+          "a": "It is formulated with Mulberry, Aloe Vera, Niacinamide, Hyaluronic Acid, and Alpha Arbutin."
+        },
+        {
+          "q": "How does it help with pigmentation and signs of aging?",
+          "a": "Mulberry extract helps inhibit melanin production to reduce dark spots and hyperpigmentation, while Hyaluronic Acid deeply hydrates to reduce the appearance of fine lines and wrinkles and improve skin elasticity."
+        },
+        {
+          "q": "Is it suitable for all skin types?",
+          "a": "Yes, Aloe Vera provides natural moisturizing without leaving the skin greasy, making it suitable for all skin types."
+        }
       ]
     },
     {
@@ -974,6 +1048,16 @@
         "ProVitamin B5",
         "Aloe Vera",
         "Lavender Oil"
+      ],
+      "faqs": [
+        {
+          "q": "What are the key active ingredients in the Shampoo?",
+          "a": "It is an AHA-based shampoo containing Provitamin B5, which stimulates hair growth, deeply moisturizes, and helps control hair fall and dandruff."
+        },
+        {
+          "q": "Is it suitable for all hair types?",
+          "a": "Yes, the AHA shampoo with Provitamin B5 is suitable for all hair types and helps protect each hair strand from environmental damage and heat styling."
+        }
       ]
     },
     {
@@ -1022,6 +1106,20 @@
         "Red Algae Extract",
         "Cactus Water",
         "Aquaxyl"
+      ],
+      "faqs": [
+        {
+          "q": "What level of sun protection does it provide?",
+          "a": "It provides broad-spectrum SPF 50 PA+++ protection against both UVA and UVB rays, plus Red Algae Extract for anti-pollution defense."
+        },
+        {
+          "q": "Does it leave a white cast or greasy feel?",
+          "a": "No, it is a lightweight, fast-absorbing lotion that keeps skin moisturized for up to 8 hours without any greasy or white residue."
+        },
+        {
+          "q": "Is it water-resistant?",
+          "a": "Yes, it is water-resistant and stays put for continuous sun protection even after 80 minutes in water."
+        }
       ]
     },
     {

@@ -15,6 +15,7 @@ import { categories } from "@/lib/mock-data";
 import { concerns as concernList, productConcerns } from "@/lib/concerns";
 import type { Product, ProductVariant } from "@/lib/types";
 import { productService, validateProduct } from "@/services/productService";
+import { adminContentService } from "@/services/adminContentService";
 import { isBackendConfigured } from "@/services/api";
 import { galleryImages, infographicImages, originalImages, withExtraImage } from "@/lib/product-images";
 import { infographicFor } from "@/content/infographics";
@@ -134,6 +135,7 @@ function EditProduct() {
             {!(p.faqs?.length) && <p className="text-xs text-warning">Product-specific FAQs need client approval. None are published.</p>}
             {(p.faqs ?? []).map((f, i) => <div key={i} className="mb-3 grid gap-2"><input aria-label={`Product question ${i + 1}`} className={adminInput} value={f.q} onChange={(e) => up({ faqs: p.faqs?.map((x, j) => j === i ? { ...x, q: e.target.value } : x) ?? [] })} /><textarea aria-label={`Product answer ${i + 1}`} className={adminInput} value={f.a} onChange={(e) => up({ faqs: p.faqs?.map((x, j) => j === i ? { ...x, a: e.target.value } : x) ?? [] })} /><Button type="button" size="sm" variant="ghost" onClick={() => up({ faqs: p.faqs?.filter((_, j) => j !== i) ?? [] })}><Trash2 /> Remove FAQ</Button></div>)}
           </Panel>
+          {isBackendConfigured() && !isNew && <RatingHistoryPanel productId={p.id} />}
           <Panel title="Related products">
             <p className="mb-3 text-xs text-muted-foreground">Pick up to 4 products to show under “You may also like” on this product page. Leave empty to show more from the same category.</p>
             <div className="flex flex-wrap gap-2">
@@ -281,5 +283,104 @@ function EditProduct() {
         </DialogContent>
       </Dialog>
     </AdminPage>
+  );
+}
+
+function RatingHistoryPanel({ productId }: { productId: string }) {
+  const qc = useQueryClient();
+  const { data: history, isLoading } = useQuery({
+    queryKey: ["admin", "rating-history", productId],
+    queryFn: () => adminContentService.ratingHistory(productId),
+  });
+  const [average, setAverage] = useState("");
+  const [count, setCount] = useState("");
+  const [source, setSource] = useState("");
+  const [throughDate, setThroughDate] = useState("");
+  const [verified, setVerified] = useState(false);
+
+  useEffect(() => {
+    if (history) {
+      setAverage(history.average);
+      setCount(String(history.count));
+      setSource(history.source);
+      setThroughDate(history.throughDate);
+      setVerified(true);
+    } else {
+      setAverage("");
+      setCount("");
+      setSource("");
+      setThroughDate("");
+      setVerified(false);
+    }
+  }, [history]);
+
+  const saveMut = useMutation({
+    mutationFn: () => adminContentService.saveRatingHistory(productId, {
+      average: Number(average),
+      count: Number(count),
+      source: source.trim(),
+      throughDate: throughDate.trim(),
+      verified: true,
+    }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["admin", "rating-history", productId] });
+      toast("Historical rating saved");
+    },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Couldn't save historical rating"),
+  });
+
+  const removeMut = useMutation({
+    mutationFn: () => adminContentService.removeRatingHistory(productId),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["admin", "rating-history", productId] });
+      toast("Historical rating removed");
+    },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Couldn't remove historical rating"),
+  });
+
+  const avgNum = Number(average);
+  const countNum = Number(count);
+  const valid = verified && Number.isFinite(avgNum) && avgNum >= 1 && avgNum <= 5 && Number.isInteger(countNum) && countNum >= 1 && source.trim().length > 0 && throughDate.trim().length > 0;
+
+  return (
+    <Panel title="Historical rating import">
+      <p className="mb-3 text-xs text-muted-foreground">Import genuine historical rating averages and counts from an external marketplace or previous store. Combined with new verified reviews.</p>
+      {isLoading ? <div className="h-24 animate-pulse rounded bg-secondary/40" /> : (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label htmlFor="rh-avg" className={adminLabel}>Average (1–5)</label>
+            <input id="rh-avg" type="number" step="0.1" min="1" max="5" className={adminInput} value={average} placeholder="e.g. 4.6" onChange={(e) => setAverage(e.target.value)} />
+          </div>
+          <div>
+            <label htmlFor="rh-count" className={adminLabel}>Rating count</label>
+            <input id="rh-count" type="number" min="1" step="1" className={adminInput} value={count} placeholder="e.g. 124" onChange={(e) => setCount(e.target.value)} />
+          </div>
+          <div>
+            <label htmlFor="rh-src" className={adminLabel}>Source</label>
+            <input id="rh-src" className={adminInput} value={source} placeholder="e.g. Amazon, Shopify" onChange={(e) => setSource(e.target.value)} />
+          </div>
+          <div>
+            <label htmlFor="rh-date" className={adminLabel}>Through date</label>
+            <input id="rh-date" type="date" className={adminInput} value={throughDate} onChange={(e) => setThroughDate(e.target.value)} />
+          </div>
+          <div className="sm:col-span-2">
+            <label className="flex items-center gap-2 text-xs">
+              <input type="checkbox" checked={verified} onChange={(e) => setVerified(e.target.checked)} />
+              I confirm these historical rating numbers are genuine and verified.
+            </label>
+          </div>
+          <div className="flex flex-wrap gap-2 sm:col-span-2">
+            <Button type="button" size="sm" variant="outline" disabled={!valid || saveMut.isPending} onClick={() => saveMut.mutate()}>
+              {saveMut.isPending ? "Saving..." : "Save rating history"}
+            </Button>
+            {history && (
+              <Button type="button" size="sm" variant="ghost" disabled={removeMut.isPending} onClick={() => removeMut.mutate()}>
+                <Trash2 /> Remove
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
+    </Panel>
   );
 }
