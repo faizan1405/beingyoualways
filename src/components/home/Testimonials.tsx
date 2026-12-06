@@ -8,6 +8,17 @@ import { RevealOnScroll, TextReveal } from "@/components/motion/Reveal";
 import { isBackendConfigured } from "@/services/api";
 import { liveStoriesStore } from "@/services/liveStories";
 import { customerMediaService, isPublic, isPublicMedia, showsOn, testimonialCategories, testimonialService, type PhotoStory, type TestimonialCategory, type TestimonialPlacement } from "@/services/testimonialService";
+import booth1 from "@/assets/testimonials/customer-booth-1.jpg";
+import booth2 from "@/assets/testimonials/customer-booth-2.jpeg";
+import booth3 from "@/assets/testimonials/customer-booth-3.jpeg";
+import booth4 from "@/assets/testimonials/customer-booth-4.jpeg";
+
+const customerMoments = [
+  { id: "booth-1", src: booth1, alt: "Customer holding Being You – Always product jar at showcase booth" },
+  { id: "booth-2", src: booth2, alt: "Customer with Being You – Always skincare and haircare collection" },
+  { id: "booth-3", src: booth3, alt: "Customer smiling with Being You – Always products at showcase" },
+  { id: "booth-4", src: booth4, alt: "Customer holding Being You – Always bottle at showcase booth" },
+];
 
 
 /** Public customer stories. Shows only verified, consented, published entries — never placeholder copy. */
@@ -22,6 +33,7 @@ export function Testimonials({ id, placement = "home" }: { id?: string; placemen
   const tab = tabs.includes(picked) ? picked : (tabs[0] ?? picked);
   const items = list.filter((t) => t.category === tab);
   const [playing, setPlaying] = useState<(typeof list)[number] | null>(null);
+  const [momentOpen, setMomentOpen] = useState<(typeof customerMoments)[number] | null>(null);
 
   return (
     <section id={id} className="border-t border-border/60 bg-page" aria-label="Customer stories">
@@ -32,6 +44,25 @@ export function Testimonials({ id, placement = "home" }: { id?: string; placemen
           <p className="mx-auto mt-4 max-w-md text-sm text-muted-foreground">Only verified reviews shared with the customer's permission appear here.</p>
         </div>
         {stories.map((st) => <PhotoStoryCard key={st.id} story={st} />)}
+        <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+          {customerMoments.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => setMomentOpen(m)}
+              aria-label={`View ${m.alt}`}
+              className="group overflow-hidden rounded-2xl border border-border bg-card text-left shadow-[var(--shadow-soft)] transition-shadow hover:shadow-lift"
+            >
+              <div className="aspect-[4/5] w-full overflow-hidden bg-studio">
+                <img src={m.src} alt={m.alt} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+              </div>
+              <div className="px-4 py-3">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Customer Showcase</p>
+                <p className="mt-0.5 font-serif text-sm text-foreground">Being You – Always</p>
+              </div>
+            </button>
+          ))}
+        </div>
         {list.length === 0 ? (stories.length > 0 ? null : (
           <div className="mx-auto mt-10 max-w-md rounded-2xl border border-dashed border-border bg-card px-8 py-12 text-center">
             <MessageSquareQuote className="mx-auto size-7 text-accent" strokeWidth={1.4} />
@@ -88,6 +119,12 @@ export function Testimonials({ id, placement = "home" }: { id?: string; placemen
           <DialogTitle className="sr-only">{playing ? `Video story from ${playing.name}` : "Video story"}</DialogTitle>
           {playing?.videoUrl && <video src={playing.videoUrl} poster={playing.poster} controls playsInline preload="metadata" className="aspect-video w-full bg-primary" />}
           {playing && <p className="px-6 pb-5 font-serif text-lg">“{playing.quote}” <span className="font-sans text-sm text-muted-foreground">— {playing.name}</span></p>}
+        </DialogContent>
+      </Dialog>
+      <Dialog open={!!momentOpen} onOpenChange={(o) => !o && setMomentOpen(null)}>
+        <DialogContent className="max-w-xl overflow-hidden p-0">
+          <DialogTitle className="sr-only">{momentOpen?.alt ?? "Customer showcase photo"}</DialogTitle>
+          {momentOpen && <img src={momentOpen.src} alt={momentOpen.alt} className="max-h-[80vh] w-full bg-studio object-contain" />}
         </DialogContent>
       </Dialog>
     </section>
