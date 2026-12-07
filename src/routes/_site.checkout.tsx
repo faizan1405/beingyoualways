@@ -345,7 +345,7 @@ function Checkout() {
               <>
                 <Field id="name" label="Full name" error={errors.name}>{inp("name", { autoComplete: "name" })}</Field>
                 <Field id="email" label="Email" error={errors.email} hint="For order updates once online ordering is live.">{inp("email", { type: "email", inputMode: "email", autoComplete: "email", autoCapitalize: "off", spellCheck: false })}</Field>
-                <Field id="phone" label="Mobile number" error={errors.phone} hint="10-digit Indian mobile number.">
+                <Field id="phone" label="Mobile number *" error={errors.phone} hint="10-digit Indian mobile number.">
                   <div className="flex">
                     <span className="grid h-12 shrink-0 place-items-center rounded-l-md border border-r-0 border-input bg-secondary px-3 text-sm text-muted-foreground">+91</span>
                     <input id="phone" name="phone" value={f.phone} onChange={set("phone")} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-err" : undefined}

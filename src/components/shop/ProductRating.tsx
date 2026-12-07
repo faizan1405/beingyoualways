@@ -1,14 +1,23 @@
 import { Star } from "lucide-react";
 
-const PREVIEW_COUNTS = [45, 56, 29, 34, 78, 63, 41, 52] as const;
+const PREVIEW_COUNTS = [19, 29, 34, 45, 56, 60, 69, 78, 86] as const;
+const PREVIEW_RATINGS = [4.0, 4.5, 5.0] as const;
 
-function getPreviewCount(seed?: string): number {
-  if (!seed) return PREVIEW_COUNTS[0];
+function hashSeed(seed?: string): number {
+  if (!seed) return 0;
   let hash = 0;
   for (let i = 0; i < seed.length; i += 1) {
     hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
   }
-  return PREVIEW_COUNTS[hash % PREVIEW_COUNTS.length];
+  return hash;
+}
+
+function getPreviewCount(seed?: string): number {
+  return PREVIEW_COUNTS[hashSeed(seed) % PREVIEW_COUNTS.length];
+}
+
+function getPreviewRating(seed?: string): number {
+  return PREVIEW_RATINGS[hashSeed(seed) % PREVIEW_RATINGS.length];
 }
 
 export function ProductRating({
@@ -21,7 +30,7 @@ export function ProductRating({
   slug?: string;
 }) {
   const rated = Boolean(summary && summary.count > 0 && summary.average != null);
-  const average = rated ? Math.min(5, Math.max(0, summary?.average ?? 0)) : 4.8;
+  const average = rated ? Math.min(5, Math.max(0, summary?.average ?? 0)) : getPreviewRating(productId ?? slug);
   const displayCount = rated ? summary!.count : getPreviewCount(productId ?? slug);
 
   return (
