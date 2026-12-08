@@ -49,11 +49,11 @@ export function SiteHeader() {
   const [offer, setOffer] = useState<string | null>(null);
   const [promoIdx, setPromoIdx] = useState(0);
   const promoMessages = [
-    ...(offer ? [offer] : []),
     ...(announcement.enabled && announcement.text.trim() ? [announcement.text.trim()] : []),
     ...(promoActive(promo, new Date()) && promo.couponCode ? [`${promo.heading} · Use code: ${promo.couponCode}`] : []),
-    "Explore Combo Offers — ₹1,000 Each",
-    "Discover Our Skin & Hair Care Collection",
+    "Skincare combo in ₹1,530",
+    "Complete hair care combo in ₹1,799 only",
+    "Get 5% off on prepaid orders",
   ];
   useEffect(() => {
     if (promoMessages.length <= 1) return;

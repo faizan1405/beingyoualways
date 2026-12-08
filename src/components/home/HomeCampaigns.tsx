@@ -72,7 +72,7 @@ export function HomeCampaigns({ products }: { products: Product[] }) {
         const p = index === 1 ? serum : index === 2 ? oil : undefined;
         const ingredients = p?.keyIngredients?.filter(i => !isUnconfirmed(i)) ?? [];
         const benefits = p?.benefits?.filter(i => !isUnconfirmed(i)) ?? [];
-        return <div key={index} role="group" aria-roledescription="slide" aria-label={`${index + 1} of 3: ${index === 0 ? 'Plant-based beauty' : index === 1 ? 'Face Serum' : 'Hair Oil'}`} aria-hidden={slide !== index} inert={slide !== index} className="relative flex w-full shrink-0 flex-col justify-end">
+        return <div key={index} role="group" aria-roledescription="slide" aria-label={`${index + 1} of 3: ${index === 0 ? 'Plant-based beauty' : index === 1 ? 'Face Serum' : 'Hair Oil'}`} aria-hidden={slide !== index} inert={slide !== index} className={`relative flex w-full shrink-0 flex-col ${index === 0 ? 'justify-center' : 'justify-end'}`}>
           <picture>
             {creatives[index] && <source media="(max-width: 767px)" srcSet={creatives[index]?.mobile} />}
             <img src={creatives[index]?.desktop ?? poster} alt={index === 2 ? 'Woman applying hair oil with original Being You Hair Oil bottle and box on a stone pedestal' : 'Woman applying serum with original Being You Face Serum bottle and box on a stone pedestal'} className="absolute inset-0 h-full w-full object-cover object-center" loading={index === 0 ? 'eager' : 'lazy'} />
