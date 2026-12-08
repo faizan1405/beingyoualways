@@ -169,7 +169,7 @@ function ProductPage() {
           </div>
           <h1 className="mt-3 text-[1.9rem] leading-[1.1] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">{p.name}</h1>
           {!isUnconfirmed(p.shortDescription) && <p className="mt-4 leading-relaxed text-muted-foreground">{p.shortDescription}</p>}
-          <ProductRating summary={p.ratingSummary} />
+          <ProductRating summary={p.ratingSummary} productId={p.id} slug={p.slug} />
 
           <div className="mt-6">
             {priceBlock()}
@@ -321,7 +321,7 @@ function ProductPage() {
         </div>
       </section>
 
-      <section className="container-lux border-t border-border py-14"><h2 className="text-3xl">Customer Reviews</h2><ProductRating summary={p.ratingSummary} /><div className="mt-6 divide-y divide-border">{reviews.map((r) => <article key={r.id} className="py-5"><p className="text-sm font-semibold">{r.authorName}</p>{r.rating != null && <ProductRating summary={{ average: r.rating, count: 1 }} />}<p className="mt-3 text-sm text-muted-foreground">{r.body}</p></article>)}</div></section>
+      <section className="container-lux border-t border-border py-14"><h2 className="text-3xl">Customer Reviews</h2><ProductRating summary={p.ratingSummary} productId={p.id} slug={p.slug} /><div className="mt-6 divide-y divide-border">{reviews.map((r) => <article key={r.id} className="py-5"><p className="text-sm font-semibold">{r.authorName}</p>{r.rating != null && <ProductRating summary={{ average: r.rating, count: 1 }} />}<p className="mt-3 text-sm text-muted-foreground">{r.body}</p></article>)}</div></section>
 
       {related.length > 0 && (
         <section className="container-lux py-16 md:py-20">

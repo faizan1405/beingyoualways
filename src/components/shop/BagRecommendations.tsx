@@ -25,7 +25,7 @@ export function BagRecommendations() {
         <Link to="/product/$slug" params={{ slug: p.slug }} className="size-20 shrink-0 overflow-hidden rounded-md bg-studio"><img src={p.images?.[0]} alt={p.name} loading="lazy" className="h-full w-full object-contain" /></Link>
         <div className="min-w-0"><Link to="/product/$slug" params={{ slug: p.slug }} className="line-clamp-2 text-sm">{p.name}</Link>
           <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{p.shortDescription}</p>
-          <ProductRating summary={p.ratingSummary} />
+          <ProductRating summary={p.ratingSummary} productId={p.id} slug={p.slug} />
           <p className="mt-1 text-sm text-primary">{inr(v.price)}</p>
           {p.variants.length === 1 ? <Button size="sm" variant="lux" className="mt-2" onClick={() => add(p.id, v.id, 1, { openDrawer: false })}><Plus /> Add to bag</Button> : <Button size="sm" variant="lux" className="mt-2" asChild><Link to="/product/$slug" params={{ slug: p.slug }}>Choose options</Link></Button>}
         </div>

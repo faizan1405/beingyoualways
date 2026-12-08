@@ -17,7 +17,7 @@ function getPreviewCount(seed?: string): number {
 }
 
 function getPreviewRating(seed?: string): number {
-  return PREVIEW_RATINGS[hashSeed(seed) % PREVIEW_RATINGS.length];
+  return PREVIEW_RATINGS[hashSeed(seed ? `${seed}:rating` : undefined) % PREVIEW_RATINGS.length];
 }
 
 export function ProductRating({

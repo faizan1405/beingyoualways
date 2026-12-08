@@ -60,7 +60,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           {product.name}
         </Link>
         <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{product.shortDescription}</p>
-        <ProductRating summary={product.ratingSummary} />
+        <ProductRating summary={product.ratingSummary} productId={product.id} slug={product.slug} />
         <div className="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="font-serif text-2xl font-semibold leading-none text-primary md:text-[1.7rem]">
             {fromPrice && <span className="mr-1 font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">From</span>}
