@@ -51,8 +51,8 @@ export function SiteHeader() {
   const promoMessages = [
     ...(announcement.enabled && announcement.text.trim() ? [announcement.text.trim()] : []),
     ...(promoActive(promo, new Date()) && promo.couponCode ? [`${promo.heading} · Use code: ${promo.couponCode}`] : []),
-    "Skincare combo in ₹1,530",
-    "Complete hair care combo in ₹1,799 only",
+    "Complete Hair Care Combo offer only 1830₹",
+    "Complete Skin Care Combo offer only 1530₹",
     "Get 5% off on prepaid orders",
   ];
   useEffect(() => {
