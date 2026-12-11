@@ -58,7 +58,7 @@ export function ProductRating({
       <span className="text-muted-foreground">
         {rated
           ? `${average.toFixed(1)}/5 (${displayCount} ratings)`
-          : `${average.toFixed(1)}/5 (${displayCount} · Preview)`}
+          : `${average.toFixed(1)}/5 (${displayCount} reviews)`}
       </span>
     </div>
   );
