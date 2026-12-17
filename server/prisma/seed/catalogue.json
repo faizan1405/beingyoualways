@@ -944,8 +944,8 @@
           "label": "200 g",
           "kind": "size",
           "stock": 10,
-          "price": 720,
-          "compareAtPrice": 750
+          "price": 830,
+          "compareAtPrice": 850
         }
       ],
       "shape": "bottle",
@@ -1008,8 +1008,8 @@
           "label": "Size to be confirmed",
           "kind": "size",
           "stock": 10,
-          "price": 480,
-          "compareAtPrice": 590
+          "price": 630,
+          "compareAtPrice": 650
         }
       ],
       "shape": "tube",
